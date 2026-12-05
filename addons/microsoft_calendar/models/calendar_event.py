@@ -226,7 +226,8 @@ class CalendarEvent(models.Model):
         if self.env.user._get_microsoft_sync_status() != "sync_paused" and values.get('recurrency'):
             for event in self:
                 if not event.recurrency and not event.recurrence_id:
-                    event._microsoft_delete(event._get_organizer(), event.microsoft_id, timeout=3)
+                    if event.microsoft_id:
+                        event._microsoft_delete(event._get_organizer(), event.microsoft_id, timeout=3)
                     event.microsoft_id = False
                     event.ms_universal_event_id = False
 
@@ -742,3 +743,8 @@ class CalendarEvent(models.Model):
         self.ensure_one()
         has_different_owner = self.user_id and self.user_id != sender_user
         return has_different_owner
+
+    def _creation_message(self):
+        if self.env.context.get('microsoft_calendar_from_sync'):
+            return _('Calendar Event imported from Outlook')
+        return super()._creation_message()

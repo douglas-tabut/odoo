@@ -217,9 +217,7 @@ defineModels([Foo, Bar, Currency, ResCompany, ResPartner, ResUsers]);
 
 async function clickControlPanelAction(buttonName) {
     if (isSmall()) {
-        await contains(
-            ".o_cp_action_menus [data-icon='more_vert']"
-        ).click();
+        await contains(".o_cp_action_menus [data-icon='more_vert']").click();
         await contains(`.o-dropdown-item button[name="${buttonName}"]`).click();
     } else {
         await contains(`.o_control_panel_actions button[name="${buttonName}"]`).click();
@@ -569,7 +567,7 @@ test(`editable list with edit="0"`, async () => {
 test.tags("desktop");
 test(`[Offline] editable list (create)`, async () => {
     expect.errors(2); // 2x ConnectionLostError
-    onRpc("web_save", () => expect.step(`web_save`));
+    onRpc("web_save_offline", () => expect.step(`web_save_offline`));
     Foo._views = {
         "list,false": `<list editable="top"><field name="foo"/></list>`,
         "search,false": `<search/>`,
@@ -624,12 +622,12 @@ test(`[Offline] editable list (create)`, async () => {
     await setOffline(false);
 
     expect(getService(OfflinePlugin).isOffline()).toBe(false);
-    await expect.waitForSteps(["web_save"]);
+    await expect.waitForSteps(["web_save_offline"]);
 });
 
 test.tags("desktop");
 test(`[Offline] editable list (edit)`, async () => {
-    onRpc("web_save", () => expect.step(`web_save`));
+    onRpc("web_save_offline", () => expect.step(`web_save_offline`));
     Foo._views = {
         "list,false": `<list editable="top"><field name="foo"/></list>`,
         "search,false": `<search/>`,
@@ -676,7 +674,49 @@ test(`[Offline] editable list (edit)`, async () => {
     await setOffline(false);
 
     expect(getService(OfflinePlugin).isOffline()).toBe(false);
-    await expect.waitForSteps(["web_save"]);
+    await expect.waitForSteps(["web_save_offline"]);
+});
+
+test.tags("desktop");
+test(`[Offline] editable list (edit): the skipped onchange is made when replaying the save`, async () => {
+    onRpc("web_save_offline", ({ kwargs }) => {
+        expect.step(`web_save_offline ${kwargs.onchange_fields}`);
+    });
+    Foo._onChanges = {
+        foo(record) {
+            if (record.foo === "Offline") {
+                record.int_field = 7;
+            }
+        },
+    };
+    Foo._views = {
+        "list,false": `<list editable="top"><field name="foo" on_change="1"/><field name="int_field"/></list>`,
+        "search,false": `<search/>`,
+    };
+    defineActions([
+        {
+            id: 1,
+            name: "Action 1",
+            res_model: "foo",
+            views: [[false, "list"]],
+            search_view_id: [false, "search"],
+        },
+    ]);
+
+    const setOffline = mockOffline();
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction(1);
+
+    await contains(`.o_data_cell`).click();
+    await setOffline(true);
+    await contains(`.o_field_widget[name='foo'] input`).edit("Offline");
+    await contains(`.o_control_panel`).click();
+    expect.verifySteps([]);
+
+    await setOffline(false);
+    await expect.waitForSteps(["web_save_offline foo"]);
+    await animationFrame();
+    expect(MockServer.env["foo"].find((record) => record.foo === "Offline").int_field).toBe(7);
 });
 
 test(`[Offline] disable new button if not previously visited`, async () => {
@@ -709,7 +749,7 @@ test(`[Offline] disable new button if not previously visited`, async () => {
 
 test(`[Offline] create record when offline`, async () => {
     expect.errors(4); // 4x ConnectionLostError
-    onRpc("web_save", () => expect.step(`web_save`));
+    onRpc("web_save_offline", () => expect.step(`web_save_offline`));
     Foo._views = {
         "list,false": `<list><field name="foo"/></list>`,
         "form,false": `<form><field name="foo"/></form>`,
@@ -777,7 +817,7 @@ test(`[Offline] create record when offline`, async () => {
     await setOffline(false);
 
     expect(getService(OfflinePlugin).isOffline()).toBe(false);
-    await expect.waitForSteps(["web_save"]); // We sync when the connection returns
+    await expect.waitForSteps(["web_save_offline"]); // We sync when the connection returns
     //The current view is not updated when the offline is sync.
     //In this case we don't see the newly created record, until the view is reloaded.
     expect(`tbody tr`).toHaveCount(4, { message: "The new record is not showed in the list." });
@@ -790,7 +830,7 @@ test(`[Offline] create record when offline`, async () => {
 
 test(`[Offline] edit record when offline`, async () => {
     expect.errors(6); // 6x ConnectionLostError
-    onRpc("web_save", () => expect.step(`web_save`));
+    onRpc("web_save_offline", () => expect.step(`web_save_offline`));
     Foo._views = {
         "list,false": `<list><field name="foo"/></list>`,
         "form,false": `<form><field name="foo"/></form>`,
@@ -866,7 +906,7 @@ test(`[Offline] edit record when offline`, async () => {
     await setOffline(false);
 
     expect(getService(OfflinePlugin).isOffline()).toBe(false);
-    await expect.waitForSteps(["web_save"]); // We sync when the connection returns
+    await expect.waitForSteps(["web_save_offline"]); // We sync when the connection returns
     //The current view is not updated when the offline is sync.
     //In this case we don't see the newly created record, until the view is reloaded.
     expect(queryAllTexts(`.o_data_cell`)).toEqual(["yop", "blip", "gnap", "blip"]);
@@ -1448,14 +1488,10 @@ test(`list view: action button in controlPanel basic rendering on mobile`, async
         `,
     });
     expect(`.o_control_panel_actions > *`).toHaveCount(0);
-    await contains(
-        ".o_cp_action_menus [data-icon='more_vert']"
-    ).click();
+    await contains(".o_cp_action_menus [data-icon='more_vert']").click();
     expect(queryAllTexts(`.o-dropdown--menu .o-dropdown-item`)).toEqual(["Export"]);
     await clickRecordSelector();
-    await contains(
-        ".o_cp_action_menus [data-icon='more_vert']"
-    ).click();
+    await contains(".o_cp_action_menus [data-icon='more_vert']").click();
     expect(queryAllTexts(`.o-dropdown--menu .o-dropdown-item`)).toEqual([
         "plaf",
         "Export",
@@ -1463,9 +1499,7 @@ test(`list view: action button in controlPanel basic rendering on mobile`, async
         "Delete",
     ]);
     await clickRecordSelector();
-    await contains(
-        ".o_cp_action_menus [data-icon='more_vert']"
-    ).click();
+    await contains(".o_cp_action_menus [data-icon='more_vert']").click();
     expect(queryAllTexts(`.o-dropdown--menu .o-dropdown-item`)).toEqual(["Export"]);
 });
 
@@ -1545,9 +1579,7 @@ test(`list view: action button in controlPanel with display='always' on mobile`,
     ]);
 
     await clickRecordSelector();
-    await contains(
-        ".o_cp_action_menus [data-icon='more_vert']"
-    ).click();
+    await contains(".o_cp_action_menus [data-icon='more_vert']").click();
     expect(queryAllTexts(`.o-dropdown--menu .o-dropdown-item`)).toEqual([
         "",
         "default-selection",
@@ -2265,7 +2297,9 @@ test(`discard a new record in editable="top" list with less than 4 records`, asy
     expect(`tbody tr:eq(0)`).toHaveClass("o_selected_row");
 
     if (isSmall()) {
-        await contains(".o_control_panel_main_buttons button.o-control-panel-adaptive-dropdown").click();
+        await contains(
+            ".o_control_panel_main_buttons button.o-control-panel-adaptive-dropdown"
+        ).click();
         expect(`.o_list_button_discard`).toHaveCount(0);
         expect(`.o_control_panel .o_list_button_add`).toHaveCount(1);
     } else {
@@ -2288,6 +2322,19 @@ test(`basic grouped list rendering`, async () => {
     expect(`th:contains(Bar)`).toHaveCount(1, { message: "should contain Bar" });
     expect(`tr.o_group_header`).toHaveCount(2, { message: "should have 2 .o_group_header" });
     expect(`th.o_group_name`).toHaveCount(2, { message: "should have 2 .o_group_name" });
+});
+
+test(`removing the default group by facet reloads the list without groups`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `<list default_group_by="bar"><field name="foo"/><field name="bar"/></list>`,
+    });
+    expect(`tr.o_group_header`).toHaveCount(2);
+
+    await removeFacet("Bar");
+    expect(`tr.o_group_header`).toHaveCount(0);
+    expect(`tr.o_data_row`).toHaveCount(4);
 });
 
 test(`basic grouped list rendering with widget="handle" col`, async () => {
@@ -2743,6 +2790,23 @@ test(`basic grouped list rendering with groupby m2m field`, async () => {
         "None 1 record",
         "gnap",
     ]);
+});
+
+test(`group aggregate cells have the same widget class as record cells`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="amount" widget="monetary" sum="Total"/>
+            </list>
+        `,
+        groupBy: ["bar"],
+    });
+
+    expect(".o_group_header td.o_monetary_cell").toHaveCount(2);
+    await contains(".o_group_name").click();
+    expect(".o_data_row td.o_monetary_cell").toHaveCount(1);
 });
 
 test(`grouped list rendering with groupby m2o and m2m field`, async () => {
@@ -5304,6 +5368,50 @@ test(`monetary aggregates in grouped list (!= currencies in same group)`, async 
     expect(`.o_list_footer .o_list_number span`).toHaveText("$ 2,000.00?");
 });
 
+test(`monetary aggregates in grouped list (aggregate that is not a sum)`, async () => {
+    Foo._fields.amount = fields.Monetary({ currency_field: "currency_id", aggregator: "max" });
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <field name="amount" max="Max"/>
+                <field name="currency_id"/>
+            </list>
+        `,
+        groupBy: ["bar"],
+    });
+    expect(`.o_group_header`).toHaveCount(2);
+    expect(`.o_group_header:first`).toHaveText("No 1 record $ 0.00", { inline: true });
+    expect(`.o_group_header:last`).toHaveText("Yes 3 records 1,200.00", { inline: true });
+    // the maximum of the "Yes" group can't be converted, so the total has no currency
+    expect(`.o_list_footer .o_list_number span`).toHaveText("1,200.00");
+});
+
+test(`monetary aggregates in grouped list (sum_currency aggregator)`, async () => {
+    Foo._fields.amount = fields.Monetary({
+        currency_field: "currency_id",
+        aggregator: "sum_currency",
+    });
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <field name="amount" sum="Sum"/>
+                <field name="currency_id"/>
+            </list>
+        `,
+        groupBy: ["currency_id"],
+    });
+    // aggregates are already in the company currency, the total doesn't convert them again
+    expect(`.o_group_header:first`).toHaveText("USD 3 records $ 800.00", { inline: true });
+    expect(`.o_group_header:last`).toHaveText("EUR 1 record $ 1,200.00", { inline: true });
+    expect(`.o_list_footer .o_list_number span`).toHaveText("$ 2,000.00?");
+});
+
 test(`monetary aggregates in grouped list (!= currencies in same group, delete)`, async () => {
     await mountView({
         resModel: "foo",
@@ -7801,9 +7909,8 @@ test(`display a tooltip on a field`, async () => {
 
     await hover(`th[data-name="foo"] div`);
     await runAllTimers();
-    expect(`.o-tooltip .o-tooltip--technical`).toHaveCount(0);
-    expect(`.o-tooltip`).toHaveCount(1);
-    expect(`.o-tooltip`).toHaveText("Foo");
+    // the label is entirely displayed, so the tooltip would only repeat it
+    expect(`.o-tooltip`).toHaveCount(0);
 
     serverState.debug = "1";
 
@@ -7832,6 +7939,66 @@ test("field (with help) tooltip in non debug mode", async function () {
     await runAllTimers();
     expect(`.o-tooltip`).toHaveCount(1);
     expect(`.o-tooltip`).toHaveText("Foo\nThis is a foo field");
+});
+
+test.tags("desktop");
+test("field (with help) tooltip displays the label of the arch", async function () {
+    Foo._fields.foo.help = "This is a foo field";
+    await mountView({
+        type: "list",
+        resModel: "foo",
+        arch: `<list><field name="foo" string="Custom"/></list>`,
+    });
+    await hover(`th[data-name="foo"] div`);
+    await runAllTimers();
+    expect(`.o-tooltip`).toHaveCount(1);
+    expect(`.o-tooltip`).toHaveText("Custom\nThis is a foo field");
+});
+
+test.tags("desktop");
+test(`no tooltip on a column header if its label is entirely displayed`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `<list><field name="foo"/></list>`,
+    });
+
+    const labelEl = queryOne(`th[data-name="foo"] div span`);
+    expect(labelEl.scrollWidth).toBe(labelEl.clientWidth); // the label isn't truncated
+
+    await hover(`th[data-name="foo"] div`);
+    await runAllTimers();
+    expect(`.o-tooltip`).toHaveCount(0);
+});
+
+test.tags("desktop");
+test(`tooltip on a column header if its label is truncated`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo" string="A very long column label that certainly does not fit in the space available for that column"/>
+                <field name="bar"/>
+                <field name="int_field"/>
+                <field name="m2o"/>
+                <field name="qux"/>
+                <field name="date"/>
+                <field name="datetime"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+            </list>`,
+    });
+
+    const labelEl = queryOne(`th[data-name="foo"] div span`);
+    expect(labelEl.scrollWidth).toBeGreaterThan(labelEl.clientWidth); // the label is truncated
+
+    await hover(`th[data-name="foo"] div`);
+    await runAllTimers();
+    expect(`.o-tooltip`).toHaveCount(1);
+    expect(`.o-tooltip`).toHaveText(
+        "A very long column label that certainly does not fit in the space available for that column"
+    );
 });
 
 test(`support row decoration`, async () => {
@@ -11125,6 +11292,31 @@ test(`list with handle widget`, async () => {
     expect(`.o_data_row:eq(3) [name='amount']`).toHaveText("1,200", {
         message: "new first record should have amount 1,200",
     });
+});
+
+test(`list with handle widget on a readonly field`, async () => {
+    Foo._fields.int_field = fields.Integer({ readonly: true });
+    onRpc("web_resequence", () => {
+        expect.step("web_resequence");
+    });
+
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="int_field" widget="handle"/>
+                <field name="amount" widget="float" digits="[5,0]"/>
+            </list>
+        `,
+    });
+    expect(`.o_row_draggable`).toHaveCount(0);
+    expect(`.o_field_handle:first span`).not.toBeEnabled();
+    expect(queryAllTexts(`.o_data_cell[name='amount']`)).toEqual(["0", "500", "1,200", "300"]);
+
+    await contains(`tbody tr:eq(3) .o_handle_cell`).dragAndDrop(queryFirst(`tbody tr:eq(1)`));
+    expect.verifySteps([]);
+    expect(queryAllTexts(`.o_data_cell[name='amount']`)).toEqual(["0", "500", "1,200", "300"]);
 });
 
 test.tags("desktop");
@@ -15523,6 +15715,118 @@ test(`cell-level keyboard navigation in non-editable list`, async () => {
 });
 
 test.tags("desktop");
+test(`keyboard navigation: reach and leave the optional fields column in rows`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <field name="int_field" optional="show"/>
+            </list>
+        `,
+    });
+
+    await press("ArrowDown");
+    await press("ArrowDown");
+    await press("ArrowRight");
+    await press("ArrowRight");
+    await animationFrame();
+    expect(`tbody tr:eq(0) .o_field_cell[name=int_field]`).toBeFocused();
+
+    // the cell below the optional fields toggler is reachable...
+    await press("ArrowRight");
+    await animationFrame();
+    expect(`tbody tr:eq(0) td:last-child`).toBeFocused();
+
+    // ...it is the last cell, so ArrowRight keeps the focus there...
+    await press("ArrowRight");
+    await animationFrame();
+    expect(`tbody tr:eq(0) td:last-child`).toBeFocused();
+
+    // ...and the other arrows still move away from it
+    await press("ArrowDown");
+    await animationFrame();
+    expect(`tbody tr:eq(1) td:last-child`).toBeFocused();
+
+    await press("ArrowUp");
+    await animationFrame();
+    expect(`tbody tr:eq(0) td:last-child`).toBeFocused();
+
+    await press("ArrowLeft");
+    await animationFrame();
+    expect(`tbody tr:eq(0) .o_field_cell[name=int_field]`).toBeFocused();
+});
+
+test.tags("desktop");
+test(`keyboard navigation: reach and leave the optional fields toggler in header`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <field name="int_field" optional="show"/>
+            </list>
+        `,
+    });
+
+    await press("ArrowDown");
+    await animationFrame();
+    expect(`thead th.o_list_record_selector input`).toBeFocused();
+
+    await press("ArrowRight");
+    await press("ArrowRight");
+    await animationFrame();
+    expect(`thead th[data-name=int_field]`).toBeFocused();
+
+    await press("ArrowRight");
+    await animationFrame();
+    expect(`thead th.o_list_actions_header`).toBeFocused();
+
+    await press("ArrowLeft");
+    await animationFrame();
+    expect(`thead th[data-name=int_field]`).toBeFocused();
+
+    await press("ArrowRight");
+    await press("ArrowDown");
+    await animationFrame();
+    expect(`tbody tr:eq(0) td:last-child`).toBeFocused();
+
+    await press("ArrowUp");
+    await animationFrame();
+    expect(`thead th.o_list_actions_header`).toBeFocused();
+});
+
+test.tags("desktop");
+test(`keyboard navigation: tab from the optional fields cell of the edited row`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list editable="bottom">
+                <field name="foo"/>
+                <field name="int_field" optional="show"/>
+            </list>
+        `,
+    });
+
+    // put the first row in edition
+    await contains(`.o_data_row:eq(0) [name=foo]`).click();
+    expect(`.o_data_row:eq(0)`).toHaveClass("o_selected_row");
+
+    // focus the empty cell below the optional fields toggler
+    await contains(`.o_data_row:eq(0) td:last-child`).click();
+    expect(`.o_data_row:eq(0) td:last-child`).toBeFocused();
+
+    // Tab behaves like on the last field: the next row is edited
+    await press("Tab");
+    await animationFrame();
+    expect(`.o_data_row:eq(1)`).toHaveClass("o_selected_row");
+    expect(`.o_data_row:eq(1) [name=foo] input`).toBeFocused();
+});
+
+test.tags("desktop");
 test(`keyboard navigation from last cell in editable list`, async () => {
     await mountView({
         resModel: "foo",
@@ -18368,10 +18672,6 @@ test(`list view with default_group_by`, async () => {
     });
     expect(`.o_list_renderer table`).toHaveClass("o_list_table_grouped");
     expect(`.o_group_header`).toHaveCount(2);
-    // open search bar in mobile
-    if (isSmall()) {
-        await contains(".o_control_panel_navigation > button").click();
-    }
     expect(`.o_searchview_facet`).toHaveCount(1);
     expect(`.o_searchview_facet`).toHaveText("Bar");
     expect.verifySteps(["web_read_group1"]);
@@ -18422,10 +18722,6 @@ test(`list view with multi-fields default_group_by`, async () => {
     });
     expect(`.o_list_renderer table`).toHaveClass("o_list_table_grouped");
     expect(`.o_group_header`).toHaveCount(3);
-    // open search bar in mobile
-    if (isSmall()) {
-        await contains(".o_control_panel_navigation > button").click();
-    }
     expect(`.o_searchview_facet`).toHaveCount(1);
     expect(`.o_searchview_facet`).toHaveText("Foo\n>\nBar");
     expect.verifySteps(["web_read_group1"]);
@@ -20857,10 +21153,6 @@ test(`cache web_read_group: do not send opening_info if not necessary`, async ()
     expect(`.o_group_header`).toHaveCount(1);
 
     // Do not follow the same steps as earlier, directly remove the filter
-    if (isSmall()) {
-        // Toggle searchbar in mobile
-        await contains(`.o_control_panel_navigation [data-icon='search']`).click();
-    }
     await contains(".o_searchview_facet [data-icon='close']").click();
     expect(`.o_group_header`).toHaveCount(4);
 
@@ -21160,6 +21452,8 @@ test(`multi_edit: edit field with operator with localization`, async () => {
     await checkFieldValue("amount", "*=1.4", "Amount * 1.4");
     await checkFieldValue("amount", "- =1.4", "Amount - 1.4");
     await checkFieldValue("amount", "+= 1.4", "Amount + 1.4");
+    await checkFieldValue("amount", "*=(1+0.4)", "Amount * 1.4");
+    await checkFieldValue("amount", "-= 2*0.7", "Amount - 1.4");
 
     let field = "amount";
     await contains(`.o_data_cell[name=${field}]`).click();
@@ -21562,6 +21856,34 @@ test(`column tag: stacks multiple fields in a single cell`, async () => {
     ).toHaveCount(2, { message: "Both sub-fields appear in the second cell" });
 });
 
+test(`column tag: empty value in a stacked cell`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <column>
+                    <field name="int_field"/>
+                    <field name="date"/>
+                </column>
+            </list>
+        `,
+    });
+
+    // only the first record has a date
+    const dates = queryAll(`tbody .o_column_group_field[data-field-name='date']`);
+    expect(dates).toHaveLength(4);
+    expect(dates[0]).toHaveText("Jan 25, 2017");
+    expect(dates[1]).toHaveText("\u00a0", {
+        raw: true,
+        message: "an empty stacked value is rendered as a non-breaking space",
+    });
+    expect(queryRect(dates[1]).height).toBe(queryRect(dates[0]).height, {
+        message: "an empty stacked value is as tall as a filled one, keeping stacks aligned",
+    });
+});
+
 test(`column tag: uses string attribute as header label`, async () => {
     await mountView({
         resModel: "foo",
@@ -21857,6 +22179,35 @@ test(`column tag: optional attribute on sub-fields shows/hides individual sub-fi
     ).toHaveCount(2);
 });
 
+test(`column tag: column is hidden when all its fields are optional and disabled`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list>
+                <field name="foo"/>
+                <column>
+                    <field name="int_field" optional="show"/>
+                    <field name="date" optional="hide"/>
+                </column>
+            </list>
+        `,
+    });
+
+    // Disable int_field: no sub-field is left, so the whole column disappears
+    await contains(`table .o_optional_columns .dropdown-toggle`).click();
+    await contains(`.o-dropdown-item:eq(0)`).click();
+    expect(`thead th:not(.o_list_record_selector)`).toHaveCount(2);
+    expect(`tbody tr:eq(0) td:not(.o_list_record_selector)`).toHaveCount(2);
+
+    // Enable date: the column is back, with date only
+    await contains(`.o-dropdown-item:eq(1)`).click();
+    expect(`thead th:not(.o_list_record_selector)`).toHaveCount(3);
+    expect(
+        `tbody tr:eq(0) td:not(.o_list_record_selector):eq(1) .o_column_group_field`
+    ).toHaveCount(1);
+});
+
 test(`column tag: aggregate computed for first aggregatable stacked field`, async () => {
     await mountView({
         resModel: "foo",
@@ -22014,8 +22365,12 @@ test(`column tag: required styling is applied to the required sub-field`, async 
     const groupFields = queryAll(`.o_selected_row td[name='foo'] .o_column_group_field`);
     expect(groupFields[0]).toHaveClass("o_required_modifier");
     expect(groupFields[1]).not.toHaveClass("o_required_modifier");
-    expect(groupFields[0]).toHaveStyle({ "border-bottom-width": "1px" });
-    expect(groupFields[1]).toHaveStyle({ "border-bottom-width": "0px" });
+    expect(groupFields[0]).toHaveStyle({ "border-bottom-width": "0px" });
+    expect(`.o_selected_row td[name='foo']`).toHaveStyle({ "border-bottom-width": "0px" });
+    // the cell stacks several fields, so the underline is carried by the input
+    expect(`.o_selected_row .o_field_widget[name='foo'] .o_input`).toHaveStyle({
+        "border-bottom-width": "1px",
+    });
 });
 
 test.tags("desktop");
@@ -22042,7 +22397,7 @@ test(`column tag: invalid styling is applied to the invalid sub-field`, async ()
     expect(groupFields[0]).toHaveClass("o_invalid_cell");
     expect(groupFields[1]).not.toHaveClass("o_invalid_cell");
     expect(`.o_selected_row td.o_invalid_cell`).toHaveCount(0, {
-        message: "the cell itself is never marked, only its sub-fields",
+        message: "a cell stacking several fields is not marked, only its sub-fields",
     });
 
     await contains(`.o_selected_row [name='foo'] input`).edit("abc");
@@ -22073,8 +22428,39 @@ test(`column tag: readonly styling is applied to the readonly sub-field`, async 
     expect(groupFields[1]).not.toHaveClass("o_readonly_modifier");
     expect(groupFields[1]).not.toHaveClass("text-muted");
     expect(`.o_selected_row td.o_readonly_modifier`).toHaveCount(0, {
-        message: "the cell itself is never marked, only its sub-fields",
+        message: "a cell stacking several fields is not marked, only its sub-fields",
     });
+});
+
+test.tags("desktop");
+test(`column tag: a lone visible field is styled on the cell only`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list editable="bottom">
+                <field name="date"/>
+                <column>
+                    <field name="int_field" readonly="1" decoration-danger="1"/>
+                    <field name="foo" invisible="1"/>
+                </column>
+            </list>
+        `,
+    });
+
+    expect(`.o_data_row:eq(1) td[name='int_field']`).toHaveClass("text-danger");
+    expect(`.o_data_row:eq(1) .o_column_group_field`).not.toHaveClass("text-danger");
+
+    await contains(`.o_data_row:eq(0) td[name='date']`).click();
+    expect(`.o_data_row:eq(0)`).toHaveClass("o_selected_row");
+    expect(`.o_selected_row td[name='int_field']`).toHaveClass([
+        "o_readonly_modifier",
+        "text-muted",
+    ]);
+    expect(`.o_selected_row td[name='int_field']`).not.toHaveClass("o_stacked_fields");
+    expect(`.o_selected_row .o_column_group_field`).toHaveCount(1);
+    expect(`.o_selected_row .o_column_group_field`).not.toHaveClass("o_readonly_modifier");
+    expect(`.o_selected_row .o_column_group_field`).not.toHaveClass("text-muted");
 });
 
 test.tags("desktop");
@@ -22105,6 +22491,36 @@ test(`column tag: Tab navigation skips a column group only if all its fields are
     await animationFrame();
     expect(`.o_data_row:eq(0)`).toHaveClass("o_selected_row");
     expect(`.o_selected_row td[name='date'] [name='int_field'] input`).toBeFocused();
+});
+
+test.tags("desktop");
+test(`column tag: Tab navigation skips a lone readonly many2one of a column group`, async () => {
+    await mountView({
+        resModel: "foo",
+        type: "list",
+        arch: `
+            <list editable="bottom">
+                <field name="foo"/>
+                <column>
+                    <field name="m2o" readonly="1"/>
+                    <field name="bar" invisible="1"/>
+                </column>
+                <field name="int_field"/>
+            </list>
+        `,
+    });
+
+    await contains(`.o_data_row:eq(0) td[name='foo']`).click();
+    expect(`.o_selected_row [name='foo'] input`).toBeFocused();
+
+    // the readonly many2one renders a tabable link
+    await press("Tab");
+    await animationFrame();
+    expect(`.o_selected_row [name='int_field'] input`).toBeFocused();
+
+    await press("shift+Tab");
+    await animationFrame();
+    expect(`.o_selected_row [name='foo'] input`).toBeFocused();
 });
 
 test.tags("desktop");
@@ -22470,4 +22886,32 @@ test("Empty Groups: filter out empty groups", async () => {
     await contains(".modal-footer .btn-primary").click();
 
     expect(".o_group_header").toHaveCount(1);
+});
+
+test("handles empty column node", async () => {
+    await mountView({
+        type: "list",
+        resModel: "foo",
+        arch: `
+            <list>
+                <column/>
+                <field name="display_name" />
+            </list>
+        `,
+    });
+    expect(".o_list_view th:not(.o_list_record_selector)").toHaveCount(1);
+});
+
+test("handles column node with untolerrated content", async () => {
+    await mountView({
+        type: "list",
+        resModel: "foo",
+        arch: `
+            <list>
+                <column><button name="a" type="obj" string="button"/></column>
+                <field name="display_name" />
+            </list>
+        `,
+    });
+    expect(".o_list_view th:not(.o_list_record_selector)").toHaveCount(1);
 });

@@ -80,7 +80,11 @@ class PosSession(models.Model):
         payments = orders.payment_ids.filtered(lambda p: p.payment_method_id.type != "pay_later")
         cash_payment_method_ids = self.payment_method_ids.filtered(lambda pm: pm.type == 'cash')
         default_cash_payment_method_id = cash_payment_method_ids[0] if cash_payment_method_ids else None
-        default_cash_payments = payments.filtered(lambda p: p.payment_method_id == default_cash_payment_method_id) if default_cash_payment_method_id else self.env['pos.payment']
+        default_cash_payments = payments.filtered(
+            lambda p: p.payment_method_id == default_cash_payment_method_id
+            and not p.pos_order_id.is_singly_invoiced
+            and not p.pos_order_id.is_globally_invoiced,
+        ) if default_cash_payment_method_id else self.env['pos.payment']
         non_cash_payment_method_ids = self.payment_method_ids - default_cash_payment_method_id if default_cash_payment_method_id else self.payment_method_ids
         non_cash_payments_grouped_by_method_id = {pm.id: orders.payment_ids.filtered(lambda p: p.payment_method_id == pm) for pm in non_cash_payment_method_ids}
 
@@ -98,11 +102,5 @@ class PosSession(models.Model):
             last_line = self.bank_statement_line_ids[:1]
             last_line.employee_id = employee_id
 
-    def get_cash_in_out_list(self):
-        cash_in_out_list = super().get_cash_in_out_list()
-        if self.config_id.module_pos_hr:
-            for cash_in_out in cash_in_out_list:
-                cash_move = self.env['account.bank.statement.line'].browse(cash_in_out['id'])
-                if cash_move.employee_id:
-                    cash_in_out['cashier_name'] = cash_move.partner_id.name
-        return cash_in_out_list
+    def _get_cash_move_cashier_name(self, cash_move):
+        return cash_move.employee_id.name or super()._get_cash_move_cashier_name(cash_move)

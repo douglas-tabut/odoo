@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:43+0000\n"
+"POT-Creation-Date: 2026-10-30 17:40+0000\n"
 "PO-Revision-Date: 2026-08-31 19:31+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-s19-4/"
@@ -452,6 +452,12 @@ msgstr "1 cột"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "1 for one-tailed, 2 for two-tailed."
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "1 is hidden"
 msgstr ""
 
 #. module: spreadsheet
@@ -1504,7 +1510,7 @@ msgstr "Tự động"
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
-msgid "Automatic evaluation is disabled. Press F9 to recalculate."
+msgid "Automatic evaluation is disabled. Press"
 msgstr ""
 
 #. module: spreadsheet
@@ -1804,7 +1810,7 @@ msgstr ""
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid "By %(header)s"
+msgid "By %(title)s"
 msgstr ""
 
 #. module: spreadsheet
@@ -2231,7 +2237,7 @@ msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/chart_menu.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/chart_menu.js:0
 msgid "Chart Odoo Link"
 msgstr ""
 
@@ -5010,31 +5016,31 @@ msgstr "Đi đến %(label)s"
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/figure_component.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/figure_component.js:0
 msgid "Go to Baseline record"
 msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/figure_component.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/figure_component.js:0
 msgid "Go to Baseline records"
 msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/figure_component.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/figure_component.js:0
 msgid "Go to Key record"
 msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/figure_component.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/figure_component.js:0
 msgid "Go to Key records"
 msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_link/figure_component.js:0
+#: code:addons/spreadsheet/static/src/chart/odoo_link/components/figure_component.js:0
 msgid "Go to link"
 msgstr ""
 
@@ -7045,6 +7051,12 @@ msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "No region is available"
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "No results"
 msgstr ""
@@ -8159,6 +8171,12 @@ msgstr "Khu vực"
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "Region %(region)s is not available"
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Reject the input"
 msgstr "Từ chối thông tin nhập vào"
 
@@ -9222,6 +9240,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Shows intensity variation across days of the year."
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid "Shows occurrences for each time slot."
 msgstr ""
 
 #. module: spreadsheet
@@ -10387,6 +10411,12 @@ msgstr "Ký tự trong text_to_search để bắt đầu tìm kiếm."
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "The chart definition is invalid for an unknown reason"
 msgstr "Định nghĩa biểu đồ không hợp lệ vì lý do không xác định"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "The chart is deactivated"
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -13917,6 +13947,14 @@ msgstr "Thao tác này không được phép với nhiều lựa chọn."
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "This pivot has no cell missing on this sheet"
 msgstr "Pivot này không có ô nào bị thiếu trên trang tính này"
@@ -15508,6 +15546,12 @@ msgstr "ngày chính xác"
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "here"
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "in the past month"
 msgstr "trong tháng trước"
@@ -15607,6 +15651,12 @@ msgstr "một năm trước"
 #: code:addons/spreadsheet/static/src/global_filters/helpers.js:0
 msgid "or"
 msgstr "hay"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "or F9 to recalculate."
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript

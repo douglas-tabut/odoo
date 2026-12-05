@@ -36,11 +36,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0beta\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:41+0000\n"
-"PO-Revision-Date: 2026-08-31 12:55+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Polish <https://translate.odoo.com/projects/odoo-s19-4/crm/pl/"
-">\n"
+"POT-Creation-Date: 2026-11-06 17:38+0000\n"
+"PO-Revision-Date: 2026-11-26 10:10+0000\n"
+"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"Language-Team: Polish <https://translate.odoo.com/projects/odoo-20/crm/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -48,7 +47,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm
 #: model:ir.model.fields,field_description:crm.field_crm_team__lead_all_assigned_month_count
@@ -339,21 +338,21 @@ msgstr ""
 msgid ""
 "<t>\n"
 "Hi <t t-out=\"object.partner_id and object.partner_id.name or ''\">Acme "
-"Corporation</t>,<br/><br/>\n"
+"Corporation</t>,<br><br>\n"
 "Welcome to <t t-out=\"object.company_id.name or ''\">My Company (San "
 "Francisco)</t>.\n"
 "It's great to meet you! Now that you're on board, you'll discover what <t t-"
 "out=\"object.company_id.name or ''\">My Company (San Francisco)</t> has to "
 "offer. My name is <t t-out=\"object.user_id.name or ''\">Marc Demo</t> and "
-"I'll help you get the most out of Odoo. Could we plan a quick demo soon?<br/"
-">\n"
-"Feel free to reach out at any time!<br/><br/>\n"
-"Best,<br/>\n"
+"I'll help you get the most out of Odoo. Could we plan a quick demo soon?"
+"<br>\n"
+"Feel free to reach out at any time!<br><br>\n"
+"Best,<br>\n"
 "<t t-if=\"object.user_id\">\n"
 "    <b><t t-out=\"object.user_id.name or ''\">Marc Demo</t></b>\n"
-"    <br/>Email: <t t-out=\"object.user_id.email or "
+"    <br>Email: <t t-out=\"object.user_id.email or "
 "''\">mark.brown23@example.com</t>\n"
-"    <br/>Phone: <t t-out=\"object.user_id.phone or ''\">+1 650-123-4567</t>\n"
+"    <br>Phone: <t t-out=\"object.user_id.phone or ''\">+1 650-123-4567</t>\n"
 "</t>\n"
 "<t t-else=\"\">\n"
 "    <t t-out=\"object.company_id.name or ''\">My Company (San Francisco)</"
@@ -421,7 +420,7 @@ msgstr "Akceptuj wiadomości od"
 #. module: crm
 #: model:ir.model,name:crm.model_res_groups
 msgid "Access Groups"
-msgstr ""
+msgstr "Grupy dostępu"
 
 #. module: crm
 #. odoo-javascript
@@ -617,7 +616,7 @@ msgstr "Aliasowany model"
 #. module: crm
 #. odoo-javascript
 #: code:addons/crm/static/src/components/team_switcher/team_switcher.js:0
-msgid "All Sales Teams"
+msgid "All Teams"
 msgstr ""
 
 #. module: crm
@@ -1345,7 +1344,7 @@ msgstr "Podsumowanie"
 #. module: crm
 #: model:ir.model,name:crm.model_discuss_channel
 msgid "Discussion Channel"
-msgstr ""
+msgstr "Kanał dyskusji"
 
 #. module: crm
 #: model:ir.model.fields,field_description:crm.field_calendar_event__display_name
@@ -1466,7 +1465,7 @@ msgstr "Kryterium domeny e-mail"
 #. odoo-javascript
 #: code:addons/crm/static/src/components/lead_generation_dropdown/lead_generation_dropdown.js:0
 msgid "Email Marketing"
-msgstr ""
+msgstr "E-mail Marketing"
 
 #. module: crm
 #: model:ir.model.fields,field_description:crm.field_crm_lead__email_state
@@ -2325,7 +2324,7 @@ msgstr ""
 #: code:addons/crm/static/src/components/promote_mail_plugins_dialog/promote_mail_plugins_dialog.xml:0
 #: code:addons/crm/static/src/views/crm_form/crm_pls_tooltip_button.xml:0
 msgid "Learn More"
-msgstr ""
+msgstr "Dowiedz się więcej"
 
 #. module: crm
 #. odoo-javascript
@@ -3034,6 +3033,129 @@ msgid ""
 "Compare revenues with forecasts and budgets in real time.\n"
 "\n"
 msgstr ""
+"Odoo CRM\n"
+"--------\n"
+"\n"
+"Zwiększ produktywność sprzedaży, popraw wskaźniki wygranych, zwiększ "
+"przychody dzięki Odoo\n"
+"<a href=\"https://www.odoo.com/app/crm\">Open Source CRM</a>.\n"
+"\n"
+"Zarządzaj lejkiem sprzedażowym bez wysiłku. Przyciągaj leady, kontynuuj "
+"rozmowy telefoniczne i spotkania.\n"
+"Analizuj jakość swoich leadów, aby podejmować świadome\n"
+"decyzje i oszczędzaj czas, integrując wiadomości e-mail bezpośrednio z "
+"aplikacją.\n"
+"\n"
+"Twój lejek sprzedaży, tak jak lubisz\n"
+"--------------------------------------\n"
+"\n"
+"Śledź lejek okazji dzięki rewolucyjnemu widokowi kanban. Pracuj\n"
+"wewnątrz lejka sprzedaży i uzyskaj natychmiastowe wizualne informacje o "
+"kolejnych działaniach,\n"
+"nowych wiadomościach, najważniejszych szansach i oczekiwanych przychodach.\n"
+"\n"
+"Łatwe zarządzanie leadami\n"
+"-------------------------\n"
+"\n"
+"Automatycznie twórz leady z przychodzących wiadomości e-mail. Analizuj "
+"efektywność leadów i \n"
+"porównuj wydajność według kampanii, kanałów lub zespołu sprzedaży.\n"
+"\n"
+"Znajdź duplikaty, połącz leady i przypisz je do właściwego sprzedawcy w "
+"jednej operacji. \n"
+"Spędzaj mniej czasu na administracji, a więcej na kwalifikowaniu leadów.\n"
+"\n"
+"Organizuj swoje okazje\n"
+"---------------------------\n"
+"\n"
+"Uporządkuj swoje okazje, aby skupić się na najlepszych ofertach. Zarządzaj "
+"wszystkimi\n"
+"interakcjami z klientami w ramach szansy, takimi jak e-maile, rozmowy "
+"telefoniczne,\n"
+"notatki wewnętrzne, spotkania i oferty.\n"
+"\n"
+"Śledź okazje, które Cię interesują, aby otrzymywać powiadomienia o "
+"określonych zdarzeniach:\n"
+"wygrana lub przegrana transakcja, zmiana etapu, nowe zapotrzebowanie klienta "
+"itp.\n"
+"\n"
+"Integracja i automatyzacja poczty e-mail\n"
+"--------------------------------\n"
+"\n"
+"Pracuj z aplikacjami e-mail, z których już korzystasz na co dzień. "
+"Niezależnie od tego, czy\n"
+"firma korzysta z Microsoft Outlook czy Gmaila, nikt nie musi zmieniać "
+"sposobu\n"
+"pracy, dzięki czemu wszyscy pozostaną produktywni.\n"
+"\n"
+"Automatyczne kierowanie, sortowanie i filtrowanie przychodzących wiadomości "
+"e-mail. Odoo CRM obsługuje przychodzącą pocztę\n"
+"i kieruje ją do odpowiednich okazji lub zespołu sprzedaży. Nowe leady są\n"
+"tworzone na bieżąco, a zainteresowani sprzedawcy są powiadamiani "
+"automatycznie.\n"
+"\n"
+"Agenda współpracy\n"
+"--------------------\n"
+"\n"
+"Planuj spotkania i rozmowy telefoniczne za pomocą zintegrowanego kalendarza. "
+"Możesz\n"
+"zobaczyć harmonogram swój i swoich współpracowników w jednym widoku. Jako "
+"menedżer możesz łatwo\n"
+"zobaczyć, czym zajmuje się Twój zespół.\n"
+"\n"
+"Automatyzacja leadów i kampanie marketingowe\n"
+"---------------------------------------\n"
+"\n"
+"Zwiększ wydajność, automatyzując zadania za pomocą Odoo <a href=\"https://"
+"www.odoo.com/app/crm\">CRM</a>.\n"
+"\n"
+"Skorzystaj z naszych kampanii marketingowych, aby zautomatyzować "
+"pozyskiwanie leadów, działania następcze i promocje.\n"
+"Zdefiniuj zautomatyzowane działania (np. poproś sprzedawcę o telefon, wyślij "
+"wiadomość e-mail, ...)\n"
+"na podstawie wyzwalaczy (brak aktywności od 20 dni, odpowiedź na promocyjny "
+"e-mail itp.)\n"
+"\n"
+"Optymalizuj kampanie od leadu do zamknięcia, na każdym kanale. Podejmuj "
+"mądrzejsze decyzje\n"
+"o tym, gdzie inwestować i pokazywać wpływ działań marketingowych na wyniki "
+"finansowe firmy.\n"
+"\n"
+"Dostosuj swój cykl sprzedaży\n"
+"--------------------------\n"
+"\n"
+"Dostosuj swój cykl sprzedaży, konfigurując etapy sprzedaży, które idealnie "
+"pasują do Twojego\n"
+"podejścia do sprzedaży. Kontroluj statystyki, aby uzyskać dokładne prognozy "
+"i poprawić\n"
+"wyniki sprzedaży na każdym etapie relacji z klientem.\n"
+"\n"
+"Zwiększ zaangażowanie dzięki grywalizacji\n"
+"----------------------------------\n"
+"\n"
+"### Wykorzystaj naturalne pragnienie rywalizacji swojego zespołu\n"
+"\n"
+"Wzmacniaj dobre nawyki i poprawiaj wskaźniki wygranych dzięki rozpoznawaniu "
+"w czasie rzeczywistym i\n"
+"nagrodom inspirowanym [mechaniką gier](http://en.wikipedia.org/wiki/"
+"Gamification).\n"
+"Dostosuj zespoły sprzedaży do jasnych celów biznesowych dzięki wyzwaniom, "
+"osobistym celom i tablicom liderów zespołu.\n"
+"\n"
+"### Tablice liderów\n"
+"\n"
+"Promuj liderów i rywalizację wśród zespołów sprzedaży za pomocą wskaźników "
+"wydajności.\n"
+"\n"
+"### Cele osobiste\n"
+"\n"
+"Przypisywanie użytkownikom jasnych celów w celu dostosowania ich do celów "
+"firmy.\n"
+"\n"
+"### Cele zespołu\n"
+"\n"
+"Porównywanie przychodów z prognozami i budżetami w czasie rzeczywistym.\n"
+"\n"
 
 #. module: crm
 #: model_terms:ir.actions.act_window,help:crm.crm_case_form_view_salesteams_opportunity
@@ -3141,6 +3263,7 @@ msgstr "Szanse przypisane do mnie"
 #: model:ir.model.fields.selection,name:crm.selection__crm_lead__type__opportunity
 #: model_terms:ir.ui.view,arch_db:crm.crm_activity_report_view_search
 #: model_terms:ir.ui.view,arch_db:crm.crm_case_tree_view_oppor
+#: model_terms:ir.ui.view,arch_db:crm.crm_opportunity_report_view_search
 #: model_terms:ir.ui.view,arch_db:crm.crm_team_view_kanban_dashboard
 #: model_terms:ir.ui.view,arch_db:crm.view_crm_case_opportunities_filter
 msgid "Opportunity"
@@ -3535,7 +3658,7 @@ msgstr "Przychody cykliczne"
 #. module: crm
 #: model_terms:ir.ui.view,arch_db:crm.crm_lead_view_form
 msgid "Reference"
-msgstr ""
+msgstr "Odniesienie"
 
 #. module: crm
 #: model:ir.model.fields,field_description:crm.field_crm_lead__referred
@@ -3944,7 +4067,7 @@ msgstr "Podtyp"
 #. odoo-javascript
 #: code:addons/crm/static/src/components/lead_generation_dropdown/lead_generation_dropdown.js:0
 msgid "Survey"
-msgstr ""
+msgstr "Ankieta"
 
 #. module: crm
 #: model_terms:ir.ui.view,arch_db:crm.crm_lead_view_form
@@ -3984,7 +4107,7 @@ msgstr "Znaczniki:"
 #. odoo-javascript
 #: code:addons/crm/static/src/views/crm_search_model.js:0
 msgid "Team"
-msgstr ""
+msgstr "Zespół"
 
 #. module: crm
 #: model:ir.ui.menu,name:crm.sales_team_menu_team_pipeline
@@ -4297,7 +4420,7 @@ msgstr "Pozytywne aspekty"
 #. module: crm
 #: model:ir.module.module,summary:base.module_crm
 msgid "Track leads and close opportunities"
-msgstr ""
+msgstr "Śledź potencjalnych klientów i zamykaj szanse"
 
 #. module: crm
 #: model_terms:ir.ui.view,arch_db:crm.crm_activity_report_view_search

@@ -404,9 +404,7 @@
     </template>
 
     <template id="website_sale.badge_extra_price" name="Badge Extra Price">
-        <t t-if="combination_info['show_extra_price']">
-            <t t-set="price_extra" t-value="ptav._get_extra_price(website.currency_id)"/>
-        </t>
+        <t t-set="price_extra" t-value="ptav._get_extra_price(website.currency_id)"/>
         <span
             t-if="ptav.show_price_extra and price_extra"
             t-attf-class="{{'badge text-bg-primary' if attribute.display_type != 'pills' else 'small text-muted'}}"
@@ -623,9 +621,7 @@
                         Subscribe
                     </button>
                 </div>
-                <div id="stock_notification_input_incorrect" class="d-none form-text text-danger">
-                    Invalid email
-                </div>
+                <div id="stock_notification_input_incorrect" class="d-none form-text text-danger"/>
             </div>
         </div>
     </template>
@@ -821,7 +817,7 @@
     <template id="website_sale.product_tags" name="Product Tags" active="True">
         <t t-set="visible_tags" t-value="all_product_tags.filtered('visible_to_customers')"/>
         <div
-            t-attf-class="o_product_tags o_field_tags {{ 'd-flex flex-wrap align-items-center gap-2 mb-2 mt-1' if visible_tags else '' }}"
+            t-attf-class="o_product_tags o_field_tags {{ 'd-flex flex-wrap align-items-center gap-2 mb-3 mt-1' if visible_tags else '' }}"
         >
             <a
                 t-foreach="visible_tags"
@@ -852,7 +848,7 @@
         <div t-field="product.website_description" position="after">
             <div class="oe_structure oe_structure_solo oe_unremovable oe_unmovable" id="oe_structure_website_sale_recommended_products" t-ignore="true" t-if="product.alternative_product_ids">
                 <section data-snippet="s_dynamic_snippet_products"
-                    class="oe_unmovable oe_unremovable o_no_save s_dynamic_snippet_products o_wsale_alternative_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_1"
+                    class="oe_website_sale oe_unmovable oe_unremovable o_no_save s_dynamic_snippet_products o_wsale_alternative_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_1"
                     data-name="Alternative Products" style="background-image: none;" t-att-data-filter-id="product._get_alternative_product_filter()"
                     data-template-key="website_sale.dynamic_filter_template_product_product_products_item" data-product-category-id="all" data-number-of-elements="4"
                     data-number-of-elements-small-devices="1" data-number-of-records="16" data-carousel-interval="5000" data-bs-original-title="" title="">
@@ -931,17 +927,16 @@
                 t-attf-class="css_quantity input-group {{'d-none' if combination_info['prevent_sale'] else 'd-inline-flex order-first'}} align-middle border"
                 contenteditable="false"
             >
-                <t t-set="minus_button_title"><t t-if="combination_info.get('minimum_qty_reached_message')" t-out="combination_info['minimum_qty_reached_message']"/><t t-else="">Remove one</t></t>
+                <t t-set="minimum_qty" t-value="combination_info.get('minimum_qty') or 1"/>
                 <button
                     name="minus_button"
                     class="btn btn-link pe-2 border-0"
-                    t-att-aria-label="minus_button_title"
-                    t-att-title="minus_button_title"
-                    t-att-data-min-qty-message="combination_info.get('minimum_qty_reached_message')"
+                    aria-label="Remove one"
+                    title="Remove one"
+                    t-att-disabled="minimum_qty &gt; 1"
                 >
                     <i class="oi text-600" data-icon="remove"/>
                 </button>
-                <t t-set="minimum_qty" t-value="combination_info.get('minimum_qty') or 1"/>
                 <input
                     type="text"
                     t-attf-class="form-control quantity text-center border-0"

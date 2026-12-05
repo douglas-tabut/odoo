@@ -214,6 +214,8 @@ export class Builder extends Component {
             publicAttachments: true,
             direction: "ltr",
             maxFontSize: 400,
+            responsiveFontSizeFallback: true,
+            saveScrollableTables: true,
         };
         this.editor = useEditor(config);
         this.props.onEditorLoad?.(this.editor);
@@ -265,8 +267,8 @@ export class Builder extends Component {
             editor: this.editor,
             editorBus: this.editorBus,
             triggerDomUpdated: this.triggerDomUpdated.bind(this),
-            editColorCombination: this.editColorCombination.bind(this),
-            editThemeOption: this.editThemeOption.bind(this),
+            editColorCombination: this.ThemeTab ? this.editColorCombination.bind(this) : undefined,
+            editThemeOption: this.ThemeTab ? this.editThemeOption.bind(this) : undefined,
         });
         onWillDestroy(() => {
             clearTimeout(this.tabTransitionFallbackTimeout);

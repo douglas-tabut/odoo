@@ -254,6 +254,12 @@ test("inlineElement inserts spaces between adjacent block elements", () => {
     expect(inlineHtml(markup`<div>Before</div><p>After</p>`).toString()).toBe("Before\u00a0After");
 });
 
+test("inlineElement inserts spaces between list items", () => {
+    expect(inlineHtml(markup`<p>Fruits</p><ul><li>Apple</li><li>Banana</li></ul>`).toString()).toBe(
+        "Fruits\u00a0Apple\u00a0Banana"
+    );
+});
+
 test("inlineElement copies rel and target attributes from links", () => {
     expect(
         inlineHtml(
@@ -262,4 +268,12 @@ test("inlineElement copies rel and target attributes from links", () => {
     ).toBe(
         '<a href="https://odoo.com" target="_blank" rel="noreferrer noopener">https://odoo.com</a>'
     );
+});
+
+test("inlineHtml keeps only the text of JS-handled links", () => {
+    expect(
+        inlineHtml(
+            markup`<a href="#" data-oe-type="highlight" data-oe-id="1">Pinned.</a> <a href="#" data-oe-type="pin-menu">See all.</a> <a href="/mail/view?model=res.partner&amp;res_id=3" data-oe-model="res.partner" data-oe-id="3">Mitchell</a>`
+        ).toString()
+    ).toBe("Pinned. See all. Mitchell");
 });

@@ -4,7 +4,8 @@ from urllib.parse import urlencode
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import urls
+from odoo.tools import float_repr, urls
+from odoo.tools.barcode import check_barcode_encoding
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment.logging import get_payment_logger
@@ -217,10 +218,68 @@ class PaymentTransaction(models.Model):
         return {
             "reference_id": self.reference,
             "description": f"{self.company_id.name}: {self.reference}",
-            "amount": {"currency_code": self.currency_id.name, "value": str(self.amount)},
             "payee": payee_data,
             **shipping_address_vals,
+            **self._paypal_prepare_line_items_payload(),
         }
+
+    def _paypal_prepare_line_items_payload(self):
+        """Prepare the amount and items payload.
+
+        :return: The amount and items payload
+        :rtype: dict
+        """
+        currency = self.currency_id
+        amount_vals = {"currency_code": currency.name, "value": str(self.amount)}
+        line_items = self._get_line_items().values()
+        total_amount = sum(line_item["total"] for line_item in line_items)
+        has_discounts = any(line_item["total"] < 0 for line_item in line_items)
+        has_nameless_items = any(not line_item["name"] for line_item in line_items)
+        is_partial_payment = currency.compare_amounts(total_amount, self.amount) != 0
+        if has_discounts or has_nameless_items or is_partial_payment:
+            return {"amount": amount_vals}
+        items = []
+        for line_item in line_items:
+            quantity = line_item["quantity"]
+            unit_amount = currency.round(line_item["total"] / quantity) if quantity else 0.0
+            if (
+                quantity < 1
+                or quantity != int(quantity)
+                or currency.compare_amounts(unit_amount * quantity, line_item["total"])
+            ):
+                # Force the quantity to 1, priced at the line total, for non-whole quantities or when
+                # the rounded unit amount does not add up to the total.
+                quantity, unit_amount = 1, line_item["total"]
+            item = {
+                "name": line_item["name"][:3000],
+                "description": line_item["description"][:4000],
+                "quantity": str(int(quantity)),
+                "unit_amount": {
+                    "currency_code": currency.name,
+                    "value": float_repr(unit_amount, currency.decimal_places),
+                },
+            }
+            if sku := line_item.get("sku"):
+                item["sku"] = sku[:127]
+            # Only accepts UPC codes, not other barcode encodings.
+            if (barcode := line_item.get("barcode")) and check_barcode_encoding(barcode, "upca"):
+                item["upc"] = {"type": "UPC-A", "code": barcode}
+            if (url := line_item.get("url")) and len(url) <= 2048:
+                item["url"] = url
+            if (
+                (image_url := line_item.get("image_url"))
+                and image_url.startswith("https://")
+                and len(image_url) <= 2048
+                and image_url.lower().endswith((".jpg", ".jpeg", ".png", ".gif"))
+            ):
+                item["image_url"] = image_url
+            items.append(item)
+
+        if not items:
+            return {"amount": amount_vals}
+        # The item total is required when items are sent.
+        amount_vals["breakdown"] = {"item_total": dict(amount_vals)}
+        return {"amount": amount_vals, "items": items}
 
     def _paypal_prepare_payment_source_payload(self, invoice_address_vals, has_shipping):
         """Prepare the payment source of the create order request payload.
@@ -288,27 +347,19 @@ class PaymentTransaction(models.Model):
         :rtype: dict
         """
         card_data = {"experience_context": {"return_url": return_url, "cancel_url": cancel_url}}
-        verification_method = {"verification": {"method": self._get_paypal_3ds_policy()}}
 
         if self.token_id:
             card_data["vault_id"] = self.token_id.provider_ref
-            card_data["stored_credential"] = {"usage": "SUBSEQUENT"}
-            if self.operation == "offline":
-                card_data["stored_credential"].update({
-                    "payment_initiator": "MERCHANT",
-                    "payment_type": "UNSCHEDULED",
-                })
-            else:
-                card_data["attributes"] = verification_method
-                card_data["stored_credential"].update({
-                    "payment_initiator": "CUSTOMER",
-                    "payment_type": "ONE_TIME",
-                })
+            card_data["stored_credential"] = {
+                "payment_initiator": "MERCHANT",
+                "payment_type": "UNSCHEDULED",
+                "usage": "SUBSEQUENT",
+            }
             return card_data
 
         card_data["name"] = self.partner_name
         card_data["billing_address"] = invoice_address_vals.get("address", {})
-        card_data["attributes"] = verification_method
+        card_data["attributes"] = {"verification": {"method": self._get_paypal_3ds_policy()}}
 
         if self.tokenize:
             card_data["stored_credential"] = {
@@ -336,7 +387,7 @@ class PaymentTransaction(models.Model):
                     "reference_id": self.reference,
                     "custom_id": self.reference,
                     "description": f"{self.company_id.name}: {self.reference}",
-                    "amount": {"currency_code": self.currency_id.name, "value": str(self.amount)},
+                    **self._paypal_prepare_line_items_payload(),
                 }
             ],
             "payment_source": {
@@ -391,12 +442,17 @@ class PaymentTransaction(models.Model):
         self.paypal_type = txn_type
 
         # Update the payment method
-        # TODO
+        payment_method_code = next(iter(payment_data.get("payment_source", {})), None)
+        payment_method = self.provider_id._get_pm_from_code(payment_method_code)
+        self.payment_method_id = payment_method or self.payment_method_id
 
         # Update the payment state.
         payment_status = payment_data.get("status")
 
-        if payment_status in const.PAYMENT_STATUS_MAPPING["pending"]:
+        if payment_status == "PAYER_ACTION_REQUIRED":
+            self._set_pending()
+            self.landing_route = payment_data.get("landing_route")
+        elif payment_status in const.PAYMENT_STATUS_MAPPING["pending"]:
             self._set_pending(state_message=payment_data.get("pending_reason"))
         elif payment_status in const.PAYMENT_STATUS_MAPPING["done"]:
             self._set_done()

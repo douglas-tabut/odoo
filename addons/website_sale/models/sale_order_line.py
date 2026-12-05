@@ -148,7 +148,7 @@ class SaleOrderLine(models.Model):
         :return: Whether the line is sellable or not.
         :rtype: bool
         """
-        return self.product_id._is_published() and not self.is_delivery
+        return bool(self.product_id) and self.product_id._is_published() and not self.is_delivery
 
     @api.depends("product_id")
     def _compute_is_donation(self):
@@ -178,6 +178,7 @@ class SaleOrderLine(models.Model):
             self.product_id, exclude_line=self, uom=self.product_uom_id
         )
 
+    # TODO: remove in master, only kept for databases whose cart template wasn't updated.
     def _get_minimum_qty_reached_message(self):
         """Return the message to display when the minimum quantity required to purchase the product
         is not reached.

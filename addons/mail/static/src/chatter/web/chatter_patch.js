@@ -27,6 +27,7 @@ import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { Record } from "@web/model/relational_model/record";
 import { FileUploader } from "@web/views/fields/file_handler";
+import { isMobileOS } from "@web/core/browser/feature_detection";
 
 const CHATTER_PANEL = Object.freeze({
     ATTACHMENT: "ATTACHMENT",
@@ -110,6 +111,7 @@ const chatterPatch = {
         this.loadingAttachmentTimeout = null;
         /** @type {Map<string, Function>} */
         this.uploadHandlers = new Map();
+        this.isMobileOS = isMobileOS();
         useCustomDropzone(
             this.rootRef,
             MailAttachmentDropzone,
@@ -205,30 +207,27 @@ const chatterPatch = {
         if ((!partnerIds.length && !email) || mode !== "message" || status(this) === "destroyed") {
             return;
         }
+        const thread = this.thread();
         const recipients = await this.keepLastSuggestedRecipientsUpdate.add(
             rpc("/mail/thread/recipients/get_suggested_recipients", {
-                thread_model: this.thread().model,
-                thread_id: this.thread().id,
+                thread_model: thread.model,
+                thread_id: thread.id,
                 partner_ids: partnerIds,
                 main_email: email,
             })
         );
-        if (status(this) === "destroyed" && !this.state.thread) {
-            return;
-        }
-        this.state.thread.suggestedRecipients = recipients.map((result) => ({
+        thread.suggestedRecipients = recipients.map((result) => ({
             display_name: result.display_name,
             email: result.email,
             partner_id: result.partner_id,
             name: result.name || result.email,
             recipient_type: result.recipient_type,
         }));
-        this.state.thread.additionalRecipients = this.state.thread.additionalRecipients.filter(
-            (additionalRecipient) =>
-                this.state.thread.suggestedRecipients.every(
-                    (suggestedRecipient) =>
-                        suggestedRecipient.partner_id !== additionalRecipient.partner_id
-                )
+        thread.additionalRecipients = thread.additionalRecipients.filter((additionalRecipient) =>
+            thread.suggestedRecipients.every(
+                (suggestedRecipient) =>
+                    suggestedRecipient.partner_id !== additionalRecipient.partner_id
+            )
         );
     },
 
@@ -420,10 +419,11 @@ const chatterPatch = {
         }
     },
     onClickSearch() {
-        this.state.activePanel =
-            this.state.activePanel === CHATTER_PANEL.SEARCH
-                ? CHATTER_PANEL.NONE
-                : CHATTER_PANEL.SEARCH;
+        if (this.state.activePanel === CHATTER_PANEL.SEARCH) {
+            this.closeSearch();
+        } else {
+            this.state.activePanel = CHATTER_PANEL.SEARCH;
+        }
         this.state.composerType = false;
     },
     onClickSelectAttachments() {
@@ -441,7 +441,6 @@ const chatterPatch = {
 
     /** @param {import("models").Thread} thread */
     onFollowerChanged(thread) {
-        document.body.click(); // hack to close dropdown
         if (thread?.eq(this.state.thread)) {
             this.reloadParentView();
         }
@@ -498,7 +497,9 @@ const chatterPatch = {
         if (status(this) === "destroyed") {
             return;
         }
-        await this.webChatterProps.saveRecord?.();
+        if (this.webChatterProps.saveRecord && !(await this.webChatterProps.saveRecord())) {
+            return;
+        }
         if (this.webChatterProps.record) {
             await this.webChatterProps.record.load();
         }
@@ -563,6 +564,14 @@ const chatterPatch = {
         if (this.hasParentReloadOnAttachmentsChanged) {
             this.reloadParentView();
         }
+    },
+
+    get showsAttachmentPopout() {
+        return (
+            !this.isMobileOS &&
+            this.webChatterProps.hasAttachmentPreview &&
+            Boolean(this.state.thread.attachmentsInWebClientView.length)
+        );
     },
 
     popoutAttachment() {

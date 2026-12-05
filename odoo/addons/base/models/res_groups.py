@@ -5,7 +5,7 @@ from collections import defaultdict
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command, Domain
-from odoo.tools import SetDefinitions
+from odoo.tools import SetDefinitions, SQL
 
 
 REGULAR_VALUE = object()
@@ -140,22 +140,43 @@ class ResGroups(models.Model):
                 # as 'group' does not imply any of the user type groups, no user
                 # with 'group' may end up having two disjoint groups
                 continue
-            domain = (
-                # user is active
-                Domain('active', '=', True)
-                # and user has 'group', and thus also has 'user_type_group'
-                & Domain('group_ids', 'in', group.all_implied_by_ids.ids)
-                # and user has another user type group
-                & Domain('group_ids', 'in', (user_type_groups - user_type_group).all_implied_by_ids.ids)
-            )
-            user = self.env['res.users'].search(domain, order='id', limit=1)
-            if user:
+
+            group_ids = group.all_implied_by_ids.ids
+            disjoint_group_ids = (user_type_groups - user_type_group).all_implied_by_ids.ids
+
+            user_ids = self.env.execute_query(SQL(
+                """
+                SELECT group_rel.uid
+                  FROM res_groups_users_rel AS group_rel
+                  JOIN res_groups_users_rel AS disjoint_rel
+                    ON disjoint_rel.uid = group_rel.uid
+                  JOIN res_users
+                    ON res_users.id = group_rel.uid
+                   AND res_users.active
+                 WHERE group_rel.gid = ANY(%s)
+                   AND disjoint_rel.gid = ANY(%s)
+                 LIMIT 1
+                """,
+                disjoint_group_ids,
+                group_ids,
+                to_flush=(
+                    self._fields['user_ids'],
+                    self.env['res.users']._fields['active'],
+                ),
+            ))
+            if user_ids:
+                user = self.env['res.users'].browse(user_ids[0][0])
                 disjoint_groups = user.all_group_ids & user_type_groups
                 raise ValidationError(self.env._(
                     "User %(user)s cannot be at the same time in exclusive groups %(groups)s.",
                     user=repr(user.name),
                     groups=", ".join(repr(g.display_name) for g in disjoint_groups),
                 ))
+
+    @api.constrains('user_ids')
+    def _check_at_least_one_administrator(self):
+        # same check as on res.users, when users are removed from the group side
+        self.env['res.users']._check_at_least_one_administrator()
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_settings_group(self):
@@ -226,6 +247,8 @@ class ResGroups(models.Model):
             if any(n_.startswith('-') for n_ in names):
                 raise UserError(self.env._('The name of the group can not start with "-"'))
 
+        internal_group_ids = self._get_internal_group_ids()
+
         # invalidate caches before updating groups, since the recomputation of
         # field 'share' depends on method has_group()
         # DLE P139
@@ -262,17 +285,29 @@ class ResGroups(models.Model):
 
         if self.env.context.get('apply_regular_group') is not REGULAR_VALUE:
             self._apply_group_regular()
+
+        # If the group implications linked to group_user are modified,
+        # `res.users.share` / `res.partner.partner_share` are recomputed.
+        if internal_group_ids != self._get_internal_group_ids():
+            self.env['res.users']._recompute_user_share()
+
         return res
 
     @api.model_create_multi
     def create(self, vals_list):
+        internal_group_ids = self._get_internal_group_ids()
         res = super().create(vals_list)
         self._apply_group_regular()
+        if internal_group_ids != self._get_internal_group_ids():
+            self.env['res.users']._recompute_user_share()
         return res
 
     def unlink(self):
+        internal_group_ids = self._get_internal_group_ids()
         res = super().unlink()
         self._apply_group_regular()
+        if internal_group_ids != self._get_internal_group_ids():
+            self.env['res.users']._recompute_user_share()
         return res
 
     def _ensure_xml_id(self):
@@ -315,7 +350,9 @@ class ResGroups(models.Model):
                 ))
 
     def _search_all_user_ids(self, operator, value):
-        return [('all_implied_by_ids.user_ids', operator, value)]
+        if operator in Domain.NEGATIVE_OPERATORS:
+            return NotImplemented
+        return Domain('all_implied_by_ids.user_ids', operator, value)
 
     @api.depends('implied_ids')
     def _compute_implied_count(self):
@@ -394,6 +431,14 @@ class ResGroups(models.Model):
         groups = self.all_implied_ids.filtered(lambda g: implied_group in g.implied_ids)
         groups.write({'implied_ids': [Command.unlink(implied_group.id)]})
 
+    @api.model
+    def _get_internal_group_ids(self):
+        """ Return the ids of the groups whose members are internal users, i.e.
+        ``base.group_user`` and every group implying it. """
+        group_definitions = self._get_group_definitions()
+        group_user_id = group_definitions.get_id('base.group_user')
+        return (group_user_id, *group_definitions.get_subset_ids([group_user_id]))
+
     def _get_light_group_xmlids(self):
         """List of XML IDs of groups considered light
 
@@ -408,6 +453,7 @@ class ResGroups(models.Model):
             'base.group_no_one',
             'base.group_multi_currency',
             'base.default_user_group',
+            'base.group_multi_company',
         )
 
     def _apply_group_regular(self):

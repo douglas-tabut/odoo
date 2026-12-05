@@ -6,6 +6,7 @@ import {
     contains,
     defineActions,
     defineModels,
+    getService,
     models,
     onRpc,
     patchWithCleanup,
@@ -52,6 +53,19 @@ test("basic save", async () => {
     expect(":iframe #wrap").not.toHaveClass("o_dirty");
     expect(":iframe #wrap").not.toHaveClass("o_savable");
     expect(":iframe #wrap .title:contains('H1ello')").toHaveCount(1);
+});
+
+test("save removes the class and attribute set by the offline mode", async () => {
+    const resultSave = setupSaveAndReloadIframe();
+    const { getEditor, getEditableContent } = await setupWebsiteBuilder(exampleContent);
+    await modifyText(getEditor(), getEditableContent());
+    queryOne(":iframe .title").classList.add("o_disabled_offline");
+    queryOne(":iframe .title").setAttribute("disabled", "");
+
+    await contains(".o-snippets-top-actions button:contains(Save)").click();
+    expect(resultSave.length).toBe(1);
+    expect(resultSave[0]).not.toInclude("o_disabled_offline");
+    expect(resultSave[0]).not.toInclude("disabled");
 });
 
 test("nothing to save", async () => {
@@ -452,6 +466,35 @@ test("empty links with o_translate_inline are removed on save", async () => {
     await contains(".o-snippets-top-actions button:contains(Save)").click();
     await animationFrame();
     expect(":iframe a").toHaveCount(0);
+});
+
+test("Embed Code comments are kept in its template", async () => {
+    const resultSave = setupSaveAndReloadIframe();
+    await setupWebsiteBuilder(`
+        <section class="s_embed_code" data-snippet="s_embed_code" data-name="Embed Code">
+            <template class="s_embed_code_saved"><!--saved--><div>x</div></template>
+            <div class="s_embed_code_embedded container o_not_editable"><div>x</div></div>
+        </section>
+    `);
+    patchWithCleanup(getService("dialog"), {
+        add(_, { confirm }, { onClose }) {
+            confirm("<!--saved--><div>x<!--new--></div>");
+            onClose();
+        },
+    });
+    await contains(":iframe .s_embed_code").click();
+    await contains("[data-action-id='editCode']").click();
+
+    await contains(".o-snippets-top-actions button:contains(Save)").click();
+    const savedEl = document.createElement("div");
+    savedEl.innerHTML = resultSave[0];
+    expect(savedEl.querySelector("template").innerHTML).toBe(
+        `<o-comment data-comment="saved"></o-comment>` +
+            `<div>x<o-comment data-comment="new"></o-comment></div>`
+    );
+    expect(savedEl.querySelector(".s_embed_code_embedded").innerHTML).toBe(
+        "<div>x<!--new--></div>"
+    );
 });
 
 function setupSaveAndReloadIframe() {

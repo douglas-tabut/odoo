@@ -1241,8 +1241,8 @@ class MockEmail(common.BaseCase, MockSmtplibCase):
             self.assertEqual(tracking.old_value_char, (old_value and old_value.display_name) or '')
             self.assertEqual(tracking.new_value_char, (new_value and new_value.display_name) or '')
         elif value_type == 'monetary':
-            currency = (additional_info or {})['currency']
-            self.assertEqual(tracking.field_info['currency_id'], currency.id)
+            currency = (additional_info or {}).get('currency')
+            self.assertEqual(tracking.field_info['currency_id'], currency.id if currency else False)
             self.assertEqual(tracking.old_value_float, old_value)
             self.assertEqual(tracking.new_value_float, new_value)
         else:
@@ -1287,15 +1287,19 @@ class MockEmail(common.BaseCase, MockSmtplibCase):
             old_value = TrackingMixin._format_tracking_datetime(old_value) if old_value else 'None'
             new_value = TrackingMixin._format_tracking_datetime(new_value) if new_value is not False else 'None'
         elif value_type == 'float':
-            old_value = formatLang(TrackingMixin.env, old_value) if old_value is not False else '0.00'
-            new_value = formatLang(TrackingMixin.env, new_value) if new_value is not False else '0.00'
+            old_value = formatLang(TrackingMixin.env, old_value or 0)
+            new_value = formatLang(TrackingMixin.env, new_value or 0)
         elif value_type == 'integer':
             old_value = formatLang(TrackingMixin.env, old_value, rounding_unit='units') if old_value is not False else '0'
             new_value = formatLang(TrackingMixin.env, new_value, rounding_unit='units') if new_value is not False else '0'
         elif value_type == 'monetary':
-            currency = (additional_info or {})['currency']
-            old_value = format_amount(TrackingMixin.env, float(old_value or 0.0), currency, trailing_zeroes=True)
-            new_value = format_amount(TrackingMixin.env, float(new_value or 0.0), currency, trailing_zeroes=True)
+            currency = (additional_info or {}).get('currency')
+            if not currency:
+                old_value = formatLang(TrackingMixin.env, old_value or 0)
+                new_value = formatLang(TrackingMixin.env, new_value or 0)
+            else:
+                old_value = format_amount(TrackingMixin.env, float(old_value or 0.0), currency, trailing_zeroes=True)
+                new_value = format_amount(TrackingMixin.env, float(new_value or 0.0), currency, trailing_zeroes=True)
             # TDE to check: &nbsp; versus \xa0
             old_value = old_value.replace('\xa0', ' ')
             new_value = new_value.replace('\xa0', ' ')
@@ -1937,6 +1941,7 @@ class MailCommon(MailCase):
             'country_id': cls.env.ref("base.be").id,
             'email': 'your.company@example.com',  # ensure email for various fallbacks
             'name': 'YourTestCompany',  # force for reply_to computation
+            'state_id': False,  # demo data sets a US state, inconsistent with country
         })
         with patch.object(ResUsers, '_notify_security_setting_update', side_effect=lambda *args, **kwargs: None):
             cls.user_admin.write({
@@ -2171,6 +2176,7 @@ class MailCommon(MailCase):
             if "ai.agent" not in self.env or data.get("channel_type") == "livechat" and not ai_livechat_installed:
                 data.pop("ai_agent_id", None)
                 data.pop("ai_session_ids", None)
+                data.pop("livechat_channel_has_agents", None)
         return list(channels_data)
 
     def _filter_messages_fields(self, /, *messages_data):

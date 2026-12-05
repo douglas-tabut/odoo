@@ -1,6 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-from datetime import date
+from datetime import date, datetime
 from psycopg2.errors import CheckViolation
 
 from odoo.tests import tagged
@@ -54,6 +54,42 @@ class TestHrVersion(TestHrCommon):
                 'contract_date_start': '2021-01-01',
                 'contract_date_end': '2020-12-31'
             })
+
+    def test_direct_version_write_tracked_on_employee(self):
+        """ A write on versions, not through the employee, is logged on the employee's chatter, once per interval of
+        consecutive written versions, and bumps their last modification (which flags their validated payslips). """
+        employee = self.env['hr.employee'].create({'name': 'John Doe', 'date_version': '2020-01-01', 'wage': 1000})
+        version_1 = employee.version_id
+        version_2 = employee.create_version({'date_version': '2021-01-01'})
+        version_3 = employee.create_version({'date_version': '2022-01-01'})
+        self.env.flush_all()
+        self.env.cr.flush()
+
+        def wage_messages(messages):
+            # the tracked values are rendered in the body: "old -> new (Field)"
+            return messages.filtered(lambda m: '(Wage)' in (m.body or ''))
+
+        messages = employee.message_ids
+        with freeze_time('2025-01-01'):
+            (version_1 | version_3).write({'wage': 2000})
+        self.env.flush_all()
+        self.env.cr.flush()
+        self.assertEqual(len(wage_messages(employee.message_ids - messages)), 2,
+            "versions 1 and 3 are not consecutive: one message each")
+        self.assertEqual((version_1 | version_3).mapped('last_modified_date'), [datetime(2025, 1, 1)] * 2)
+
+        messages = employee.message_ids
+        (version_1 | version_2).write({'wage': 3000})
+        self.env.flush_all()
+        self.env.cr.flush()
+        self.assertEqual(len(wage_messages(employee.message_ids - messages)), 1,
+            "versions 1 and 2 are consecutive: a single message")
+
+        messages = employee.message_ids
+        version_2.with_context(skip_employee_tracking=True).write({'wage': 4000})
+        self.env.flush_all()
+        self.env.cr.flush()
+        self.assertFalse(wage_messages(employee.message_ids - messages))
 
     def test_contracts_no_overlap(self):
         # Simple overlap cases
@@ -372,6 +408,66 @@ class TestHrVersion(TestHrCommon):
         self.assertFalse(employee._is_in_contract(date(2010, 1, 1)))
         self.assertTrue(employee._is_in_contract(date(2020, 1, 1)))
         self.assertFalse(employee._is_in_contract(date(2030, 1, 1)))
+
+        # Without date, today is checked at the call, not when the module was loaded
+        with freeze_time(date(2029, 6, 1)):
+            self.assertTrue(employee.version_id._is_in_contract())
+        with freeze_time(date(2030, 6, 1)):
+            self.assertFalse(employee.version_id._is_in_contract())
+
+    @freeze_time('2020-06-15')
+    def test_default_date_is_today(self):
+        """
+        The default date of the version helpers must be evaluated at call time,
+        not when the module is imported.
+        """
+        employee = self.env['hr.employee'].create({
+            'name': 'John Doe',
+            'date_version': '2020-01-01',
+            'contract_date_start': '2020-01-01',
+            'contract_date_end': '2020-12-31',
+        })
+        v1 = employee.version_id
+        employee.create_version({'date_version': '2020-10-01'})
+        self.assertEqual(employee._get_version(), v1)
+        self.assertTrue(v1._is_in_contract())
+
+    def test_calendar_at_date_with_amendment(self):
+        """
+        The calendar used at a given date is the one of the version in effect at
+        that date, not the one of the first version of the contract.
+        """
+        calendar_full, calendar_half = self.env['resource.calendar'].create([
+            {'name': 'Full Time'},
+            {'name': 'Half Time'},
+        ])
+        employee = self.env['hr.employee'].create({
+            'name': 'John Doe',
+            'date_version': '2020-01-01',
+            'contract_date_start': '2020-01-01',
+            'resource_calendar_id': calendar_full.id,
+        })
+        employee.create_version({
+            'date_version': '2020-06-01',
+            'resource_calendar_id': calendar_half.id,
+        })
+        self.assertEqual(employee._get_calendars(date(2020, 3, 15))[employee.id], calendar_full)
+        self.assertEqual(employee._get_calendars(date(2020, 7, 15))[employee.id], calendar_half)
+
+    def test_field_block_start_date(self):
+        job_a, job_b = self.env['hr.job'].create([{'name': 'Job A'}, {'name': 'Job B'}])
+        employee = self.env['hr.employee'].create({
+            'name': 'John Doe',
+            'date_version': '2020-01-01',
+            'contract_date_start': '2020-01-01',
+            'job_id': job_a.id,
+        })
+        v1 = employee.version_id
+        v2 = employee.create_version({'date_version': '2022-01-01'})
+        v3 = employee.create_version({'date_version': '2024-06-01', 'job_id': job_b.id})
+        self.assertEqual(v1._get_field_block_start_date('job_id'), date(2020, 1, 1))
+        self.assertEqual(v2._get_field_block_start_date('job_id'), date(2020, 1, 1))
+        self.assertEqual(v3._get_field_block_start_date('job_id'), date(2024, 6, 1))
 
     def test_cron_update_current_version(self):
         cron = self.env.ref('hr.ir_cron_data_employee_update_current_version')
@@ -809,6 +905,46 @@ class TestHrVersion(TestHrCommon):
         version.unlink()
         self.assertEqual(len(employee.version_ids), 1)
 
+    def test_unlink_employee_unlinks_versions(self):
+        """Deleting an employee deletes its versions: no orphan version is left, as it
+        would be taken for a contract template."""
+        employee = self.env['hr.employee'].create({
+            'name': 'John Doe',
+            'date_version': '2020-01-01',
+        })
+        employee.create_version({
+            'date_version': '2021-01-01',
+        })
+        versions = employee.version_ids
+        self.assertEqual(len(versions), 2)
+        employee.unlink()
+        self.env.flush_all()
+        self.assertFalse(versions.exists())
+        templates = self.env['hr.version'].search([('employee_id', '=', False)])
+        self.assertFalse(templates & versions)
+
+    def test_create_employee_with_contract_template(self):
+        """The values of a contract template given at the employee creation are applied
+        to its first version, explicit values having priority."""
+        job = self.env['hr.job'].create({'name': 'Template Job'})
+        template = self.env['hr.version'].create({
+            'name': 'Template',
+            'job_id': job.id,
+            'wage': 2500,
+        })
+        employee, employee_explicit_wage = self.env['hr.employee'].create([{
+            'name': 'John Doe',
+            'contract_template_id': template.id,
+        }, {
+            'name': 'Jane Doe',
+            'contract_template_id': template.id,
+            'wage': 3000,
+        }])
+        self.assertEqual(employee.job_id, job)
+        self.assertEqual(employee.version_id.wage, 2500)
+        self.assertEqual(employee_explicit_wage.job_id, job)
+        self.assertEqual(employee_explicit_wage.version_id.wage, 3000)
+
     def test_first_contract_date_on_create(self):
         employee = self.env['hr.employee'].create({
             'name': 'Youssef Ahmed',
@@ -891,3 +1027,123 @@ class TestHrVersion(TestHrCommon):
         self.assertEqual(versions, v1)
         versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', '>', '2026-06-01')])
         self.assertEqual(versions, v2)
+        versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', '=', '2026-05-31')])
+        self.assertEqual(versions, v1)
+        versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', '=', False)])
+        self.assertFalse(versions)
+        versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', '!=', False)])
+        self.assertEqual(versions, v1 | v2)
+        employee.contract_date_end = False
+        versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', '=', False)])
+        self.assertEqual(versions, v2)
+        versions = self.env['hr.version'].search([('employee_id', '=', employee.id), ('date_end', 'in', [False, '2026-05-31'])])
+        self.assertEqual(versions, v1 | v2)
+        # Contract templates are not chained together
+        template_1, template_2 = self.env['hr.version'].create([
+            {'name': 'Template 1', 'date_version': '2026-01-01'},
+            {'name': 'Template 2', 'date_version': '2026-02-01'},
+        ])
+        versions = self.env['hr.version'].search([('id', 'in', (template_1 | template_2).ids), ('date_end', '=', False)])
+        self.assertEqual(versions, template_1 | template_2)
+
+    def test_multi_version_changes_hr_officer(self):
+        # HR officer who edits the old version must get the summary of the changes to apply to the next versions (without access error)
+        job_developer, job_manager = self.env['hr.job'].create([{'name': 'Developer'}, {'name': 'Manager'}])
+        employee = self.env['hr.employee'].create({
+            'name': 'John Doe',
+            'job_id': job_developer.id,
+            'job_title': 'Old Title',
+        })
+
+        changes = employee.with_user(self.res_users_hr_officer).get_multi_version_changes({
+            'job_id': job_manager.id,
+            'job_title': 'New Title',
+        })
+        self.assertEqual(changes, {
+            '(Job)': ('Developer', 'Manager'),
+            '(Job Title)': ('Old Title', 'New Title'),
+        })
+
+    def test_version_id_context_multi_employees(self):
+        """The ``version_id`` context key applies to its employee in a multi-employee recordset."""
+        employee_a, employee_b = self.env['hr.employee'].create([
+            {'name': 'Employee A', 'date_version': '2020-01-01'},
+            {'name': 'Employee B', 'date_version': '2020-01-01'},
+        ])
+        current_version_a = employee_a.version_id
+        old_version_a = employee_a.create_version({'date_version': '2019-01-01'})
+        self.assertEqual(employee_a.version_id, current_version_a)
+
+        employees = (employee_a | employee_b).with_context(version_id=old_version_a.id)
+        self.assertEqual(employees[0].version_id, old_version_a)
+        self.assertEqual(employees[1].version_id, employee_b.current_version_id)
+        self.assertEqual(employees[0].with_context(version_id=old_version_a.id).version_id, old_version_a)
+
+    def test_date_versions_date_version_before_contract_start(self):
+        """
+        The first version starts (date_version) before its contract, and the next version starts
+        on the contract start date: the first version must end the day before the next one,
+        instead of staying open and overlapping it.
+        """
+        employee = self.env['hr.employee'].create({
+            'name': 'Version Before Contract',
+            'work_location_id': self.work_location.id,
+            'contract_date_start': date(2024, 1, 1),
+            'contract_date_end': False,
+        })
+        version_1 = employee.version_id
+        version_1.date_version = date(2022, 1, 1)
+        version_1.flush_recordset()
+        version_2 = employee.create_version({
+            'date_version': date(2024, 1, 1),
+            'contract_date_start': date(2024, 1, 1),
+            'contract_date_end': False,
+        })
+
+        self.assertEqual(version_1.date_start, date(2024, 1, 1))
+        self.assertEqual(version_1.date_end, date(2023, 12, 31))
+        self.assertEqual(version_2.date_start, date(2024, 1, 1))
+        self.assertFalse(version_2.date_end)
+
+    def test_work_address_follows_work_location(self):
+        """The work address of a version is the address of its work location (the company's address without one)."""
+        company_address = self.env.company.partner_id
+        other_address = self.env['res.partner'].create({'name': 'Second site', 'parent_id': company_address.id})
+        other_location = self.env['hr.work.location'].create({
+            'name': 'Second site',
+            'address_id': other_address.id,
+            'location_type': 'office',
+        })
+        employee = self.env['hr.employee'].create({'name': 'Site worker', 'work_location_id': other_location.id})
+        self.assertEqual(employee.version_id.address_id, other_address)
+
+        employee.version_id.work_location_id = self.work_location
+        self.assertEqual(employee.version_id.address_id, self.work_location.address_id)
+
+        previous_address = self.work_location.address_id
+        third_address = self.env['res.partner'].create({'name': 'Third site', 'parent_id': company_address.id})
+        self.work_location.address_id = third_address
+        # the versions keep their work address: a site moving is a new version from the date of the move
+        self.assertEqual(employee.version_id.address_id, previous_address)
+        employee.version_id.work_location_id = other_location
+        employee.version_id.work_location_id = self.work_location
+        self.assertEqual(employee.version_id.address_id, third_address)
+
+        # without a work location, the hidden work address does not keep the one of the former work location
+        employee.version_id.work_location_id = False
+        self.assertEqual(employee.version_id.address_id.commercial_partner_id, company_address)
+        no_location = self.env['hr.employee'].create({'name': 'No location'})
+        self.assertEqual(no_location.version_id.address_id.commercial_partner_id, company_address)
+
+    @freeze_time('2026-03-01')
+    def test_is_current_after_a_new_version(self):
+        """ A version read as current is no longer current once a later version starts before today, even when
+        its state was read (e.g. by the tracking of a write) before the new version was created. """
+        employee = self.env['hr.employee'].create({'name': 'Moved', 'date_version': date(2026, 1, 1)})
+        first_version = employee.version_id
+        self.assertTrue(first_version.is_current)
+        second_version = employee.create_version({'date_version': date(2026, 2, 1)})
+        self.assertFalse(first_version.is_current)
+        self.assertTrue(first_version.is_past)
+        self.assertTrue(second_version.is_current)
+        self.assertEqual(employee.current_version_id, second_version)

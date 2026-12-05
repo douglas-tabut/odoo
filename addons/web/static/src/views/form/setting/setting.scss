@@ -6,7 +6,6 @@
 
  .o_setting_left_pane {
     float: left;
-    background-color: $o-view-background-color;
  }
 
  .o_setting_right_pane {
@@ -17,6 +16,10 @@
     .o_form_label + .oi, .o_form_label + .o_doc_link {
         margin-left: map-get($spacers, 2);
    }
+
+    .o_form_label {
+        overflow-wrap: break-word;
+    }
 
     .o_input_dropdown > .o_input {
        width: 100%;
@@ -40,3 +43,13 @@
        font-size: 12px;
     }
  }
+
+.o_setting_box .o_field_boolean {
+    background-color: $o-view-background-color;
+
+    @include media-breakpoint-down(md) {
+        &:not(.o_setting_container &) {
+            background-color: var(--body-bg);
+        }
+    }
+}

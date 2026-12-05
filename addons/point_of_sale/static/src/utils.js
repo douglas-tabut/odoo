@@ -2,7 +2,7 @@
 
 import { session } from "@web/session";
 import { cookie } from "@web/core/browser/cookie";
-import { deserializeDateTime } from "@web/core/l10n/dates";
+import { deserializeDateTime, deserializeDate } from "@web/core/l10n/dates";
 import { Time } from "@web/core/l10n/time";
 import { _t } from "@web/core/l10n/translation";
 
@@ -23,8 +23,16 @@ export function uuidv4() {
 
 export function constructAttributeString(line) {
     let attributeString = "";
+    // Values auto-selected because every line has a single value were never
+    // a choice: name the line like product display_name, without them.
+    const hasChosenValue = line.attribute_value_ids?.some(
+        (value) =>
+            value.is_custom ||
+            value.attribute_id.display_type === "multi" ||
+            value.attribute_line_id?.product_template_value_ids.length !== 1
+    );
 
-    if (line.attribute_value_ids && line.attribute_value_ids.length > 0) {
+    if (hasChosenValue) {
         for (const value of line.attribute_value_ids) {
             if (value.is_custom) {
                 const customValue = line.custom_attribute_value_ids.find(
@@ -177,6 +185,7 @@ export function isValidEmail(email) {
     return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+// TODO master: remove, moved to @point_of_sale/app/utils/init_lna
 // Checks whether an ip address is on the local network. So one of the ranges:
 // 10.0.0.0 - 10.255.255.255
 // 127.0.0.0 - 127.255.255.255
@@ -294,7 +303,7 @@ export function imageDataUri(base64Source) {
 }
 
 export function getDisplayDateInfo(sqlDate) {
-    const dateTime = deserializeDateTime(sqlDate);
+    const dateTime = deserializeDate(sqlDate);
     if (!dateTime.isValid) {
         return {
             dayLabel: "",

@@ -143,6 +143,7 @@ dock_to_right
 download
 drafts
 drag_indicator
+drive_file_move
 early_on
 east
 eco
@@ -179,6 +180,7 @@ flight
 flip_to_back
 flip_to_front
 folder
+folder_check
 folder_open
 folder_zip
 font_download
@@ -281,6 +283,7 @@ mic_off
 minimize
 mobile_off
 mode_comment
+money_bag
 monitor
 more_horiz
 more_vert
@@ -423,11 +426,13 @@ table
 table_chart
 tablet
 tag
+task
 terminal
 text_ad
 text_fields
 thumb_down
 thumb_up
+timer
 title
 today
 toggle_off

@@ -9,14 +9,15 @@
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
 # "Kira Petersen François (peti)" <peti@odoo.com>, 2026.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-28 17:42+0000\n"
-"PO-Revision-Date: 2026-09-09 14:12+0000\n"
-"Last-Translator: \"Kira Petersen François (peti)\" <peti@odoo.com>\n"
-"Language-Team: Danish <https://translate.odoo.com/projects/odoo-master/"
+"POT-Creation-Date: 2026-09-25 17:38+0000\n"
+"PO-Revision-Date: 2026-10-08 08:42+0000\n"
+"Last-Translator: Odoo Translation Bot <c3p@odoo.com>\n"
+"Language-Team: Danish <https://translate.odoo.com/projects/odoo-20/"
 "mrp_subcontracting/da/>\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -28,14 +29,16 @@ msgstr ""
 #. module: mrp_subcontracting
 #. odoo-python
 #: code:addons/mrp_subcontracting/models/stock_warehouse.py:0
+#, fuzzy
 msgid "%(name)s Sequence Resupply Subcontractor"
-msgstr ""
+msgstr "%(name)s Leveringssekvens til underleverandøren"
 
 #. module: mrp_subcontracting
 #. odoo-python
 #: code:addons/mrp_subcontracting/models/stock_warehouse.py:0
+#, fuzzy
 msgid "%(name)s Sequence subcontracting"
-msgstr ""
+msgstr "%(name)s Sekvens for underleverancer"
 
 #. module: mrp_subcontracting
 #. odoo-python
@@ -45,7 +48,13 @@ msgstr ""
 
 #. module: mrp_subcontracting
 #: model_terms:ir.ui.view,arch_db:mrp_subcontracting.subcontracting_portal
+#, fuzzy
 msgid "/my/productions"
+msgstr "/mine/produktioner"
+
+#. module: mrp_subcontracting
+#: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mrp_production_subcontracting_form_view
+msgid "<span class=\"o_stat_text\">Overview</span>"
 msgstr ""
 
 #. module: mrp_subcontracting
@@ -83,8 +92,9 @@ msgstr "Stykliste type"
 #. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_partner__bom_ids
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_users__bom_ids
+#, fuzzy
 msgid "BoMs for which the Partner is one of the subcontractors"
-msgstr ""
+msgstr "Styklister, hvor partneren er én af underleverandørerne"
 
 #. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_production__bom_product_ids
@@ -106,8 +116,9 @@ msgstr ""
 
 #. module: mrp_subcontracting
 #: model:ir.model,name:mrp_subcontracting.model_res_company
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Virksomhed"
 
 #. module: mrp_subcontracting
 #: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mrp_subcontracting_move_tree_view
@@ -160,10 +171,10 @@ msgstr "Detaljer:"
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_bom__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_production__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_production_serials__display_name
-#: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_workorder__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_product_product__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_product_supplierinfo__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_report_mrp_report_bom_structure__display_name
+#: model:ir.model.fields,field_description:mrp_subcontracting.field_report_mrp_report_mo_overview__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_company__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_partner__display_name
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_stock_location__display_name
@@ -185,18 +196,19 @@ msgstr "Udført"
 
 #. module: mrp_subcontracting
 #: model:portal.entry,description:mrp_subcontracting.portal_manufacturing_orders
+#, fuzzy
 msgid "Follow manufacturing orders you have to fulfill"
-msgstr ""
+msgstr "Følg produktionsordrer, som du skal fuldføre"
 
 #. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_change_production_qty__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_bom__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_production__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_production_serials__id
-#: model:ir.model.fields,field_description:mrp_subcontracting.field_mrp_workorder__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_product_product__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_product_supplierinfo__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_report_mrp_report_bom_structure__id
+#: model:ir.model.fields,field_description:mrp_subcontracting.field_report_mrp_report_mo_overview__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_company__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_partner__id
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_stock_location__id
@@ -212,20 +224,25 @@ msgstr "ID"
 #. module: mrp_subcontracting
 #. odoo-python
 #: code:addons/mrp_subcontracting/models/stock_location.py:0
+#, fuzzy
 msgid ""
 "In order to manage stock accurately, subcontracting locations must be type "
 "Internal, linked to the appropriate company."
 msgstr ""
+"For at opnå en præcis lagerstyring skal placeringer til underleverancer være "
+"af typen 'intern' og knyttet til den pågældende virksomhed."
 
 #. module: mrp_subcontracting
 #: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mrp_production_subcontracting_filter
+#, fuzzy
 msgid "Incoming transfer"
-msgstr ""
+msgstr "Indkommende overførsel"
 
 #. module: mrp_subcontracting
 #: model:ir.model,name:mrp_subcontracting.model_stock_location
+#, fuzzy
 msgid "Inventory Location"
-msgstr ""
+msgstr "Lager lokation"
 
 #. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_stock_quant__is_subcontract
@@ -240,6 +257,11 @@ msgid ""
 msgstr ""
 "Liste over produkter anvendt i styklisten, bruges til at filtrere listen "
 "over produkter i underleverandørens portalvisning"
+
+#. module: mrp_subcontracting
+#: model:ir.model,name:mrp_subcontracting.model_report_mrp_report_mo_overview
+msgid "MO Overview Report"
+msgstr ""
 
 #. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_res_partner__production_ids
@@ -335,8 +357,9 @@ msgstr "Produktioner"
 
 #. module: mrp_subcontracting
 #: model:ir.model,name:mrp_subcontracting.model_stock_quant
+#, fuzzy
 msgid "Quant"
-msgstr ""
+msgstr "Kvant"
 
 #. module: mrp_subcontracting
 #. odoo-python
@@ -428,6 +451,11 @@ msgid "Subcontracted"
 msgstr "Underleveres"
 
 #. module: mrp_subcontracting
+#: model_terms:ir.ui.view,arch_db:mrp_subcontracting.stock_picking_form_view
+msgid "Subcontracted Productions"
+msgstr ""
+
+#. module: mrp_subcontracting
 #. odoo-python
 #: code:addons/mrp_subcontracting/models/mrp_production.py:0
 msgid "Subcontracted manufacturing orders cannot be merged."
@@ -479,11 +507,6 @@ msgid "Subcontracting Portal"
 msgstr "Portal til underleverandører"
 
 #. module: mrp_subcontracting
-#: model_terms:ir.ui.view,arch_db:mrp_subcontracting.stock_picking_form_view
-msgid "Subcontracting Productions"
-msgstr ""
-
-#. module: mrp_subcontracting
 #: model:ir.model.fields,field_description:mrp_subcontracting.field_stock_warehouse__subcontracting_resupply_type_id
 msgid "Subcontracting Resupply Operation Type"
 msgstr "Transaktionstype for efterlevering af underleverandøropgave"
@@ -491,8 +514,9 @@ msgstr "Transaktionstype for efterlevering af underleverandøropgave"
 #. module: mrp_subcontracting
 #. odoo-javascript
 #: code:addons/mrp_subcontracting/static/src/components/bom_overview_special_line/mrp_bom_overview_special_line.xml:0
+#, fuzzy
 msgid "Subcontracting:"
-msgstr ""
+msgstr "Underleverandør:"
 
 #. module: mrp_subcontracting
 #. odoo-python
@@ -517,6 +541,8 @@ msgstr "Underlevering lokation"
 #. module: mrp_subcontracting
 #. odoo-javascript
 #: code:addons/mrp_subcontracting/static/src/components/bom_overview_table/mrp_bom_overview_table.xml:0
+#: code:addons/mrp_subcontracting/static/src/components/mo_overview/mrp_mo_overview.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mo_overview_content
 #: model_terms:ir.ui.view,arch_db:mrp_subcontracting.report_mrp_bom
 msgid "Subcontractor Stock"
 msgstr ""
@@ -559,6 +585,12 @@ msgid "There are currently no productions for your account."
 msgstr "Der er i øjeblikket ingen produktioner for din konto."
 
 #. module: mrp_subcontracting
+#. odoo-python
+#: code:addons/mrp_subcontracting/report/mrp_report_mo_overview.py:0
+msgid "To Order"
+msgstr ""
+
+#. module: mrp_subcontracting
 #: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mrp_subcontracting_move_form_view
 msgid "Total Consumed"
 msgstr "Samlet Antal Forbrugt"
@@ -570,6 +602,11 @@ msgid "Transfer"
 msgstr "Overfør"
 
 #. module: mrp_subcontracting
+#: model_terms:ir.ui.view,arch_db:mrp_subcontracting.mrp_production_subcontracting_form_view
+msgid "Transfers"
+msgstr ""
+
+#. module: mrp_subcontracting
 #: model:ir.model.fields,help:mrp_subcontracting.field_mrp_production__subcontractor_id
 msgid "Used to restrict access to the portal user through Record Rules"
 msgstr ""
@@ -579,11 +616,6 @@ msgstr ""
 #: model:ir.model,name:mrp_subcontracting.model_stock_warehouse
 msgid "Warehouse"
 msgstr "Lagerstyring"
-
-#. module: mrp_subcontracting
-#: model:ir.model,name:mrp_subcontracting.model_mrp_workorder
-msgid "Work Order"
-msgstr ""
 
 #. module: mrp_subcontracting
 #. odoo-python
@@ -598,8 +630,10 @@ msgstr ""
 #. module: mrp_subcontracting
 #. odoo-python
 #: code:addons/mrp_subcontracting/models/mrp_unbuild.py:0
+#, fuzzy
 msgid "You can't unbuild a subcontracted Manufacturing Order."
 msgstr ""
+"En produktionsordre, som er tildelt en underleverandør, kan ikke annulleres."
 
 #. module: mrp_subcontracting
 #. odoo-python
@@ -624,5 +658,5 @@ msgstr "f.eks. PO0032"
 msgid "state"
 msgstr "status"
 
-msgid "Check Availability"
-msgstr "Tjek tilgængelighed"
+#~ msgid "Check Availability"
+#~ msgstr "Tjek tilgængelighed"

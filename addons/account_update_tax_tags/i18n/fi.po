@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: Odoo Server saas~18.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-28 17:41+0000\n"
-"PO-Revision-Date: 2026-09-09 14:04+0000\n"
+"PO-Revision-Date: 2026-10-19 10:33+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
-"Language-Team: Finnish <https://translate.odoo.com/projects/odoo-master/"
+"Language-Team: Finnish <https://translate.odoo.com/projects/odoo-20/"
 "account_update_tax_tags/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
@@ -31,16 +31,25 @@ msgid ""
 "report,\n"
 "requiring a new tax configuration.\n"
 msgstr ""
+"\n"
+"Tämän moduulin avulla voit päivittää olemassa olevien kirjanpitomerkintöjen "
+"verotaulukot.\n"
+"Kehittäjätilassa on käytettävissä painike, jolla voit päivittää kirjaustesi "
+"verotaulukon\n"
+"Kirjanpito-asetuksissa.\n"
+"Tämä on yleensä hyödyllinen, jos veroraporttiin on tehty oikeudellisia "
+"muutoksia,\n"
+"jotka edellyttävät verojen uudelleen määrittämistä.\n"
 
 #. module: account_update_tax_tags
 #: model:ir.module.module,shortdesc:base.module_account_update_tax_tags
 msgid "Account - Allow updating tax grids"
-msgstr ""
+msgstr "Tili - Salli verotaulukoiden päivittäminen"
 
 #. module: account_update_tax_tags
 #: model:ir.module.module,summary:base.module_account_update_tax_tags
 msgid "Allow updating tax grids on existing entries"
-msgstr ""
+msgstr "Salli olemassa olevien kirjausten verotaulukoiden päivittäminen"
 
 #. module: account_update_tax_tags
 #: model:ir.model.fields,field_description:account_update_tax_tags.field_account_update_tax_tags_wizard__company_id

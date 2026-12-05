@@ -19,14 +19,15 @@
 # Mónica Pinheiro, 2023
 # "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Cristina Paniagua Ramiro <crpan@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:44+0000\n"
-"PO-Revision-Date: 2026-08-31 18:55+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-s19-4/"
+"POT-Creation-Date: 2026-10-23 17:42+0000\n"
+"PO-Revision-Date: 2026-11-25 13:55+0000\n"
+"Last-Translator: Cristina Paniagua Ramiro <crpan@odoo.com>\n"
+"Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-20/"
 "website_blog/pt/>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
@@ -34,7 +35,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_feed
@@ -163,6 +164,12 @@ msgid "<em>No tags defined</em>"
 msgstr "<em>Nenhum marcador definido</em>"
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_mobile_toc
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_toc_display
+msgid "<em>No titles in the blog post</em>"
+msgstr ""
+
+#. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 msgid ""
 "<i class=\"oi me-1\" data-icon=\"chevron_backward\" role=\"img\"/>All blogs"
@@ -181,17 +188,6 @@ msgid ""
 msgstr ""
 "<i class=\"oi me-1\" data-icon=\"schedule\" role=\"img\" aria-label=\"Post "
 "date\" title=\"Post date\"/>"
-
-#. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_list_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_minimal_list_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_split_sticky_card
-#: model_terms:ir.ui.view,arch_db:website_blog.post_cover_image
-#: model_terms:ir.ui.view,arch_db:website_blog.posts_loop
-msgid ""
-"<i class=\"oi me-2\" data-icon=\"block\" role=\"presentation\"/>Unpublished"
-msgstr ""
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.s_dynamic_snippet_blog_posts_card_preview_data
@@ -217,7 +213,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_full_cover
 msgid ""
 "<span class=\"h4 d-inline-block py-1 px-2 rounded-1 cursor-pointer\">\n"
-"                        <i class=\"oi oi-3x text-white\" data-"
+"                        <i class=\"oi oi-3x\" data-"
 "icon=\"keyboard_arrow_right\" aria-label=\"Read next\" title=\"Read Next\"/"
 ">\n"
 "                    </span>"
@@ -578,7 +574,7 @@ msgstr "Ativo"
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-msgid "Adapt the size of the blog post content"
+msgid "Adapt the size of the blog post page"
 msgstr ""
 
 #. module: website_blog
@@ -606,6 +602,7 @@ msgstr "Todos os blogs"
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option_plugin.js:0
+#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 msgid "All blog posts"
 msgstr ""
 
@@ -623,7 +620,7 @@ msgstr ""
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_footer_archive
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_archive_display
 msgid "Archive"
 msgstr "Arquivar"
@@ -810,6 +807,12 @@ msgid "Blog Articles"
 msgstr ""
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_cover_post
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_cover_post_fullwidth_design
+msgid "Blog Cover"
+msgstr ""
+
+#. module: website_blog
 #: model:res.groups,name:website_blog.group_website_blog_manager
 msgid "Blog Manager"
 msgstr ""
@@ -836,6 +839,10 @@ msgstr "Publicação no Blogue"
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_complete
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_compact
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_regular_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_split_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.post_cover_image
 msgid "Blog Post Cover"
 msgstr "Capa da publicação"
 
@@ -876,7 +883,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_blog.field_res_users__blog_post_ids
 #: model:ir.model.fields,field_description:website_blog.field_website_visitor__blog_post_ids
 #: model:ir.ui.menu,name:website_blog.menu_blog_post_pages
-#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 #: model_terms:ir.ui.view,arch_db:website_blog.website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.website_blog_visitor_page_view_search
 msgid "Blog Posts"
@@ -1027,7 +1033,7 @@ msgstr ""
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/tours/website_blog.js:0
-msgid "Click on the cover to edit it."
+msgid "Click on the <b>cover</b> to edit it."
 msgstr ""
 
 #. module: website_blog
@@ -1039,6 +1045,11 @@ msgstr "Cor"
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_comment_count
 msgid "Comment"
 msgstr "Comentário"
+
+#. module: website_blog
+#: model:ir.model.fields,field_description:website_blog.field_blog_post__comment_count
+msgid "Comment count"
+msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
@@ -1088,7 +1099,7 @@ msgstr ""
 #. module: website_blog
 #: model:ir.model,name:website_blog.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: website_blog
 #. odoo-javascript
@@ -1126,7 +1137,7 @@ msgstr "Propriedades da capa"
 #. module: website_blog
 #: model:ir.model,website_form_label:website_blog.model_res_partner
 msgid "Create a Customer"
-msgstr ""
+msgstr "Criar um cliente"
 
 #. module: website_blog
 #: model:ir.model.fields,field_description:website_blog.field_blog_blog__create_uid
@@ -1176,12 +1187,6 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-msgid "Default"
-msgstr ""
-
-#. module: website_blog
-#. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/dynamic_snippet_blog_posts_shared_option.xml:0
 msgid "Dexter"
 msgstr "Dexter"
@@ -1205,7 +1210,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_blog.field_website_track__display_name
 #: model:ir.model.fields,field_description:website_blog.field_website_visitor__display_name
 msgid "Display Name"
-msgstr "Nome"
+msgstr "Nome a apresentar"
 
 #. module: website_blog
 #. odoo-javascript
@@ -1218,6 +1223,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Display the number of comments and views for each blog post"
+msgstr ""
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
+msgid "Display the title on the 'All blogs' page"
 msgstr ""
 
 #. module: website_blog
@@ -1407,6 +1418,7 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Full"
 msgstr ""
@@ -1588,8 +1600,6 @@ msgstr "Está publicado"
 
 #. module: website_blog
 #. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Large"
 msgstr "Grande"
@@ -1605,7 +1615,7 @@ msgstr "Último contribuinte"
 #: model:ir.model.fields,field_description:website_blog.field_blog_tag__write_uid
 #: model:ir.model.fields,field_description:website_blog.field_blog_tag_category__write_uid
 msgid "Last Updated by"
-msgstr "Última Atualização por"
+msgstr "Última atualização por"
 
 #. module: website_blog
 #: model:ir.model.fields,field_description:website_blog.field_blog_blog__write_date
@@ -1613,7 +1623,7 @@ msgstr "Última Atualização por"
 #: model:ir.model.fields,field_description:website_blog.field_blog_tag__write_date
 #: model:ir.model.fields,field_description:website_blog.field_blog_tag_category__write_date
 msgid "Last Updated on"
-msgstr "Última Atualização em"
+msgstr "Última atualização em"
 
 #. module: website_blog
 #: model:website.snippet.filter,name:website_blog.dynamic_filter_latest_blog_posts
@@ -1675,12 +1685,6 @@ msgstr ""
 #: code:addons/website_blog/static/src/website_builder/dynamic_snippet_blog_posts_shared_option.xml:0
 msgid "Marley"
 msgstr "Marley"
-
-#. module: website_blog
-#. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-msgid "Medium"
-msgstr "Médio"
 
 #. module: website_blog
 #. odoo-python
@@ -2075,6 +2079,12 @@ msgid "Picture Size"
 msgstr ""
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_compact
+#: model_terms:ir.ui.view,arch_db:website_blog.post_published_info
+msgid "Planned for"
+msgstr ""
+
+#. module: website_blog
 #: model:ir.model.fields,field_description:website_blog.field_blog_blog__blog_post_count
 #: model:ir.model.fields,field_description:website_blog.field_blog_tag__post_ids
 msgid "Posts"
@@ -2187,6 +2197,7 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Regular"
 msgstr ""
@@ -2298,9 +2309,9 @@ msgstr "Defina uma <b>capa</b> para a publicação."
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_footer_share_links
-#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_regular_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_regular_cover_share_links
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_split_cover_share_links
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_share_links_display
-#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_split_cover
 msgid "Share"
 msgstr ""
 
@@ -2314,6 +2325,12 @@ msgstr "Compartilhar links"
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_share_links_display
 msgid "Share this post"
 msgstr "Compartilhar esta publicação"
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
+msgid "Show Title"
+msgstr ""
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.view_blog_post_form
@@ -2337,6 +2354,12 @@ msgstr "Silly-Chico"
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Size"
+msgstr ""
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
+msgid "Small"
 msgstr ""
 
 #. module: website_blog
@@ -2490,7 +2513,7 @@ msgid "Table of Contents"
 msgstr ""
 
 #. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_mobile_toc
 msgid "Table of contents"
 msgstr ""
 
@@ -2682,12 +2705,6 @@ msgid "Thumbnails"
 msgstr ""
 
 #. module: website_blog
-#. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-msgid "Tiny"
-msgstr "Muito pequeno"
-
-#. module: website_blog
 #: model:blog.tag,name:website_blog.blog_tag_5
 msgid "Tips"
 msgstr ""
@@ -2770,11 +2787,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_blog/models/website_snippet_filter.py:0
 msgid "Underrated destinations"
-msgstr ""
-
-#. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.posts_loop
-msgid "Unpublished"
 msgstr ""
 
 #. module: website_blog
@@ -2932,6 +2944,12 @@ msgid ""
 msgstr ""
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_minimal_list_card
+#: model_terms:ir.ui.view,arch_db:website_blog.post_published_info
+msgid "Will be published on {{0}}"
+msgstr ""
+
+#. module: website_blog
 #: model_terms:blog.post,content:website_blog.blog_post_2
 msgid ""
 "With new devices constantly hitting the market and major tech players "
@@ -3058,6 +3076,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_blog.s_dynamic_snippet_blog_posts_list_preview_data
 msgid "• Travel"
 msgstr ""
+
+#~ msgid "Medium"
+#~ msgstr "Médio"
+
+#~ msgid "Tiny"
+#~ msgstr "Muito pequeno"
 
 #~ msgid ""
 #~ "<i class=\"oi oi-3x text-white\" data-icon=\"keyboard_arrow_down\" aria-"

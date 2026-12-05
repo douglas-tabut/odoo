@@ -67,6 +67,7 @@ class IrActionsReport(models.Model):
         :returns: PDF bytes returned by Paper Muncher.
         :raises RuntimeError: If Paper Muncher fails during any phase.
         """
+        assert isinstance(self, IrActionsReport)
         specific_paperformat_args = specific_paperformat_args or {}
         paperformat = (
             self._get_report(report_ref).get_paperformat()
@@ -104,6 +105,7 @@ class IrActionsReport(models.Model):
                 extra_args += ['--width', f'{paperformat.page_width}mm']
                 extra_args += ['--height', f'{paperformat.page_height}mm']
 
+        extra_args += ['--sandboxed']
         extra_args += ['--debug', 'http-client']
         os_env = os.environ.copy()
         # Disable ANSI color codes in subprocess logs to prevent parsing errors.

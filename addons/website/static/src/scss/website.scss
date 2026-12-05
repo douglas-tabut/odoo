@@ -488,7 +488,12 @@ h1, h2, h3, h4, h5, h6,
             filter: $btn-close-white-filter;
         }
     }
-    @include o-add-gradient('menu-gradient');
+    // The menu gradient is designed for the full-width header only. Other
+    // navbar-light bars (blog, eLearning, recruitment, portal) keep the
+    // menu colors but not the gradient.
+    #wrapwrap > header & {
+        @include o-add-gradient('menu-gradient');
+    }
 
     a.nav-link {
         color: var(--#{$variable-prefix}nav-link-color);
@@ -498,7 +503,7 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
-.navbar-light .o_navbar_mobile {
+#wrapwrap > header .navbar-light .o_navbar_mobile {
     @include o-add-gradient('menu-gradient');
 }
 
@@ -802,7 +807,7 @@ font[class*='bg-'] {
             }
         }
         // Default, if no color or background-color already selected
-        &:not([class*='bg-']) {
+        &:where(:not([class*='bg-'])) {
             color: $gray-900;
         }
         background-color: $gray-100;
@@ -1007,6 +1012,13 @@ font[class*='bg-'] {
 }
 .o_bg_video_iframe {
     position: relative;
+    pointer-events: none !important;
+}
+.o_bg_video_file {
+    @include o-position-absolute(0, 0, 0, 0);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     pointer-events: none !important;
 }
 .o_bg_video_loading {
@@ -1790,10 +1802,13 @@ $-o-carousel-controllers-size: var(--CarouselControllers-size, #{map-get($spacer
                     margin-right: 0;
                 }
             }
+            .carousel-item-prev:not(.carousel-item-end) {
+                transform: translateX(calc(-100% - var(--o-carousel-gap)));
+            }
             .active.carousel-item-end + .carousel-item-prev.carousel-item-end,
             .carousel-item-prev.carousel-item-end ~ .carousel-item {
-                right: var(--o-carousel-item-width-percentage);
-                transform: translateX(100%);
+                right: calc(var(--o-carousel-item-width-percentage) + var(--o-carousel-gap));
+                transform: translateX(calc(100% + var(--o-carousel-gap)));
                 display: block;
                 margin-right: 0;
             }
@@ -1802,7 +1817,7 @@ $-o-carousel-controllers-size: var(--CarouselControllers-size, #{map-get($spacer
             .carousel-item-start.active,
             .carousel-item-start:not(.active),
             .carousel-item-start:not(.active) ~ .carousel-item {
-                transform: translateX(-100%);
+                transform: translateX(calc(-100% - var(--o-carousel-gap)));
             }
             .carousel-item.active:not(.carousel-item-start):not(.carousel-item-end),
             .carousel-item.active:not(.carousel-item-start):not(.carousel-item-end) ~ .carousel-item {
@@ -2164,6 +2179,19 @@ header {
         @include o-apply-colors('header-sales_four');
         @include o-apply-colors('header-sales_four-custom');
         @include o-add-gradient('menu-secondary-gradient');
+    }
+} @else if o-website-value('header-template') == 'search' {
+    .o_grid_header_3_cols:has(.o_header_search_right_col.order-0) .navbar-brand {
+        order: 1;
+    }
+
+    .o_header_search_right_col {
+        justify-content: flex-end;
+
+        &.order-0 {
+            justify-content: flex-start;
+            padding-left: 0 !important;
+        }
     }
 }
 
@@ -2928,6 +2956,13 @@ input[value*="data-oe-translation-source-sha"] {
 
     &:not(.o_animating):not(.o_animate_in_dropdown) {
         transform: none !important;
+    }
+}
+// Measure untransformed highlights while preserving Safari's containing block.
+.o_wanim_no_transform .o_animate {
+    &.o_animating, &.o_animate_in_dropdown {
+        transform: none !important;
+        will-change: transform !important;
     }
 }
 .o_animate_preview {
@@ -3797,6 +3832,14 @@ input[value*="data-oe-translation-source-sha"] {
                     line-height: $-size + $i;
                 }
             }
+        }
+    }
+    // Draw the focus ring on the icon instead of the link so that it follows
+    // the icon layout.
+    a:focus-visible:has(.oi) {
+        outline: none;
+        .oi {
+            outline: $focus-ring-width solid $focus-ring-color;
         }
     }
 

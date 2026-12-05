@@ -38,7 +38,7 @@ class ResCompany(models.Model):
         groups='base.group_user',
     )
     l10n_fr_pdp_registered = fields.Boolean(
-        string="Approved Platform Registerd",
+        string="Approved Platform Registered",
         compute="_compute_l10n_fr_pdp_registered",
         groups='base.group_user',
     )
@@ -89,6 +89,22 @@ class ResCompany(models.Model):
         groups='account.group_account_invoice',
     )
 
+    def _l10n_fr_pdp_uses_french_terminology(self):
+        self.ensure_one()
+        return self.account_fiscal_country_id.code in {'FR', 'GP', 'MQ', 'RE'}
+
+    def _get_einvoicing_network_name(self):
+        self.ensure_one()
+        if self._l10n_fr_pdp_uses_french_terminology():
+            return self.env._("the Approved Platform")
+        return super()._get_einvoicing_network_name()
+
+    def _get_einvoicing_identifier_name(self):
+        self.ensure_one()
+        if self._l10n_fr_pdp_uses_french_terminology():
+            return self.env._("French e-invoicing identifier")
+        return super()._get_einvoicing_identifier_name()
+
     @api.depends('partner_id.routing_identifier')
     def _compute_pdp_identifier(self):
         for record in self:
@@ -127,9 +143,10 @@ class ResCompany(models.Model):
         )
         if not companies:
             return
+        parents = self.parent_id if self else self.env['res.company']
         account_ids = self.env['account.account'].search([
             ('account_type', 'in', ['asset_receivable', 'liability_payable']),
-            ('company_ids', 'parent_of', companies.ids),
+            ('company_ids', 'in', (companies | parents).ids),
         ]).ids
         date_company_conditions = SQL(
             '(%s)',
@@ -182,10 +199,9 @@ class ResCompany(models.Model):
         })
         super()._reset_peppol_configuration()
 
-    def _peppol_supported_document_types(self):
-        """Returns a flattened dictionary of all supported document types."""
+    def _pdp_supported_document_types(self):
+        """Returns a flattened dictionary of French PDP supported document types."""
         return {
-            **super()._peppol_supported_document_types(),
             'urn:un:unece:uncefact:data:standard:CrossDomainAcknowledgementAndResponse:100::CrossDomainAcknowledgementAndResponse##urn:peppol:france:billing:cdv:1.0::D22B': "French CDAR (Lifecycle Messages)",
             'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017::2.1': "UBL V2.1 Invoice",
             'urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2::CreditNote##urn:cen.eu:en16931:2017::2.1': "UBL V2.1 CreditNote",

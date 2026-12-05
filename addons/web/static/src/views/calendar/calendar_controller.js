@@ -20,7 +20,7 @@ import { standardViewProps } from "@web/views/standard_view_props";
 import { MultiSelectionButtons } from "@web/views/view_components/multi_selection_buttons";
 import { getLocalYearAndWeek } from "@web/core/l10n/dates";
 
-import { Component, proxy, t, useProps } from "@odoo/owl";
+import { Component, proxy, t, useProps, status } from "@odoo/owl";
 import { hasTouch, isMobileOS } from "@web/core/browser/feature_detection";
 
 const { DateTime } = luxon;
@@ -83,9 +83,10 @@ export class CalendarController extends Component {
                 browser.localStorage.getItem("calendar.isWeekendVisible") != null
                     ? JSON.parse(browser.localStorage.getItem("calendar.isWeekendVisible"))
                     : true,
-            sidePanelExpanded:
-                !this.uiService.isSmall &&
-                Boolean(localSidePanelExpanded != null ? JSON.parse(localSidePanelExpanded) : true),
+            sidePanelExpanded: Boolean(
+                localSidePanelExpanded != null ? JSON.parse(localSidePanelExpanded) : true
+            ),
+            mobilePanelOpen: false,
         });
 
         this.searchBarToggler = useSearchBarToggler();
@@ -189,9 +190,9 @@ export class CalendarController extends Component {
     get mobileFilterPanelProps() {
         return {
             model: this.model,
-            sidePanelShown: this.state.sidePanelExpanded,
+            sidePanelShown: this.state.mobilePanelOpen,
             toggleSidePanel: () => {
-                this.state.sidePanelExpanded = !this.state.sidePanelExpanded;
+                this.state.mobilePanelOpen = !this.state.mobilePanelOpen;
             },
         };
     }
@@ -200,7 +201,7 @@ export class CalendarController extends Component {
         return {
             model: this.model,
             editRecord: this.editRecord.bind(this),
-            sidePanelExpanded: this.state.sidePanelExpanded,
+            sidePanelExpanded: this.sidePanelExpanded,
             toggleSidePanel: this.toggleSidePanel.bind(this),
         };
     }
@@ -211,7 +212,7 @@ export class CalendarController extends Component {
     }
 
     get showCalendar() {
-        return !this.uiService.isSmall || !this.state.sidePanelExpanded;
+        return !this.uiService.isSmall || !this.sidePanelExpanded;
     }
 
     get hasSidePanel() {
@@ -219,7 +220,7 @@ export class CalendarController extends Component {
     }
 
     get sidePanelExpanded() {
-        return this.state.sidePanelExpanded;
+        return this.uiService.isSmall ? this.state.mobilePanelOpen : this.state.sidePanelExpanded;
     }
 
     get filters() {
@@ -314,6 +315,7 @@ export class CalendarController extends Component {
             viewId: this.model.quickCreateFormViewId,
             title: _t("New Event"),
             context,
+            onRecordSaved: () => this.model.load(),
         };
     }
 
@@ -360,9 +362,16 @@ export class CalendarController extends Component {
                             ? _t("Open: %s", record.title)
                             : this.editRecordDefaultDisplayText,
                         viewId: this.model.formViewId,
-                        onRecordSaved: () => this.model.load(),
                     },
-                    { onClose: () => resolve() }
+                    {
+                        onClose: async () => {
+                            await Promise.resolve();
+                            if (status(this) === "mounted") {
+                                this.model.load();
+                            }
+                            resolve();
+                        },
+                    }
                 );
             });
         } else {

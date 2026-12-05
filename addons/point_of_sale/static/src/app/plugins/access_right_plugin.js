@@ -4,6 +4,7 @@ import { DialogPlugin } from "@web/core/dialog/dialog_plugin";
 import { PosRouterPlugin } from "@point_of_sale/app/plugins/pos_router_plugin";
 import { PosDataPlugin } from "@point_of_sale/app/plugins/pos_data_plugin";
 import { user } from "@web/core/user";
+import { ConnectionLostError } from "@web/core/network/rpc";
 
 export class PosAccessRightPlugin extends Plugin {
     notification = usePlugin(NotificationPlugin);
@@ -24,12 +25,18 @@ export class PosAccessRightPlugin extends Plugin {
             this.canUserCreateProduct = await user.checkAccessRight("product.product", "create");
             this.canReorderProducts = await user.checkAccessRight("product.template", "write");
         } catch (error) {
-            console.error("Failed to check access rights:", error);
+            if (!(error instanceof ConnectionLostError)) {
+                console.error("Failed to check access rights:", error);
+            }
         }
     }
 
     resetCashier() {
         this.cashier = false;
+        this.forgetConnectedCashier();
+    }
+
+    forgetConnectedCashier() {
         sessionStorage.removeItem(`connected_cashier_${this.config.id}`);
     }
 
@@ -97,7 +104,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disablePartner() {
-        return true;
+        return false;
     }
 
     get canEditDetails() {
@@ -105,7 +112,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableClickPayment() {
-        return true;
+        return false;
     }
 
     get canAccessDebugMode() {
@@ -117,7 +124,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableValidateOrder() {
-        return true;
+        return false;
     }
 
     get canAccessButton() {
@@ -129,7 +136,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableToggleFavorite() {
-        return true;
+        return false;
     }
 
     get canAccessQuotation() {
@@ -169,11 +176,11 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableLinediscount() {
-        return true;
+        return !this.config.manual_discount;
     }
 
     get disablePriceButton() {
-        return this.config.restrict_price_control || this.loggedCashier?._role !== "manager";
+        return this.config.restrict_price_control && this.loggedCashier?._role !== "manager";
     }
 
     get canCancelOrder() {
@@ -209,7 +216,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableToggleOrder() {
-        return true;
+        return false;
     }
 
     get canClickOrderLine() {
@@ -217,7 +224,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get disableBackSpaceButton() {
-        return true;
+        return false;
     }
 
     get canSwitchSign() {
@@ -225,7 +232,7 @@ export class PosAccessRightPlugin extends Plugin {
     }
 
     get showEditPlanButton() {
-        return true;
+        return this.loggedCashier?._role === "manager";
     }
 
     get canAccessTotalDue() {

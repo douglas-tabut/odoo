@@ -103,8 +103,8 @@ export class ProductPage extends Interaction {
     }
 
     /**
-     * Update the minus button's title/aria-label to explain why decreasing the quantity is
-     * blocked, when it is blocked by the minimum quantity required to purchase the product.
+     * Disable the minus button when the quantity can't be decreased without breaking the minimum
+     * quantity required to purchase the product.
      *
      * @param {HTMLInputElement} input
      */
@@ -115,10 +115,7 @@ export class ProductPage extends Interaction {
         }
         const min = parseFloat(input.dataset.min || 0);
         const qty = parseFloat(input.value || 0);
-        const minQtyMessage = minusButton.dataset.minQtyMessage;
-        const title = qty <= min && minQtyMessage ? minQtyMessage : _t("Remove one");
-        minusButton.title = title;
-        minusButton.ariaLabel = title;
+        minusButton.disabled = min > 1 && qty <= min;
     }
 
     /**
@@ -317,7 +314,13 @@ export class ProductPage extends Interaction {
     _getVisuallyOrderedProductImages(salePage) {
         const images = [...salePage.querySelectorAll(".product_detail_img")];
         if (this._getProductImageContainerSelector() === "#o-grid-product") {
-            return images.sort((a, b) => a.offsetTop - b.offsetTop);
+            // Images on the same row share the same offsetTop (e.g. 100% width
+            // layout), so break ties with offsetLeft to follow reading order.
+            const rowDirection = localization.direction === "rtl" ? -1 : 1;
+            return images.sort(
+                (a, b) =>
+                    a.offsetTop - b.offsetTop || rowDirection * (a.offsetLeft - b.offsetLeft)
+            );
         }
         return images;
     }
@@ -442,14 +445,14 @@ export class ProductPage extends Interaction {
         if (addQtyInput.value < minimumQty) {
             addQtyInput.value = minimumQty;
         }
-        const minusButton = parent.querySelector('button[name="minus_button"]');
-        if (minusButton) {
-            minusButton.dataset.minQtyMessage = combination.minimum_qty_reached_message || '';
-        }
         this._updateMinusButtonTitle(addQtyInput);
     }
 
     /**
+     * Requests are discarded as soon as a newer combination has been requested: the server may
+     * answer concurrent requests out of order, and applying an outdated answer would leave the
+     * page in a state that doesn't match the selected combination.
+     *
      * @see onChangeVariant
      *
      * @param {Event} ev
@@ -459,6 +462,7 @@ export class ProductPage extends Interaction {
         const parent = ev.target.closest('.js_product');
         if (!parent) return Promise.resolve();
         const combination = wSaleUtils.getSelectedAttributeValues(parent);
+        const requestId = ++this.combinationInfoRequestId;
         const addToCart = parent.querySelector('#add_to_cart_wrap button[name="add_to_cart"]');
         const productTemplateId = parseInt(addToCart?.dataset?.productTemplateId);
 
@@ -471,10 +475,12 @@ export class ProductPage extends Interaction {
             'context': this.context,
             ...this._getOptionalCombinationInfoParams(parent),
         }));
+        if (this.combinationInfoRequestId !== requestId) return;
         const attributeValueImages = await this.waitFor(rpc('/website_sale/get_attribute_images', {
             'product_template_id': productTemplateId,
             'combination': combination,
         }));
+        if (this.combinationInfoRequestId !== requestId) return;
         if (combinationInfo.product_tags) {
             combinationInfo.product_tags = markup(combinationInfo.product_tags);
         }
@@ -712,7 +718,7 @@ export class ProductPage extends Interaction {
         const pricePerUom = parent.querySelector('.o_product_price_unit')
             ?.querySelector('.oe_currency_value');
         if (pricePerUom) {
-            const hasPrice = isCombinationPossible && combination.base_unit_price !== 0;
+            const hasPrice = this._hasUomPrice(combination);
             pricePerUom.closest('.o_product_price_unit').classList.toggle('d-none', !hasPrice);
             if (hasPrice) {
                 pricePerUom.textContent = this._priceToStr(combination.base_unit_price, precision);
@@ -954,6 +960,10 @@ export class ProductPage extends Interaction {
         });
     }
 
+    _hasUomPrice(combination) {
+        return !!combination.is_combination_possible && combination.base_unit_price !== 0;
+    }
+
     /**
      * Return the formatted price.
      *
@@ -972,6 +982,12 @@ export class ProductPage extends Interaction {
         formatted[0] = insertThousandsSep(formatted[0], thousandsSep, grouping);
         return formatted.join(decimalPoint);
     }
+
+    /**
+     * The id of the last `_getCombinationInfo` request, used to discard the answers of the
+     * requests that have been superseded since.
+     */
+    combinationInfoRequestId = 0;
 
     /**
      * Return a throttled `_getCombinationInfo` with a leading and a trailing call, which is
@@ -1053,16 +1069,7 @@ export class ProductPage extends Interaction {
     _displayErrorMessage(message, stockNotificationEl) {
         const incorrectIconEl = stockNotificationEl.querySelector('#stock_notification_input_incorrect');
         incorrectIconEl.classList.remove('d-none');
-
-        const errorMessageEl = stockNotificationEl.querySelector('#stock_notification_error_message');
-        if (errorMessageEl) {
-            errorMessageEl.textContent = message;
-        } else {
-            const span = document.createElement('span');
-            span.id = 'stock_notification_error_message';
-            span.textContent = message;
-            incorrectIconEl.appendChild(span);
-        }
+        incorrectIconEl.textContent = message;
     }
 
     onClickWishlistStockNotificationMessage(ev) {

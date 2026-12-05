@@ -9,14 +9,15 @@
 # Wichanon Jamwutthipreecha, 2022
 # "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Nusara Boonma <nuboo@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:44+0000\n"
-"PO-Revision-Date: 2026-08-31 18:55+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Thai <https://translate.odoo.com/projects/odoo-s19-4/"
+"POT-Creation-Date: 2026-10-23 17:42+0000\n"
+"PO-Revision-Date: 2026-11-05 06:44+0000\n"
+"Last-Translator: Nusara Boonma <nuboo@odoo.com>\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-20/"
 "website_blog/th/>\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -152,6 +153,12 @@ msgid "<em>No tags defined</em>"
 msgstr "<em>ไม่ได้กำหนดแท็ก</em>"
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_mobile_toc
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_toc_display
+msgid "<em>No titles in the blog post</em>"
+msgstr ""
+
+#. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 msgid ""
 "<i class=\"oi me-1\" data-icon=\"chevron_backward\" role=\"img\"/>All blogs"
@@ -170,17 +177,6 @@ msgid ""
 msgstr ""
 "<i class=\"oi me-1\" data-icon=\"schedule\" role=\"รูปภาพ\" aria-"
 "label=\"วันที่โพสต์\" title=\"วันที่โพสต์\"/>"
-
-#. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_list_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_minimal_list_card
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_split_sticky_card
-#: model_terms:ir.ui.view,arch_db:website_blog.post_cover_image
-#: model_terms:ir.ui.view,arch_db:website_blog.posts_loop
-msgid ""
-"<i class=\"oi me-2\" data-icon=\"block\" role=\"presentation\"/>Unpublished"
-msgstr ""
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.s_dynamic_snippet_blog_posts_card_preview_data
@@ -206,7 +202,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_full_cover
 msgid ""
 "<span class=\"h4 d-inline-block py-1 px-2 rounded-1 cursor-pointer\">\n"
-"                        <i class=\"oi oi-3x text-white\" data-"
+"                        <i class=\"oi oi-3x\" data-"
 "icon=\"keyboard_arrow_right\" aria-label=\"Read next\" title=\"Read Next\"/"
 ">\n"
 "                    </span>"
@@ -566,7 +562,7 @@ msgstr "เปิดใช้งาน"
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-msgid "Adapt the size of the blog post content"
+msgid "Adapt the size of the blog post page"
 msgstr ""
 
 #. module: website_blog
@@ -594,6 +590,7 @@ msgstr "บล็อกทั้งหมด"
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option_plugin.js:0
+#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 msgid "All blog posts"
 msgstr ""
 
@@ -611,7 +608,7 @@ msgstr "บทความบล็อกที่น่าสนใจ: %(title
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_footer_archive
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_archive_display
 msgid "Archive"
 msgstr "เก็บถาวร"
@@ -798,6 +795,12 @@ msgid "Blog Articles"
 msgstr ""
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_cover_post
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_cover_post_fullwidth_design
+msgid "Blog Cover"
+msgstr ""
+
+#. module: website_blog
 #: model:res.groups,name:website_blog.group_website_blog_manager
 msgid "Blog Manager"
 msgstr ""
@@ -824,6 +827,10 @@ msgstr "บล็อกโพสต์"
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_complete
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_compact
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_regular_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_split_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.post_cover_image
 msgid "Blog Post Cover"
 msgstr "ปกบล็อกโพสต์"
 
@@ -864,7 +871,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_blog.field_res_users__blog_post_ids
 #: model:ir.model.fields,field_description:website_blog.field_website_visitor__blog_post_ids
 #: model:ir.ui.menu,name:website_blog.menu_blog_post_pages
-#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav
 #: model_terms:ir.ui.view,arch_db:website_blog.website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.website_blog_visitor_page_view_search
 msgid "Blog Posts"
@@ -1013,7 +1019,7 @@ msgstr "คลิกที่ \"<b>ใหม่</b>\" ที่มุมบน�
 #. module: website_blog
 #. odoo-javascript
 #: code:addons/website_blog/static/src/tours/website_blog.js:0
-msgid "Click on the cover to edit it."
+msgid "Click on the <b>cover</b> to edit it."
 msgstr ""
 
 #. module: website_blog
@@ -1025,6 +1031,11 @@ msgstr "สี"
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_comment_count
 msgid "Comment"
 msgstr "ความคิดเห็น"
+
+#. module: website_blog
+#: model:ir.model.fields,field_description:website_blog.field_blog_post__comment_count
+msgid "Comment count"
+msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
@@ -1162,12 +1173,6 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
-msgid "Default"
-msgstr ""
-
-#. module: website_blog
-#. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/dynamic_snippet_blog_posts_shared_option.xml:0
 msgid "Dexter"
 msgstr "Dexter"
@@ -1204,6 +1209,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Display the number of comments and views for each blog post"
+msgstr ""
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
+msgid "Display the title on the 'All blogs' page"
 msgstr ""
 
 #. module: website_blog
@@ -1393,6 +1404,7 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Full"
 msgstr ""
@@ -1574,8 +1586,6 @@ msgstr "เผยแพร่"
 
 #. module: website_blog
 #. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Large"
 msgstr "ใหญ่"
@@ -1661,12 +1671,6 @@ msgstr ""
 #: code:addons/website_blog/static/src/website_builder/dynamic_snippet_blog_posts_shared_option.xml:0
 msgid "Marley"
 msgstr "Marley"
-
-#. module: website_blog
-#. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-msgid "Medium"
-msgstr "วิธีที่เข้ามา"
 
 #. module: website_blog
 #. odoo-python
@@ -1979,6 +1983,87 @@ msgid ""
 "do\n"
 "not have to configure things twice.\n"
 msgstr ""
+"บล็อก Odoo\n"
+"----------\n"
+"\n"
+"เขียน ออกแบบ โปรโมท และมีส่วนร่วมกับ <a href=\"https://www.odoo.com/app/blog\">บล็อ"
+"ก Odoo</a> ได้\n"
+"\n"
+"แสดงตัวตนของคุณออกมาด้วยแพลตฟอร์มบล็อกของ Odoo ระดับองค์กร สร้างบล็อกและโพสต์บล็อกที่สวยงา"
+"ม มีส่วนร่วมกับผู้เยี่ยมชม แปลเนื้อหาและควบคุมการกระจายสื่อบนโซเชียล\n"
+"\n"
+"ให้โพสต์บล็อกของคุณได้รับการอ้างอิงใน Google และแปลเป็นภาษาหลายภาษาได้อย่างมีประสิทธิภาพเพีย"
+"งไม่กี่คลิก\n"
+"\n"
+"เขียนบล็อกโพสต์ที่สวยงาม\n"
+"--------------------------\n"
+"\n"
+"ลากและวาง *'บล็อกสำเร็จรูป'* ที่ออกแบบมาอย่างดี เพื่อสร้างบล็อกโพสต์ที่สวยงามที่สอดคล้องกับภาพถ่"
+"าย วิดีโอ CTA คำคม แบนเนอร์ เป็นต้น\n"
+"\n"
+"ด้วยวิธีการ *'แก้ไขอินไลน์'* ที่ไม่ซับซ้อน เราไม่จำเป็นต้องเป็นนักออกแบบเพื่อสร้างเนื้อหาที่น่าตื่นตาตื่น"
+"ใจ แต่ละโพสต์บล็อกของเราจะดูเหมือนว่าถูกออกแบบโดยนักออกแบบมืออาชีพ\n"
+"\n"
+"การแปลอัตโนมัติโดยนักแปลมืออาชีพ\n"
+"--------------------------------\n"
+"\n"
+"ให้โพสต์บล็อกของคุณถูกแปลเป็นภาษาหลายภาษาโดยไม่ต้องใช้ความพยายาม คุณสามารถใช้ฟีเจอร์ \"ตาม"
+"คำสั่ง\" ในการแปลของเราเพื่อให้ได้ประโยชน์จากผู้แปลมืออาชีพในการแปลการเปลี่ยนแปลงทั้งหมดของคุ"
+"ณโดยอัตโนมัติ (\\$0.05 ต่อคำ) เวอร์ชันที่แปลจะอัปเดตโดยอัตโนมัติเมื่อแปลโดยมืออาชีพ (ประมาณ "
+"32 ชั่วโมง)\n"
+"\n"
+"มีส่วนร่วมกับผู้เยี่ยมชมของคุณ\n"
+"-------------------------\n"
+"\n"
+"คุณสามารถเริ่มแชทแบบเรียลไทม์กับผู้เยี่ยมชมของคุณเพื่อรับคำติชมเกี่ยวกับโพสต์ล่าสุดของคุณหรือได้รับควา"
+"มคิดเห็นเพื่อเขียนโพสต์ใหม่\n"
+"\n"
+"การพูดคุยกับผู้เยี่ยมชมของคุณยังเป็นวิธีที่ดีในการเปลี่ยนให้ผู้เยี่ยมชมเป็นลูกค้า\n"
+"\n"
+"ให้กับผู้เยี่ยมชมได้ติดตามคุณ\n"
+"---------------------\n"
+"\n"
+"ปุ่ม *ติดตาม* ด้วยคลิกเดียวจะช่วยให้ผู้เยี่ยมชมได้รับโพสต์บล็อกของคุณทางอีเมลโดยไม่ต้องใช้ความพยาย"
+"ามที่มากเกินไป ไอคอนโซเชียลช่วยให้ผู้เยี่ยมชมสามารถแชร์โพสต์บล็อกที่ดีที่สุดของคุณได้อย่างง่ายดาย\n"
+"\n"
+"การผสานการใช้งานกับ Google Analytics\n"
+"----------------------------\n"
+"\n"
+"ได้รับการมองเห็นอย่างชัดเจนของกระแสขายของคุณ ตัวติดตาม Google Analytics ของ Odoo ถูกกำ"
+"หนดค่าตามค่าเริ่มต้นเพื่อติดตามเหตุการณ์ทุกประเภทที่เกี่ยวข้องกับตะกร้าสินค้า การเรียกใช้การกระทำ เ"
+"ป็นต้น\n"
+"\n"
+"เนื่องจากเครื่องมือการตลาดของ Odoo (การส่งจดหมายมวลชน แคมเปญ เป็นต้น) ยังเชื่อมโยงกับ "
+"Google Analytics คุณจึงได้รับมุมมอง 360 องศาของธุรกิจของคุณ\n"
+"\n"
+"โพสต์บล็อกที่ถูกจัดเตรียมสำหรับ SEO\n"
+"------------------------\n"
+"\n"
+"เครื่องมือ SEO พร้อมใช้งานโดยไม่ต้องกำหนดค่า Odoo แนะนำคำสำหรับชื่อเรื่องของคุณตามคำที่ค้นหามา"
+"กที่สุดของ Google Analytics ติดตามความสนใจของผู้เยี่ยมชมของคุณ สร้างแผนที่ของเว็ปไซต์โดยอัตโ"
+"นมัติเพื่อการจัดอันดับของ Google อย่างรวดเร็ว เป็นต้น\n"
+"\n"
+"ระบบยังสร้างเนื้อหาที่มีโครงสร้างโดยอัตโนมัติเพื่อโปรโมทผลิตภัณฑ์และกิจกรรมของคุณใน Google อย่าง"
+"มีประสิทธิภาพ\n"
+"\n"
+"ธีมที่เหมาะสำหรับนักออกแบบ\n"
+"------------------------\n"
+"\n"
+"ธีมน่าดึงดูดใจและง่ายต่อการออกแบบ คุณไม่จำเป็นต้องสร้างหน้าใหม่ ธีมหรือบล็อกที่สร้าง เราใช้โครงสร้"
+"าง HTML ที่สะอาดตาด้วย CSS ของ [bootstrap](http://getbootstrap.com/) และความยืดหยุ่"
+"นของเราจะช่วยให้คุณกระจายธีมของคุณได้อย่างง่ายดาย\n"
+"\n"
+"วิธีการสร้างบล็อกที่ช่วยให้เว็บไซต์คงความสะอาดหลังจากผู้ใช้สิ้นสุดการสร้างเนื้อหาใหม่\n"
+"\n"
+"สิทธิ์การเข้าถึงง่าย\n"
+"------------------\n"
+"\n"
+"ไม่ใช่ทุกคนต้องการสิทธิ์การเข้าถึงเดียวกันสำหรับเว็บไซต์ของคุณ นักออกแบบจัดการโครงร่างของเว็บไซ"
+"ต์ ผู้อนุมัติเนื้อหา และผู้เขียนเขียนเนื้อหา เราจะช่วยให้คุณจัดระเบียบขั้นตอนการเผยแพร่บนสื่อออนไลน์ตา"
+"มที่คุณต้องการ\n"
+"\n"
+"สิทธิ์การเข้าถึงอื่นๆ ได้เกี่ยวข้องกับวัตถุประสงค์ทางธุรกิจ (ผลิตภัณฑ์ บุคคล กิจกรรม เป็นต้น) และการจั"
+"ดการสิทธิ์การเข้าถึงมาตรฐานของ Odoo ดังนั้นคุณไม่ต้องกำหนดค่าสิ่งเหล่านี้หลายรอบ\n"
 
 #. module: website_blog
 #: model:blog.tag,name:website_blog.blog_tag_13
@@ -2056,6 +2141,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/dynamic_snippet_blog_posts_shared_option.xml:0
 msgid "Picture Size"
+msgstr ""
+
+#. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_next_compact
+#: model_terms:ir.ui.view,arch_db:website_blog.post_published_info
+msgid "Planned for"
 msgstr ""
 
 #. module: website_blog
@@ -2171,6 +2262,7 @@ msgstr ""
 
 #. module: website_blog
 #. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Regular"
 msgstr ""
@@ -2282,9 +2374,9 @@ msgstr "ตั้งค่าบล็อกโพสต์<b>ปก</b>"
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_footer_share_links
-#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_regular_cover
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_regular_cover_share_links
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_split_cover_share_links
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_share_links_display
-#: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_split_cover
 msgid "Share"
 msgstr ""
 
@@ -2298,6 +2390,12 @@ msgstr "แชร์ลิงค์"
 #: model_terms:ir.ui.view,arch_db:website_blog.opt_blog_post_share_links_display
 msgid "Share this post"
 msgstr "แชร์โพสต์นี้"
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
+msgid "Show Title"
+msgstr ""
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.view_blog_post_form
@@ -2321,6 +2419,12 @@ msgstr "Silly-Chico"
 #. odoo-javascript
 #: code:addons/website_blog/static/src/website_builder/blog_post_page_option.xml:0
 msgid "Size"
+msgstr ""
+
+#. module: website_blog
+#. odoo-javascript
+#: code:addons/website_blog/static/src/website_builder/blog_page_option.xml:0
+msgid "Small"
 msgstr ""
 
 #. module: website_blog
@@ -2474,7 +2578,7 @@ msgid "Table of Contents"
 msgstr ""
 
 #. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_content_mobile_toc
 msgid "Table of contents"
 msgstr ""
 
@@ -2666,12 +2770,6 @@ msgid "Thumbnails"
 msgstr ""
 
 #. module: website_blog
-#. odoo-javascript
-#: code:addons/website_blog/static/src/website_builder/blog_cover_properties_option.js:0
-msgid "Tiny"
-msgstr "Tiny"
-
-#. module: website_blog
 #: model:blog.tag,name:website_blog.blog_tag_5
 msgid "Tips"
 msgstr ""
@@ -2757,14 +2855,9 @@ msgid "Underrated destinations"
 msgstr ""
 
 #. module: website_blog
-#: model_terms:ir.ui.view,arch_db:website_blog.posts_loop
-msgid "Unpublished"
-msgstr ""
-
-#. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.view_blog_post_form
 msgid "Unschedule"
-msgstr ""
+msgstr "ยังไม่กำหนดเวลา"
 
 #. module: website_blog
 #: model_terms:ir.ui.view,arch_db:website_blog.post_heading
@@ -2914,6 +3007,12 @@ msgid ""
 msgstr ""
 
 #. module: website_blog
+#: model_terms:ir.ui.view,arch_db:website_blog.blog_post_minimal_list_card
+#: model_terms:ir.ui.view,arch_db:website_blog.post_published_info
+msgid "Will be published on {{0}}"
+msgstr ""
+
+#. module: website_blog
 #: model_terms:blog.post,content:website_blog.blog_post_2
 msgid ""
 "With new devices constantly hitting the market and major tech players "
@@ -3040,6 +3139,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_blog.s_dynamic_snippet_blog_posts_list_preview_data
 msgid "• Travel"
 msgstr ""
+
+#~ msgid "Medium"
+#~ msgstr "วิธีที่เข้ามา"
+
+#~ msgid "Tiny"
+#~ msgstr "Tiny"
 
 #~ msgid ""
 #~ "<i class=\"oi oi-3x text-white\" data-icon=\"keyboard_arrow_down\" aria-"

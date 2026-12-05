@@ -1,4 +1,5 @@
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from odoo import fields
@@ -42,6 +43,8 @@ class TestHrAttendance(HttpCase, TransactionCase):
         cls.no_contract_employee = cls.env['hr.employee'].create({'name': 'No Contract Employee', 'tz': 'UTC'})
         cls.future_contract_employee = cls.env['hr.employee'].create({'name': 'Future Contract Employee', 'tz': 'UTC'})
         cls.flexible_employee = cls.env['hr.employee'].create({'name': 'Flexible Employee', 'tz': 'UTC'})
+        # disable any time rules to run this test class in isolation
+        cls.env['hr.time.rule'].search([]).write({'active': False})
 
     def setUp(self):
         super().setUp()
@@ -55,6 +58,18 @@ class TestHrAttendance(HttpCase, TransactionCase):
         assert self.test_employee.attendance_state == 'checked_in'
         self.test_employee._attendance_action_change()
         assert self.test_employee.attendance_state == 'checked_out'
+
+    def test_employee_without_user_presence_state(self):
+        # Employee without linked user should update presence state on check in / check out
+        self.assertFalse(self.employee_kiosk.user_id)
+        self.assertEqual(self.employee_kiosk.attendance_state, 'checked_out')
+        self.assertNotEqual(self.employee_kiosk.hr_presence_state, 'present')
+        self.employee_kiosk._attendance_action_change()
+        self.assertEqual(self.employee_kiosk.attendance_state, 'checked_in')
+        self.assertEqual(self.employee_kiosk.hr_presence_state, 'present')
+        self.employee_kiosk._attendance_action_change()
+        self.assertEqual(self.employee_kiosk.attendance_state, 'checked_out')
+        self.assertNotEqual(self.employee_kiosk.hr_presence_state, 'present')
 
     def test_employee_group_id(self):
         # Create attendance for one of them
@@ -124,6 +139,32 @@ class TestHrAttendance(HttpCase, TransactionCase):
         with self.assertRaises(AssertionError):
             attendance_form.save()
 
+    def test_last_month_attendances_new_defaults_to_employee(self):
+        """New from the Monthly Hours smart button defaults to that employee."""
+        action = self.employee.action_open_last_month_attendances()
+        attendance_form = Form(self.env['hr.attendance'].with_context(action['context']))
+        self.assertEqual(attendance_form.employee_id, self.employee)
+
+    def test_last_month_attendances_rights(self):
+        """The Monthly Hours of an employee can only be changed with the rights to change them."""
+        officer = new_test_user(self.env, login='att_officer', groups='base.group_user,hr_attendance.group_hr_attendance_officer')
+        own_editor = new_test_user(self.env, login='att_own', groups='base.group_user,hr_attendance.group_hr_attendance_own')
+        officer_employee = self.env['hr.employee'].create({'name': 'Officer Employee', 'user_id': officer.id})
+        own_employee = self.env['hr.employee'].create({'name': 'Own Employee', 'user_id': own_editor.id})
+        self.employee.attendance_manager_id = officer
+
+        def rights(employee, user):
+            context = employee.with_user(user).action_open_last_month_attendances()['context']
+            return {key: context[key] for key in ('create', 'edit', 'delete')}
+
+        # The attendance manager of the employee manages his attendances
+        self.assertEqual(rights(self.employee, officer), {'create': True, 'edit': True, 'delete': True})
+        # Without "Self Attendance Edit", an attendance officer only reads his own attendances
+        self.assertEqual(rights(officer_employee, officer), {'create': False, 'edit': False, 'delete': False})
+        self.assertEqual(rights(self.other_employee, officer), {'create': False, 'edit': False, 'delete': False})
+        # "Self Attendance Edit" creates and edits the own attendances, but doesn't delete them
+        self.assertEqual(rights(own_employee, own_editor), {'create': True, 'edit': True, 'delete': False})
+
     def test_attendance_checkout_while_employee_archived(self):
         """An employee should be checked out by the system, if employee is getting archive."""
         test_attendance = self.env['hr.attendance'].create({
@@ -156,7 +197,11 @@ class TestHrAttendance(HttpCase, TransactionCase):
             attendance.break_duration = 12
 
     def test_hours_today_splits_break_proportionally_across_cross_midnight_attendance(self):
-        employee = self.env['hr.employee'].create({'name': 'Cross Midnight', 'tz': 'UTC'})
+        employee = self.env['hr.employee'].create({
+            'name': 'Cross Midnight',
+            'date_version': date(2023, 1, 1),
+            'tz': 'UTC',
+        })
         self.env['hr.attendance'].create({
             'employee_id': employee.id,
             'check_in': datetime(2024, 1, 1, 20),
@@ -183,29 +228,34 @@ class TestHrAttendance(HttpCase, TransactionCase):
 
     @freeze_time("2024-01-02 12:00:00")
     def test_user_attendance_details_are_opt_in(self):
+        employee = self.env['hr.employee'].create({
+            'name': 'Opt-in Employee',
+            'date_version': date(2023, 1, 1),
+            'tz': 'UTC',
+        })
         now = fields.Datetime.now()
         self.env['hr.attendance'].create({
-            'employee_id': self.test_employee.id,
+            'employee_id': employee.id,
             'check_in': datetime(2024, 1, 1, 22),
             'check_out': datetime(2024, 1, 2, 2),
             'break_duration': 1,
         })
         future_attendance = self.env['hr.attendance'].create({
-            'employee_id': self.test_employee.id,
+            'employee_id': employee.id,
             'check_in': now + timedelta(hours=2),
             'check_out': now + timedelta(hours=3),
         })
         tomorrow_attendance = self.env['hr.attendance'].create({
-            'employee_id': self.test_employee.id,
+            'employee_id': employee.id,
             'check_in': now + timedelta(days=1),
             'check_out': now + timedelta(days=1, hours=1),
         })
         future_open_attendance = self.env['hr.attendance'].create({
-            'employee_id': self.test_employee.id,
+            'employee_id': employee.id,
             'check_in': now + timedelta(hours=4),
         })
 
-        public_payload = HrAttendance._get_user_attendance_data(self.test_employee)
+        public_payload = HrAttendance._get_user_attendance_data(employee)
         self.assertNotIn('last_attendance', public_payload)
         self.assertNotIn('in_location', public_payload['today_attendance_ids'][0])
         self.assertNotIn('can_edit', public_payload['today_attendance_ids'][0])
@@ -213,7 +263,7 @@ class TestHrAttendance(HttpCase, TransactionCase):
         self.assertEqual(public_payload['hours_previously_today'], 0)
 
         user_payload = HrAttendance._get_user_attendance_data(
-            self.test_employee,
+            employee,
             include_attendance_details=True,
         )
         self.assertNotIn('last_attendance', user_payload)
@@ -403,6 +453,86 @@ class TestHrAttendance(HttpCase, TransactionCase):
             self.assertEqual(att.worked_hours, 8)
             self.assertEqual(att.check_out, datetime(2025, 3, 12, 16, 0))
 
+    @freeze_time("2024-02-01 23:00:00")
+    def test_auto_check_out_with_later_attendance(self):
+        """ An open attendance followed by a later closed attendance on the same day must be
+        checked out before the later one starts, instead of overlapping it."""
+        self.company.write({
+            'auto_check_out': True,
+            'auto_check_out_tolerance': 1
+        })
+        open_attendance, later_attendance = self.env['hr.attendance'].create([
+            {
+                'employee_id': self.employee.id,
+                'check_in': datetime(2024, 2, 1, 7, 0),
+            },
+            {
+                'employee_id': self.employee.id,
+                'check_in': datetime(2024, 2, 1, 13, 0),
+                'check_out': datetime(2024, 2, 1, 15, 0),
+            },
+        ])
+
+        self.env['hr.attendance']._cron_auto_check_out()
+
+        self.assertEqual(open_attendance.check_out, later_attendance.check_in)
+        self.assertEqual(open_attendance.out_mode, 'auto_check_out')
+        self.assertEqual(later_attendance.check_out, datetime(2024, 2, 1, 15, 0))
+
+    @freeze_time("2024-02-01 23:00:00")
+    def test_auto_check_out_skip_faulty_attendance(self):
+        """ An error on one attendance must not prevent the others from being checked out."""
+        self.company.write({
+            'auto_check_out': True,
+            'auto_check_out_tolerance': 1
+        })
+        faulty_attendance, other_attendance = self.env['hr.attendance'].create([
+            {
+                'employee_id': self.employee.id,
+                'check_in': datetime(2024, 2, 1, 8, 0),
+            },
+            {
+                'employee_id': self.other_employee.id,
+                'check_in': datetime(2024, 2, 1, 7, 0),
+            },
+        ])
+
+        HrEmployee = self.registry['hr.employee']
+        get_expected_attendances = HrEmployee._get_expected_attendances
+
+        def _get_expected_attendances(employee, *args, **kwargs):
+            if employee == self.employee:
+                raise ValidationError("Faulty attendance")
+            return get_expected_attendances(employee, *args, **kwargs)
+
+        with (
+            patch.object(HrEmployee, '_get_expected_attendances', _get_expected_attendances),
+            self.assertLogs('odoo.addons.hr_attendance.models.hr_attendance', level='WARNING') as logs,
+        ):
+            self.env['hr.attendance']._cron_auto_check_out()
+
+        self.assertEqual(len(logs.records), 1)
+        self.assertIn(f"Automatic check-out skipped for attendance {faulty_attendance.id}", logs.output[0])
+        self.assertFalse(faulty_attendance.check_out)
+        self.assertTrue(other_attendance.check_out)
+        self.assertEqual(other_attendance.out_mode, 'auto_check_out')
+
+    def test_write_multi_attendance(self):
+        attendance_1 = self.env['hr.attendance'].create({
+            'employee_id': self.test_employee.id,
+            'check_in': '2024-01-15 08:00:00',
+        })
+        attendance_2 = self.env['hr.attendance'].create({
+            'employee_id': self.employee_kiosk.id,
+            'check_in': '2024-01-15 08:00:00',
+        })
+        (attendance_1 + attendance_2).write({'check_in': '2024-01-15 09:00:00'})
+        self.assertEqual(attendance_1.in_mode, "manual")
+        self.assertEqual(attendance_2.in_mode, "manual")
+        (attendance_1 + attendance_2).write({'check_out': '2024-01-15 10:00:00'})
+        self.assertEqual(attendance_1.out_mode, "manual")
+        self.assertEqual(attendance_2.out_mode, "manual")
+
 
 @tagged('attendance_process')
 class TestAbsenceDetectionCron(TransactionCase):
@@ -476,6 +606,94 @@ class TestAbsenceDetectionCron(TransactionCase):
         )
 
     @freeze_time('2024-01-02 06:00:00')  # yesterday = 2024-01-01 (Monday)
+    def test_undertime_output_ignores_refused_attendance(self):
+        """A refused attendance does not prevent the undertime output from covering its span."""
+        undertime_wet = self.env['hr.work.entry.type'].create({
+            'name': 'Undertime', 'code': 'UT_REFUSED_TEST',
+        })
+        rule = self.env['hr.time.rule'].create({
+            'name': 'Daily Undertime',
+            'threshold_operator': 'less_than',
+            'calendar_source': 'employee',
+            'quantity_period': 'day',
+            'work_entry_type_id': undertime_wet.id,
+            'condition_work_entry_type_ids': [(4, self.att_type.id)],
+        })
+        self.env['hr.attendance'].create({
+            'employee_id': self.absent_employee.id,
+            'check_in': datetime(2024, 1, 1, 8, 0),
+            'check_out': datetime(2024, 1, 1, 12, 0),
+            'state': 'refused',
+        })
+        self.env['hr.attendance'].create({
+            'employee_id': self.absent_employee.id,
+            'check_in': datetime(2024, 1, 1, 13, 0),
+            'check_out': datetime(2024, 1, 1, 14, 0),
+        })
+        outputs = self.env['hr.attendance'].search([
+            ('employee_id', '=', self.absent_employee.id),
+            ('time_rule_id', '=', rule.id),
+        ], order='check_in')
+        self.assertEqual(
+            [(a.check_in, a.check_out) for a in outputs],
+            [(datetime(2024, 1, 1, 8, 0), datetime(2024, 1, 1, 12, 0)),
+             (datetime(2024, 1, 1, 14, 0), datetime(2024, 1, 1, 17, 0))],
+        )
+
+    @freeze_time('2024-01-02 06:00:00')  # yesterday = 2024-01-01 (Monday)
+    def test_absence_undertime_rule_timezones(self):
+        """The absence is detected on the local day of the employee, whatever their timezone."""
+        undertime_wet = self.env['hr.work.entry.type'].create({
+            'name': 'Undertime', 'code': 'UT_CRON_TZ_TEST',
+        })
+        rule = self.env['hr.time.rule'].create({
+            'name': 'Daily Undertime',
+            'threshold_operator': 'less_than',
+            'calendar_source': 'employee',
+            'quantity_period': 'day',
+            'work_entry_type_id': undertime_wet.id,
+            'condition_work_entry_type_ids': [(4, self.att_type.id)],
+        })
+        self.absent_employee.contract_date_end = '2023-12-31'
+        for tz in ('Europe/Brussels', 'Asia/Tokyo', 'Pacific/Honolulu', 'UTC'):
+            employee = self.env['hr.employee'].create({
+                'name': f'Absent Employee {tz}',
+                'tz': tz,
+                'date_version': '2020-01-01',
+                'contract_date_start': '2020-01-01',
+                'wage': 3000,
+            })
+            self.env['hr.attendance']._cron_absence_detection()
+            outputs = self.env['hr.attendance'].search([
+                ('employee_id', '=', employee.id),
+                ('time_rule_id', '=', rule.id),
+            ])
+            self.assertAlmostEqual(sum(outputs.mapped('worked_hours')), 8.0, places=2, msg=tz)
+            self.assertEqual(set(outputs.mapped('date')), {date(2024, 1, 1)}, tz)
+            employee.contract_date_end = '2023-12-31'
+
+    @freeze_time('2024-01-02 06:00:00')  # yesterday = 2024-01-01 (Monday)
+    def test_absence_after_contract_end(self):
+        """Employee whose contract ended before yesterday is not targeted by the cron."""
+        undertime_wet = self.env['hr.work.entry.type'].create({
+            'name': 'Undertime', 'code': 'UT_CRON_TEST',
+        })
+        self.env['hr.time.rule'].create({
+            'name': 'Daily Undertime',
+            'threshold_operator': 'less_than',
+            'calendar_source': 'employee',
+            'quantity_period': 'day',
+            'work_entry_type_id': undertime_wet.id,
+            'condition_work_entry_type_ids': [(4, self.att_type.id)],
+        })
+        self.absent_employee.contract_date_end = '2023-12-31'
+
+        self.env['hr.attendance']._cron_absence_detection()
+
+        atts = self.env['hr.attendance'].search([('employee_id', '=', self.absent_employee.id)])
+        self.assertFalse(atts, "No technical attendance must be created after the end of the contract")
+
+    @freeze_time('2024-01-02 06:00:00')  # yesterday = 2024-01-01 (Monday)
     def test_checked_in_employee_not_targeted(self):
         """Employee who already checked in yesterday is not touched by the cron."""
         self.env['hr.attendance'].create({
@@ -492,3 +710,146 @@ class TestAbsenceDetectionCron(TransactionCase):
             before.ids, after.ids,
             "Cron must not create technical attendances for employees who already checked in",
         )
+
+    @freeze_time('2024-01-02 06:00:00')  # yesterday = 2024-01-01 (Monday)
+    def test_attendance_overlapping_local_day_not_targeted(self):
+        """An attendance that starts before the local day of the employee and ends during or
+        after it covers that day: the employee is not absent."""
+        brussels_employee, tokyo_employee = self.env['hr.employee'].create([{
+            'name': f'Employee {tz}',
+            'tz': tz,
+            'date_version': '2020-01-01',
+            'contract_date_start': '2020-01-01',
+            'wage': 3000,
+        } for tz in ('Europe/Brussels', 'Asia/Tokyo')])
+        attendances = self.env['hr.attendance'].create([{
+            # Sunday 23:30 to Monday 00:30 in Europe/Brussels
+            'employee_id': brussels_employee.id,
+            'check_in': datetime(2023, 12, 31, 22, 30),
+            'check_out': datetime(2023, 12, 31, 23, 30),
+        }, {
+            # Sunday 23:00 to Tuesday 01:00 in Asia/Tokyo
+            'employee_id': tokyo_employee.id,
+            'check_in': datetime(2023, 12, 31, 14, 0),
+            'check_out': datetime(2024, 1, 1, 16, 0),
+        }])
+
+        self.env['hr.attendance']._cron_absence_detection()
+
+        self.assertEqual((brussels_employee | tokyo_employee).attendance_ids, attendances)
+
+
+@tagged('attendance_process')
+class TestAttendanceValidationTimeRules(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.company.resource_calendar_id = cls.env['resource.calendar'].create({
+            'name': '40h/week',
+            'attendance_ids': [
+                (0, 0, {'dayofweek': wd, 'hour_from': h, 'hour_to': h + 4})
+                for wd in ['0', '1', '2', '3', '4']
+                for h in [8, 13]
+            ],
+        })
+        cls.att_type = cls.env.company._get_default_attendance_work_entry_type()
+        cls.env.company.attendance_work_entry_type_id = cls.att_type
+        cls.env['hr.time.rule'].search([]).write({'active': False})
+        cls.overtime_type = cls.env['hr.work.entry.type'].create({
+            'name': 'Overtime', 'code': 'OT_VALIDATION_TEST',
+        })
+        cls.rule = cls.env['hr.time.rule'].create({
+            'name': 'Daily Overtime',
+            'calendar_source': 'employee',
+            'quantity_period': 'day',
+            'work_entry_type_id': cls.overtime_type.id,
+            'condition_work_entry_type_ids': [(4, cls.att_type.id)],
+        })
+        cls.employee = cls.env['hr.employee'].create({
+            'name': 'Validated Employee',
+            'tz': 'UTC',
+            'date_version': '2020-01-01',
+            'contract_date_start': '2020-01-01',
+            'wage': 3000,
+        })
+
+    def _get_overtime_hours(self):
+        outputs = self.env['hr.attendance'].search([
+            ('employee_id', '=', self.employee.id),
+            ('time_rule_id', '=', self.rule.id),
+            ('state', '=', 'validated'),
+        ])
+        return sum(outputs.mapped('worked_hours'))
+
+    def _create_9h_attendance(self):
+        return self.env['hr.attendance'].create({
+            'employee_id': self.employee.id,
+            'check_in': datetime(2024, 1, 1, 8, 0),  # Monday, 8h expected
+            'check_out': datetime(2024, 1, 1, 17, 0),
+        })
+
+    @freeze_time('2024-01-03 06:00:00')
+    def test_no_validation_runs_time_rules(self):
+        self.env.company.attendance_validation = 'no_validation'
+        self._create_9h_attendance()
+        self.assertAlmostEqual(self._get_overtime_hours(), 1.0)
+
+    @freeze_time('2024-01-03 06:00:00')
+    def test_tolerance_validation_runs_time_rules(self):
+        self.env.company.attendance_validation = 'tolerance_validation'
+        self.env.company.attendance_validation_tolerance = 1.0
+        attendance = self._create_9h_attendance()
+        self.assertEqual(attendance.state, 'validated')
+        self.assertAlmostEqual(self._get_overtime_hours(), 1.0)
+
+    @freeze_time('2024-01-03 06:00:00')
+    def test_tolerance_validation_on_check_out_runs_time_rules(self):
+        self.env.company.attendance_validation = 'tolerance_validation'
+        self.env.company.attendance_validation_tolerance = 1.0
+        attendance = self.env['hr.attendance'].create({
+            'employee_id': self.employee.id,
+            'check_in': datetime(2024, 1, 1, 8, 0),
+        })
+        self.assertEqual(attendance.state, 'draft')
+        attendance.check_out = datetime(2024, 1, 1, 17, 0)
+        self.assertEqual(attendance.state, 'validated')
+        self.assertAlmostEqual(self._get_overtime_hours(), 1.0)
+
+    @freeze_time('2024-01-03 06:00:00')
+    def test_overtime_rule_timezones(self):
+        """The schedule of the local day is compared with the attendances of that day."""
+        for tz in ('Asia/Tokyo', 'Pacific/Honolulu', 'Europe/Brussels'):
+            employee = self.env['hr.employee'].create({
+                'name': f'Employee {tz}',
+                'tz': tz,
+                'date_version': '2020-01-01',
+                'contract_date_start': '2020-01-01',
+                'wage': 3000,
+            })
+
+            def to_utc(hour, tz=tz):
+                local = datetime(2024, 1, 1, hour, tzinfo=ZoneInfo(tz))  # Monday
+                return local.astimezone(UTC).replace(tzinfo=None)
+
+            self.env['hr.attendance'].create([{
+                'employee_id': employee.id,
+                'check_in': to_utc(start),
+                'check_out': to_utc(stop),
+            } for start, stop in ((8, 12), (13, 17))])
+            outputs = self.env['hr.attendance'].search([
+                ('employee_id', '=', employee.id),
+                ('time_rule_id', '=', self.rule.id),
+            ])
+            self.assertFalse(outputs, tz)
+
+            self.env['hr.attendance'].create({
+                'employee_id': employee.id,
+                'check_in': to_utc(17),
+                'check_out': to_utc(18),
+            })
+            outputs = self.env['hr.attendance'].search([
+                ('employee_id', '=', employee.id),
+                ('time_rule_id', '=', self.rule.id),
+            ])
+            self.assertAlmostEqual(sum(outputs.mapped('worked_hours')), 1.0, places=2, msg=tz)

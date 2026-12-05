@@ -343,16 +343,12 @@ class Website(models.Model):
         )
 
     def _inverse_pricelist_id(self):
-        self.ensure_one()
-        if not request:
-            return
-        if self.pricelist_id:
-            request.session[PRICELIST_SESSION_CACHE_KEY] = self.pricelist_id.id
-            request.pricelist = self.pricelist_id.with_env(request.env).sudo()
-        else:
-            request.session.pop(PRICELIST_SESSION_CACHE_KEY, None)
-            request.pricelist = lazy(self.with_env(request.env)._get_and_cache_current_pricelist)
-        self.invalidate_model(["pricelist_id"], flush=False)
+        # TODO remove inverse in master
+        logger.warning(
+            "Updating the request pricelist through the pricelist_id field should be avoided, use"
+            " _set_current_pricelist instead",
+        )
+        self._set_current_pricelist(self.pricelist_id)
 
     @api.depends("pricelist_id", "company_id")
     def _compute_currency_id(self):
@@ -753,6 +749,24 @@ class Website(models.Model):
             "website_id": self.id,
         }
 
+    def _set_current_pricelist(self, pricelist):
+        """Set the pricelist of the current request, or reset it if `pricelist` is falsy.
+
+        Use it instead of assigning `pricelist_id`: assigning it writes the website, which clears
+        the page cache of every worker.
+        """
+        self.ensure_one()
+        if not request:
+            return
+        if pricelist:
+            request.session[PRICELIST_SESSION_CACHE_KEY] = pricelist.id
+            request.pricelist = pricelist.with_env(request.env).sudo()
+        else:
+            request.session.pop(PRICELIST_SESSION_CACHE_KEY, None)
+            request.pricelist = lazy(self.with_env(request.env)._get_and_cache_current_pricelist)
+        self.modified(["pricelist_id"])
+        self.invalidate_model(["pricelist_id"], flush=False)
+
     def _get_and_cache_current_pricelist(self):
         """Retrieve and cache the current pricelist for the session.
 
@@ -818,7 +832,7 @@ class Website(models.Model):
             fpos_sudo = AccountFiscalPositionSudo.browse(
                 request.session[FISCAL_POSITION_SESSION_CACHE_KEY]
             )
-            if fpos_sudo and fpos_sudo.exists():
+            if not fpos_sudo or fpos_sudo.exists():
                 return fpos_sudo
 
         partner_sudo = self.env.user.partner_id
@@ -835,7 +849,10 @@ class Website(models.Model):
         if not fpos_sudo:
             fpos_sudo = AccountFiscalPositionSudo._get_fiscal_position(partner_sudo)
 
-        request.session[FISCAL_POSITION_SESSION_CACHE_KEY] = fpos_sudo.id
+        if not request.session.is_new or request.session.is_dirty:
+            # Only cache in a session that will be persisted anyway. Otherwise, it
+            # would force the session to be saved on disk
+            request.session[FISCAL_POSITION_SESSION_CACHE_KEY] = fpos_sudo.id
 
         return fpos_sudo
 
@@ -934,7 +951,7 @@ class Website(models.Model):
     def sale_reset(self):  # noqa: PLR6301
         request.session.pop(CART_SESSION_CACHE_KEY, None)
         request.session.pop("website_sale_cart_quantity", None)
-        self.env.website.sudo().pricelist_id = False
+        self.env.website._set_current_pricelist(False)
         request.session.pop(FISCAL_POSITION_SESSION_CACHE_KEY, None)
         request.session.pop(PRICELIST_SELECTED_SESSION_CACHE_KEY, None)
 
@@ -1249,11 +1266,10 @@ class Website(models.Model):
         return "64px"
 
     def _get_basic_feed_product_domain(self):
-        return Domain.AND([
-            Domain("is_published", "=", True),
-            Domain("type", "in", ("consu", "combo")),
-            self.website_domain(),
-        ])
+        return (
+            Domain("type", "in", {"consu", "combo"})
+            & self.with_user(self.user_id).sale_product_domain()
+        )
 
     def _default_feed_is_valid(self):
         self.ensure_one()

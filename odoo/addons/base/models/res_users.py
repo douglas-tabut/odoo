@@ -1,7 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from __future__ import annotations
 
-import binascii
 import collections
 import contextlib
 import datetime
@@ -9,7 +8,6 @@ import hmac
 import ipaddress
 import json
 import logging
-import os
 import time
 from functools import wraps
 from hashlib import sha256
@@ -27,6 +25,7 @@ from odoo.http import request
 from odoo.http.session import DEFAULT_LANG
 from odoo.tools import (
     SQL,
+    api_key,
     email_domain_extract,
     frozendict,
     is_html_empty,
@@ -211,7 +210,7 @@ class ResUsers(models.Model):
              "changing the user's password, otherwise leave empty. After "\
              "a change of password, the user has to login again.")
     api_key_ids = fields.One2many('res.users.apikeys', 'user_id', string="API Keys", user_writeable=True)
-    signature = fields.Html(string="Email Signature", compute='_compute_signature', readonly=False, store=True, user_writeable=True)
+    signature = fields.Html(string="Email Signature", compute='_compute_signature', readonly=False, store=True, user_writeable=True, copy=False)
     active = fields.Boolean(default=True)
     active_partner = fields.Boolean(related='partner_id.active', readonly=True, string="Partner is Active")
     action_id = fields.Many2one('ir.actions.actions', string='Home Action',
@@ -326,9 +325,6 @@ class ResUsers(models.Model):
           validation method
         * return the ``auth_info``
 
-        When trying to check for credentials validity, call
-        :meth:`_check_credentials` instead.
-
         Credentials are considered to be untrusted user input, for more
         information please check :meth:`authenticate`
 
@@ -427,17 +423,20 @@ class ResUsers(models.Model):
             else:
                 user.password = user.new_password
 
-    @api.depends('group_ids')
+    @api.depends('all_group_ids')
     def _compute_role(self):
         group_system = self.env.ref('base.group_system', raise_if_not_found=False)
         group_user = self.env.ref('base.group_user', raise_if_not_found=False)
 
         for user in self:
-            groups = user.group_ids._origin
+            # A group is almost never held directly: ``base.group_user`` and the
+            # light/regular tier both come from the application groups the user
+            # is given, so the role is determined on the implied groups.
+            all_groups = user.group_ids._origin.all_implied_ids
             user.role = (
-                'group_system' if group_system and group_system in groups else
-                'light_user' if group_user and group_user in groups and groups._is_light_groups() else
-                'regular_user' if group_user and group_user in groups else
+                'group_system' if group_system and group_system in all_groups else
+                'light_user' if group_user and group_user in all_groups and all_groups._is_light_groups() else
+                'regular_user' if group_user and group_user in all_groups else
                 False
             )
 
@@ -464,13 +463,18 @@ class ResUsers(models.Model):
         if operator != 'in':
             return NotImplemented
 
+        group_definitions = self.env['res.groups']._get_group_definitions()
+        light_group_ids = {group_definitions.get_id(xid) for xid in self.env['res.groups']._get_light_group_xmlids()}
+        regular_group_ids = set(group_definitions.get_all_ids()) - light_group_ids
+
         is_system = Domain('all_group_ids', 'in', [self.env.ref('base.group_system').id])
-        is_user_regular = Domain('all_group_ids', 'in', [self.env.ref('base.group_user_regular').id])
+        is_user_regular = Domain('all_group_ids', 'in', regular_group_ids)
         is_user = Domain('all_group_ids', 'in', [self.env.ref('base.group_user').id])
         domains_by_role = {
             'light_user': is_user & ~is_user_regular,
             'regular_user': is_user & is_user_regular & ~is_system,
             'group_system': is_system,
+            False: ~is_user,
         }
         return Domain.OR([domains_by_role[v] for v in value if v in domains_by_role])
 
@@ -480,19 +484,75 @@ class ResUsers(models.Model):
             user.all_group_ids = user.group_ids.all_implied_ids
 
     def _search_all_group_ids(self, operator, value):
-        return [('group_ids.all_implied_ids', operator, value)]
+        if operator in Domain.NEGATIVE_OPERATORS:
+            return NotImplemented
+        domain = Domain('group_ids.all_implied_ids', operator, value)
+        if operator == 'in' and False in value:  # relation may be falsy
+            domain |= Domain('group_ids', '=', False)
+        return domain
 
     @api.depends('name')
     def _compute_signature(self):
         for user in self.filtered(lambda user: user.name and is_html_empty(user.signature)):
             user.signature = Markup('<div>%s</div>') % user['name']
 
-    @api.depends('all_group_ids')
+    # To avoid a cache memory error, we do not use @api.depends('all_group_ids').
+    # This update is made manually during group implying updates.
+    @api.depends('group_ids')
     def _compute_share(self):
         user_group_id = self.env['ir.model.data']._xmlid_to_res_id('base.group_user')
         internal_users = self.filtered_domain([('all_group_ids', 'in', [user_group_id])])
         internal_users.share = False
         (self - internal_users).share = True
+
+    @api.model
+    def _recompute_user_share(self):
+        """ Recalculate ``res.users.share`` and ``res.partner.partner_share`` in bulk via SQL.
+
+        Changes in group relations or group hierarchy invalidate the share status of users
+        and their associated partners. Resolving this dependency through standard ORM
+        recordsets requires loading every user of every modified group, which causes
+        memory overhead and poor performance O(N).
+
+        This method executes a direct bulk SQL update in set-based queries, followed
+        by ORM cache invalidation to ensure consistency across the environment.
+        """
+        internal_group_ids = list(self.env['res.groups']._get_internal_group_ids())
+
+        # Invalidating the ORM cache to force reloading of SQL data
+        self.env['res.users'].invalidate_model(['share'])
+        self.env['res.partner'].invalidate_model(['partner_share'])
+
+        # Update res_users: share = False if the user belongs to at least one internal group
+        self.env.cr.execute("""
+            WITH _share AS (
+                SELECT u.id, any_value(r.gid) is null as share
+                FROM res_users u
+                LEFT JOIN res_groups_users_rel r
+                    ON r.uid = u.id AND r.gid = ANY(%s)
+                GROUP BY u.id
+            )
+            UPDATE res_users u
+            SET share = s.share
+            FROM _share s
+            WHERE s.id = u.id AND s.share IS DISTINCT FROM u.share
+        """, [internal_group_ids])
+
+        # Update res_partner: partner_share IS NOT TRUE if the partner is linked to at least one internal user.
+        self.env.cr.execute("""
+            WITH _share AS (
+                SELECT p.id, any_value(u.id) IS NULL as partner_share
+                    FROM res_partner p
+                LEFT JOIN res_users u
+                    ON u.partner_id = p.id
+                    AND u.share IS NOT TRUE
+                GROUP BY p.id
+            )
+            UPDATE res_partner p
+            SET partner_share = s.partner_share
+            FROM _share s
+            WHERE s.id = p.id AND s.partner_share IS DISTINCT FROM p.partner_share
+        """)
 
     @api.depends('company_id')
     def _compute_companies_count(self):
@@ -561,6 +621,12 @@ class ResUsers(models.Model):
                     raise ValidationError(
                         _('The action "%s" cannot be set as the home action because it requires a record to be selected beforehand.', action.name)
                     )
+
+    @api.constrains('email', 'share')
+    def _check_email(self):
+        for user in self:
+            if user.share and len(tools.email_normalize_all(user.email)) > 1:
+                raise ValidationError(_('The user cannot have more than one email address.'))
 
     @api.constrains('group_ids')
     def _check_disjoint_groups(self):
@@ -657,6 +723,8 @@ class ResUsers(models.Model):
         if 'group_ids' in vals and any(self._ids):
             # clear caches linked to the users
             self.env.invalidate_all()
+            # Record-access results are cached per (uid, companies), not per groups.
+            self.env.transaction.invalidate_access_cache()
             self.env.transaction.invalidate_ormcache()
 
         # per-method / per-model caches have been removed so the various
@@ -807,7 +875,7 @@ class ResUsers(models.Model):
                     # zones, which ZoneInfo resolves to the canonical one
                     with contextlib.suppress(KeyError, ValueError):
                         tz = ZoneInfo(browser_tz).key
-                if tz in all_timezones and (not user.tz or not user.login_date):
+                if tz in all_timezones and (not user.tz or not user.login_date) and user.tz != tz:
                     # first login or missing tz -> set tz to browser tz
                     user.tz = tz
                 user._update_last_login()
@@ -1082,6 +1150,7 @@ class ResUsers(models.Model):
             'name': 'Create API Key',
             'target': 'new',
             'views': [(False, 'form')],
+            'context': {'make_readonly_token': bool(self.env.context.get('make_readonly_token'))},
         }
 
     @check_identity
@@ -1207,6 +1276,11 @@ class ResUsers(models.Model):
     def _is_internal(self):
         self.ensure_one()
         return self.sudo().has_group('base.group_user')
+
+    def _is_regular(self):
+        """ An internal user that is not a light one. """
+        self.ensure_one()
+        return self.sudo().role in ('regular_user', 'group_system')
 
     def _is_portal(self):
         self.ensure_one()
@@ -1523,9 +1597,13 @@ class ChangePasswordOwn(models.TransientModel):
         # would be great to update the session id in-place, but it seems dicey
         return {'type': 'ir.actions.client', 'tag': 'reload'}
 
+
 # API keys support
-API_KEY_SIZE = 20 # in bytes
-INDEX_SIZE = 8 # in hex digits, so 4 bytes, or 20% of the key
+API_KEY_SIZE = api_key.TOKEN_LENGTH
+API_KEY_SUFFIX = api_key.SUFFIX
+INDEX_SIZE = 8  # in hex digits, so 4 bytes, or 20% of the key
+assert api_key.TOKEN_LENGTH * 8 - INDEX_SIZE * 4 >= 128, \
+    "the hidden part of the API key must have at least 128 bits of entropy"
 KEY_CRYPT_CONTEXT = CryptContext(
     # default is 29000 rounds which is 25~50ms, which is probably unnecessary
     # given in this case all the keys are completely random data: dictionary
@@ -1607,11 +1685,14 @@ class ResUsersApikeys(models.Model):
         if date <= datetime.datetime.now():
             raise ValidationError(_("You cannot set an expiration date in the past."))
 
-    def _generate(self, scope, name, expiration_date):
+    def _generate(self, scope, name, expiration_date, readonly=False):
         """Generates an api key.
+
         :param str scope: the scope of the key.
         :param str name: the name of the key, mainly intended to be displayed in the UI.
         :param datetime.datetime expiration_date: the expiration date of the key.
+        :param bool readonly: whether the generated token be granted read/write or
+            read-only accesses.
         :returns: the key.
         :rtype: str
 
@@ -1622,7 +1703,8 @@ class ResUsersApikeys(models.Model):
         """
         self._check_expiration_date(expiration_date)
         # no need to clear the LRU when *adding* a key, only when removing
-        k = binascii.hexlify(os.urandom(API_KEY_SIZE)).decode()
+        k = api_key.new_api_key(readonly=readonly)
+        self.env.user.invalidate_recordset(['api_key_ids'])
         self.env.cr.execute(SQL("""
             INSERT INTO %s (name, user_id, scope, expiration_date, key, index)
             VALUES (%s, %s, %s, %s, %s, %s)
@@ -1655,7 +1737,7 @@ class ResUsersApikeys(models.Model):
             raise UserError(_("Programmatic API keys are not enabled"))
 
     @api.model
-    def generate(self, key, scope, name, expiration_date):
+    def generate(self, key, scope, name, expiration_date, readonly=False):
         """
         Generate a new API key with an existing API key.
         The provided `key` must be an existing API key that belongs to the current user.
@@ -1670,6 +1752,8 @@ class ResUsersApikeys(models.Model):
         :param str|datetime.datetime expiration_date: the expiration date of the key. String values
             may be either ISO 8601 dates (``"2026-12-30"``) or space-separated datetimes
             (``"2026-12-30 14:30:00"``).
+        :param bool readonly: whether the generated token be granted read/write or
+            read-only accesses.
         :returns: the key.
         :rtype: str
         """
@@ -1698,7 +1782,7 @@ class ResUsersApikeys(models.Model):
             uid = self.env['res.users.apikeys']._check_credentials(scope=scope, key=key)
             if not uid or uid != self.env.uid:
                 raise AccessDenied(_("The provided API key is invalid or does not belong to the current user."))
-            new_key = self._generate(scope, name, expiration_date)
+            new_key = self._generate(scope, name, expiration_date, readonly)
             _logger.info("%s %r generated from %r", self._description, new_key[:INDEX_SIZE], key[:INDEX_SIZE])
 
             return new_key
@@ -1769,6 +1853,7 @@ def _check_apikey_credentials(cr, *, scope, key, table='res_users_apikeys'):
     for user_id, current_key in cr.fetchall():
         if key and KEY_CRYPT_CONTEXT.verify(key, current_key):
             return user_id
+    return None
 
 
 class ResUsersApikeysDescription(models.TransientModel):
@@ -1855,7 +1940,12 @@ class ResUsersApikeysDescription(models.TransientModel):
         self.check_access_make_key()
 
         description = self.sudo()
-        k = self.env['res.users.apikeys']._generate(description.scope, description.name, self.expiration_date)
+        k = self.env['res.users.apikeys']._generate(
+            description.scope,
+            description.name,
+            self.expiration_date,
+            bool(self.env.context.get('make_readonly_token')),
+        )
         scope = description.scope
         base_url = ((request and request.httprequest.url_root) or "<Your URL>").rstrip('/')
         description.unlink()

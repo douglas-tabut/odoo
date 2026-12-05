@@ -9,6 +9,7 @@ class IAPActionButtonsWidget extends Component {
         ...standardWidgetProps,
         serviceName: t.string(),
         showServiceButtons: t.boolean(),
+        label: t.string().optional(),
     });
 
     setup() {
@@ -17,7 +18,8 @@ class IAPActionButtonsWidget extends Component {
     }
 
     async onViewServicesClicked() {
-        this.action.doAction("iap.iap_account_action");
+        const action = await this.orm.call("iap.account", "action_view_my_services");
+        this.action.doAction(action);
     }
 
     async onManageServiceLinkClicked() {
@@ -37,6 +39,7 @@ export const iapActionButtonsWidget = {
         return {
             serviceName: attrs.service_name,
             showServiceButtons: !Boolean(attrs.hide_service),
+            label: attrs.label,
         };
     },
 };

@@ -19,11 +19,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:41+0000\n"
-"PO-Revision-Date: 2026-08-31 18:51+0000\n"
-"Last-Translator: \"Tiffany Chang (tic)\" <tic@odoo.com>\n"
-"Language-Team: Thai <https://translate.odoo.com/projects/odoo-s19-4/website/"
-"th/>\n"
+"POT-Creation-Date: 2026-11-20 17:36+0000\n"
+"PO-Revision-Date: 2026-10-28 08:03+0000\n"
+"Last-Translator: Nusara Boonma <nuboo@odoo.com>\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-20/website/th/"
+">\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -275,12 +275,6 @@ msgstr "$ 32M"
 
 #. module: website
 #. odoo-python
-#: code:addons/website/models/ir_ui_view.py:0
-msgid "%(error)s (website: %(website_id)s)"
-msgstr ""
-
-#. module: website
-#. odoo-python
 #: code:addons/website/models/website_rewrite.py:0
 msgid "%(url)s not found"
 msgstr ""
@@ -372,6 +366,12 @@ msgstr ""
 msgid ""
 "'Alt tag' specifies an alternate text for an image, if the image cannot be "
 "displayed (slow connection, missing image, screen reader ...)."
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "'Aria label' adds context for people using screen readers."
 msgstr ""
 
 #. module: website
@@ -1686,6 +1686,28 @@ msgid "<span class=\"badge bg-primary\">14</span>"
 msgstr ""
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge o_website_theme_colors_preview_label align-self-start "
+"mb-2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-"
+"color: black;\">\n"
+"                            UI elements\n"
+"                        </span>"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge text-bg-success\">Success</span>\n"
+"                                    <span class=\"badge text-bg-info\">Info</"
+"span>\n"
+"                                    <span class=\"badge text-bg-"
+"warning\">Warning</span>\n"
+"                                    <span class=\"badge text-bg-"
+"danger\">Error</span>"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
 msgid "<span class=\"base-fs\">Design &amp; Development</span>"
 msgstr ""
@@ -1867,6 +1889,11 @@ msgstr ""
 msgid ""
 "<span class=\"h2-fs\">85%</span><br/>\n"
 "                        User Retention"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid "<span class=\"h2-fs\">Clients</span>"
 msgstr ""
 
 #. module: website
@@ -2216,6 +2243,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid ""
 "<span class=\"oi\" data-icon=\"check_circle\"/>  Unlimited customization"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid ""
+"<span class=\"s_animated_number_value oe_unremovable o_not_editable\" "
+"contenteditable=\"false\">0</span>"
 msgstr ""
 
 #. module: website
@@ -2875,7 +2909,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "A great subtitle"
 msgstr ""
 
@@ -2927,7 +2961,7 @@ msgstr "รายการที่สาม"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_images
 msgid ""
@@ -3356,7 +3390,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "Add analytics or marketing tags? Inject code in <head> or <body>."
-msgstr ""
+msgstr "ต้องการเพิ่มแท็กวิเคราะห์หรือแท็กการตลาดหรือไม่? ใส่โค้ดใน <head> หรือ <body>"
 
 #. module: website
 #. odoo-javascript
@@ -3633,6 +3667,7 @@ msgstr "จัดตำแหน่งด้านบน"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -3727,7 +3762,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow all cookies"
 msgstr "อนุญาตคุกกี้ทั้งหมด"
 
@@ -3739,7 +3774,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow the use of cookies from this website on this browser?"
 msgstr ""
 
@@ -3883,6 +3918,12 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Angular shape, with sharp corners"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option_plugin.js:0
 msgid "Animate Text"
 msgstr ""
@@ -3896,6 +3937,11 @@ msgstr "เคลื่อนไหว"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Animated Cover"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.snippets
+msgid "Animated Number"
 msgstr ""
 
 #. module: website
@@ -4062,13 +4108,14 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
-msgid "Arrow Position"
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "Aria label"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 msgid "Arrows"
 msgstr "ลูกศร"
@@ -4082,7 +4129,7 @@ msgstr "เอสเพรสโซ่สูตรพิเศษที่เน
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "As promised, we will offer 4 free tickets to our next summit."
 msgstr "ตามที่สัญญาไว้ เราจะมอบทิกเก็ตฟรี 4 ใบสำหรับการประชุมสุดยอดครั้งต่อไป"
 
@@ -4170,6 +4217,7 @@ msgstr "กลุ่มที่ได้รับอนุญาต"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 msgid "Auto"
@@ -4327,7 +4375,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.background.video.xml:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 msgid "Background video"
 msgstr "วิดีโอพื้นหลัง"
 
@@ -4613,6 +4661,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/header/header_navigation_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -4713,6 +4762,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
@@ -4875,7 +4925,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -5091,7 +5141,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "Card Title"
 msgstr ""
 
@@ -5210,6 +5260,7 @@ msgstr "หมวดหมู่ของคุกกี้"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -5377,6 +5428,7 @@ msgstr "ตรวจสอบการเชื่อมต่อแล้วล
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Checkbox"
 msgstr "กล่องกาเครื่องหมาย"
@@ -5636,13 +5688,12 @@ msgstr "ลูกค้าประหยัดเงินได้ 32 ล้�
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: code:addons/website/static/src/client_actions/website_preview/create_page_message.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 #: code:addons/website/static/src/components/views/theme_preview.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
@@ -5650,6 +5701,7 @@ msgstr "ลูกค้าประหยัดเงินได้ 32 ล้�
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 #: model_terms:ir.ui.view,arch_db:website.template_header_hamburger
 #: model_terms:ir.ui.view,arch_db:website.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:website.website_info
 msgid "Close"
 msgstr "ปิด"
 
@@ -5765,6 +5817,11 @@ msgstr ""
 "ทั้งยังสามารถเพิ่มรูปภาพหรือไอคอนเพื่อปรับแต่งบล็อก"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Color preset #"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_copyright_option.xml:0
@@ -5773,6 +5830,18 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 msgid "Colors"
 msgstr "สี"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_preview_dialog.xml:0
+msgid "Colors Preview"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+msgid "Colors preview"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -6124,7 +6193,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid "Cookie Policy"
 msgstr "นโยบายคุกกี้"
@@ -6254,11 +6323,13 @@ msgstr "การนับถอยหลัง"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Countdown is over - Firework"
 msgstr "นับถอยหลังสิ้นสุด - ดอกไม้ไฟ"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__country_id
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_view_search
 msgid "Country"
@@ -6468,7 +6539,7 @@ msgstr "โค้ดที่กำหนดเอง"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option_plugin.js:0
 msgid "Custom Field"
 msgstr "ฟิลด์ที่กำหนดเอง"
@@ -6637,14 +6708,13 @@ msgstr "สีชุดข้อมูล"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_page_view_search
 msgid "Date"
 msgstr "วันที่"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Date & Time"
 msgstr "วันที่และเวลา"
 
@@ -6667,7 +6737,7 @@ msgstr "ดีบัก"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Decimal Number"
 msgstr "เลขทศนิยม"
 
@@ -6776,6 +6846,12 @@ msgid "Default radio"
 msgstr "วิทยุเริ่มต้น"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Default style, with a mix of rounded and sharp corners"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Default switch checkbox input"
 msgstr "การป้อนข้อมูลการเปลี่ยนช่องทำเครื่องหมายเริ่มต้น"
@@ -6783,7 +6859,7 @@ msgstr "การป้อนข้อมูลการเปลี่ยนช
 #. module: website
 #. odoo-python
 #: code:addons/website/models/website.py:0
-msgid "Default website changed"
+msgid "Default website changed to %(default_website_name)s."
 msgstr ""
 
 #. module: website
@@ -6887,7 +6963,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Describe your field here."
 msgstr "อธิบายฟิลด์ของคุณที่นี่"
 
@@ -7077,7 +7153,6 @@ msgstr "หายไป"
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/page_properties.xml:0
 #: code:addons/website/static/src/components/edit_head_body_dialog/edit_head_body_dialog.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Discard"
 msgstr "ละทิ้ง"
@@ -7555,6 +7630,12 @@ msgid "Doughnut"
 msgstr "โดนัท"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/popup_option_plugin.js:0
+msgid "Drag blocks here"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_dropzone
 msgid "Drag blocks into this mega menu"
 msgstr ""
@@ -7643,6 +7724,7 @@ msgstr "คัดลอกบล็อคเพื่อเพิ่มขั้
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Duration"
 msgstr "ระยะเวลา"
 
@@ -7919,6 +8001,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__email
 #: model_terms:ir.ui.view,arch_db:website.s_share
@@ -8017,6 +8100,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/carousel_slides_option.xml:0
 msgid "Enable to make the slide clickable"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "End Value"
 msgstr ""
 
 #. module: website
@@ -8132,13 +8221,13 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth date"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth year"
 msgstr ""
 
@@ -8222,7 +8311,7 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Error"
 msgstr "ผิดพลาด"
 
@@ -8332,7 +8421,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Existing fields"
 msgstr ""
 
@@ -8479,6 +8568,12 @@ msgstr "Extension View"
 #: model:ir.model.fields,field_description:website.field_website_page__xml_id
 msgid "External ID"
 msgstr "ไอดีจากภายนอก"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "External ID can not be loaded: %(error)s (website: %(website_id)s)"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -8706,7 +8801,7 @@ msgstr "ไฟล์ '%s' ไม่ได้รับการรู้จัก
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "File Upload"
 msgstr "อัปโหลดไฟล์"
 
@@ -8870,15 +8965,15 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
-msgid "Fit content"
-msgstr "เนื้อหาที่เหมาะสม"
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
+msgid "Fit Content"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
-msgid "Fit text"
-msgstr "ข้อความที่เหมาะสม"
+#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
+msgid "Fit content"
+msgstr "เนื้อหาที่เหมาะสม"
 
 #. module: website
 #. odoo-javascript
@@ -9200,7 +9295,7 @@ msgstr "เต็ม"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Full Screen"
 msgstr "เต็มหน้าจอ"
 
@@ -9630,7 +9725,7 @@ msgstr "การกำหนด HTTP"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Half Screen"
 msgstr "ครึ่งจอ"
 
@@ -9647,7 +9742,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Happy Odoo Anniversary!"
 msgstr "สุขสันต์วันครบรอบ Odoo!"
 
@@ -9898,6 +9993,7 @@ msgstr "ซ่อนแล้วเพื่อ"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/progress_bar_option.xml:0
 msgid "Hide"
@@ -10173,10 +10269,16 @@ msgstr "ไฮบริด"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "I agree"
 msgstr "ฉันเห็นด้วย"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "I agree to the"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -10296,7 +10398,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/icon_list_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Icons"
 msgstr "ไอคอน"
 
@@ -10611,7 +10713,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "In the meantime we invite you to visit our"
 msgstr ""
 
@@ -11654,6 +11756,8 @@ msgid "Language from the website when visitor has been created"
 msgstr "ภาษาจากเว็บไซต์เมื่อสร้างผู้เยี่ยมชมแล้ว"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__language_ids
 #: model:ir.model.fields,field_description:website.field_website__language_ids
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -11798,7 +11902,7 @@ msgstr "วันที่เปิดดูเพจล่าสุด"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 msgid "Latest Feature"
 msgstr ""
@@ -11889,6 +11993,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -11977,6 +12082,7 @@ msgstr "Library"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/searchbar_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -12152,9 +12258,9 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/builder_urlpicker.js:0
 #: code:addons/website/static/src/components/dialog/add_page_dialog.js:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 #: code:addons/website/static/src/js/editor/html_editor.js:0
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
-#: code:addons/website/static/src/xml/website.background.video.xml:0
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
@@ -12187,7 +12293,7 @@ msgstr "โลโก้"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Long Text"
 msgstr "ข้อความยาว"
 
@@ -12990,7 +13096,7 @@ msgstr "หลายเมนู"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Multiple Checkboxes"
 msgstr "กล่องกาเครื่องหมายหลายกล่อง"
 
@@ -13224,13 +13330,13 @@ msgstr "ถัดไป"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 msgid "Next Feature"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -13256,7 +13362,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model:res.groups.privilege,placeholder:website.res_groups_privilege_website
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "No"
@@ -13306,7 +13412,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "No matching record!"
 msgstr "ไม่มีบันทึกที่ตรงกัน!"
 
@@ -13459,6 +13565,19 @@ msgid "Note: To hide this page, uncheck it from the Style tab in edit mode."
 msgstr ""
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_info
+msgid ""
+"Note: To view the website information, enable it from the Style tab in edit "
+"mode."
+msgstr ""
+
+#. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__notes
+#: model:ir.model.fields,field_description:website.field_website_page__notes
+msgid "Notes"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
@@ -13467,7 +13586,7 @@ msgstr "ไม่มี"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Number"
 msgstr "จำนวน"
 
@@ -13698,6 +13817,119 @@ msgid ""
 "Schedule, organize, promote or sell events online; conferences, trainings, "
 "webinars, etc.\n"
 msgstr ""
+"เครื่องมือสร้างเว็บไซต์ของ Odoo\n"
+"--------------------\n"
+"\n"
+"รับเว็บไซต์ที่ยอดเยี่ยมและ<a href=\"https://www.odoo.com/app/website\">ฟรี</a>\n"
+"ปรับแต่งได้อย่างง่ายดายด้วย<a href=\"https://www.odoo.com/app/"
+"website\">เครื่องมือสร้างเว็บไซต์</a> Odoo\n"
+"\n"
+"สร้างเว็บไซต์ระดับองค์กรด้วยเครื่องมือสร้างที่ง่ายมากของเรา "
+"ใช้แบบเอกสารสำเร็จรูปที่ออกแบบมาอย่างประณีตและแก้ไขทุกอย่างแบบอินไลน์\n"
+"\n"
+"ได้รับประโยชน์จากฟีเจอร์ทางธุรกิจที่พร้อมใช้งานทันที อีคอมเมิร์ซ อีเวนต์ บล็อก ประกาศรับสมัครงาน "
+"การอ้างอิงลูกค้า คำกระตุ้นการตัดสินใจ และอีกมากมาย\n"
+"\n"
+"แก้ไขอะไรก็ได้ที่ต้องการ แบบอินไลน์\n"
+"--------------------\n"
+"\n"
+"สร้างเว็บไซต์ที่สวยงามโดยไม่ต้องมีความรู้ด้านเทคนิค วิธีการ *'แก้ไขอินไลน์'* อันเป็นเอกลักษณ์ของ "
+"Odoo ทำให้การสร้างเว็บไซต์เป็นเรื่องง่ายอย่างน่าประหลาดใจ "
+"ไม่มีการทำงานเบื้องหลังที่ซับซ้อนอีกต่อไป เพียงคลิกที่ใดก็ได้เพื่อเปลี่ยนเนื้อหาได้อย่างรวดเร็ว\n"
+"\n"
+"“อยากเปลี่ยนราคาสินค้า หรือเปลี่ยนให้เป็นตัวหนา อยากเปลี่ยนชื่อบล็อก?” เพียงคลิกและเปลี่ยน "
+"สิ่งที่คุณเห็นคือสิ่งจะได้รับจริง\n"
+"\n"
+"สุดยอด. สวยงาม. น่าอัศจรรย์.\n"
+"---------------------------------\n"
+"\n"
+"โครงสร้างพื้นฐานของ Odoo "
+"ช่วยให้สามารถออกแบบเว็บไซต์สมัยใหม่ที่ไม่สามารถทำได้ด้วยโปรแกรมแก้ไขเพจแบบ WYSIWYG "
+"แบบดั้งเดิม\n"
+"\n"
+"ไม่ว่าจะเป็นคำอธิบายผลิตภัณฑ์ บล็อก หรือหน้าคงที่ "
+"คุณไม่จำเป็นต้องเป็นนักออกแบบมืออาชีพเพื่อสร้างเนื้อหาที่สะอาดตา "
+"เพียงลากและวางและปรับแต่งแบบเอกสารสำเร็จรูปที่กำหนดไว้ล่วงหน้า\n"
+"\n"
+"พร้อมสำหรับองค์กร และ พร้อมใช้งานทันที\n"
+"--------------------------------\n"
+"\n"
+"เปิดใช้งานฟีเจอร์ระดับองค์กรที่พร้อมใช้งานได้ในคลิกเดียว อีคอมเมิร์ซ คำกระตุ้นการตัดสินใจ "
+"ประกาศรับสมัครงาน อีเวนต์ ข้อมูลอ้างอิงจากลูกค้า บล็อก ฯลฯ\n"
+"\n"
+"อีคอมเมิร์ซและ CMS แบบดั้งเดิมมีการทำงานเบื้องหลังที่ออกแบบไม่เหมาะสม "
+"เนื่องจากไม่ใช่จุดสนใจหลัก ด้วยการผสานการใช้งานกับ Odoo "
+"คุณจะได้รับประโยชน์จากซอฟต์แวร์การจัดการที่ดีที่สุดสำหรับการติดตามคำสั่งซื้อ ผู้สมัครงาน "
+"ลูกค้าเป้าหมายของคุณและอื่นๆ\n"
+"\n"
+"ประสบการณ์มือถือที่ยอดเยี่ยม\n"
+"-------------------------\n"
+"\n"
+"รับเว็บไซต์ที่เหมาะกับมือถือด้วยการออกแบบที่ตอบสนองตามบูตสแตรป "
+"หน้าทั้งหมดของคุณปรับให้เข้ากับขนาดหน้าจอโดยอัตโนมัติ (โทรศัพท์มือถือ แท็บเล็ต เดสก์ท็อป) "
+"คุณไม่ต้องกังวลกับเนื้อหาบนมือถืออีกต่อไป\n"
+"ทำงานตามค่าเริ่มต้น\n"
+"\n"
+"เครื่องมือ SEO ด้วยปลายนิ้วของคุณ\n"
+"---------------------------------\n"
+"\n"
+"เครื่องมือ *โปรโมท* จะแนะนำคำหลักตามคำค้นหามากที่สุดของ Google "
+"เครื่องมือเพิ่มประสิทธิภาพกลไกการค้นหาพร้อมใช้งานโดยไม่มีการกำหนดค่า\n"
+"\n"
+"Google Analytics ติดตามเหตุการณ์ในตะกร้าสินค้าของคุณตามค่าเริ่มต้น "
+"แผนผังเว็บไซต์และเนื้อหาที่มีโครงสร้างถูกสร้างขึ้นโดยอัตโนมัติสำหรับการจัดทำดัชนีของ Google\n"
+"\n"
+"หลายภาษาทำได้ง่าย\n"
+"-------------------------\n"
+"\n"
+"รับการแปลเว็บไซต์ของคุณเป็นหลายภาษาโดยไม่ต้องใช้ความพยายาม Odoo "
+"เสนอและเผยแพร่การแปลข้ามหน้าต่างๆ โดยอัตโนมัติ ตามด้วยสิ่งที่คุณแก้ไข\n"
+"บนหน้าหลัก\n"
+"\n"
+"เทมเพลตที่เป็นมิตรกับนักออกแบบ\n"
+"---------------------------\n"
+"\n"
+"เทมเพลตนั้นยอดเยี่ยมและออกแบบได้ง่าย คุณไม่จำเป็นต้องพัฒนาเพื่อสร้างเพจ ธีม "
+"หรือแบบเอกสารสำเร็จรูปใหม่ เราใช้โครงสร้าง HTML ที่สะอาดตา\n"
+"[บูตสแตรป (http://getbootstrap.com/) CSS\n"
+"\n"
+"ปรับแต่งทุกหน้าได้ทันทีด้วยเครื่องมือแก้ไขเทมเพลตที่ผสานรวม "
+"เผยแพร่งานของคุณได้อย่างง่ายดายในรูปแบบโมดูล Odoo\n"
+"\n"
+"เค้าโครงตารางแบบลื่นไหล\n"
+"--------------------\n"
+"\n"
+"ออกแบบหน้าเพจที่สมบูรณ์แบบด้วยการลากและวางแบบเอกสารสำเร็จรูป "
+"ย้ายและปรับขนาดให้พอดีกับเค้าโครงที่คุณกำลังมองหา\n"
+"\n"
+"บล็อกสำเร็จรูปขึ้นอยู่กับระบบกริดแบบลื่นไหลที่ตอบสนองและใช้งานง่ายกับมือถือ "
+"ซึ่งปรับขนาดได้อย่างเหมาะสมสูงสุด 12 คอลัมน์ตามอุปกรณ์หรือขนาดวิวพอร์ต\n"
+"เพิ่มขึ้น\n"
+"\n"
+"ธีมแบบมืออาชีพ\n"
+"-------------------\n"
+"\n"
+"ออกแบบธีมที่กำหนดเองหรือใช้ธีมที่กำหนดไว้ล่วงหน้าซ้ำเพื่อปรับแต่งรูปลักษณ์ของเว็บไซต์ของคุณ\n"
+"\n"
+"ทดสอบโทนสีใหม่ได้อย่างง่ายดาย คุณสามารถเปลี่ยนธีมของคุณได้ตลอดเวลาด้วยการคลิกเพียงครั้งเดียว\n"
+"\n"
+"ผสานการใช้งานกับแอป Odoo\n"
+"-------------------------\n"
+"\n"
+"### อีคอมเมิร์ซ\n"
+"\n"
+"โปรโมทผลิตภัณฑ์ ขายออนไลน์ เพิ่มประสิทธิภาพประสบการณ์การช็อปปิ้งของผู้เยี่ยมชม\n"
+"\n"
+"\n"
+"### บล็อก\n"
+"\n"
+"เขียนข่าวอัปเดต ดึงดูดผู้เยี่ยมชมใหม่ สร้างการติดตามจากลูกค้า\n"
+"\n"
+"\n"
+"### อีเวนต์ออนไลน์\n"
+"\n"
+"กำหนดเวลา จัดระเบียบ ส่งเสริมหรือขายอีเวนต์ออนไลน์ การประชุม การฝึกอบรม การสัมมนาทางเว็บ "
+"และอื่นๆ\n"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_key_images
@@ -13863,7 +14095,7 @@ msgstr "เฉพาะการดู"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Only allow essential cookies"
 msgstr "อนุญาตเฉพาะคุกกี้ที่จำเป็นเท่านั้น"
 
@@ -13895,7 +14127,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "Only essentials"
 msgstr "สิ่งจำเป็นเท่านั้น"
@@ -14307,7 +14539,7 @@ msgstr "ทีมของเรา"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Our team will message you back as soon as possible."
 msgstr "ทีมงานของเราจะส่งข้อความกลับหาคุณโดยเร็วที่สุด"
 
@@ -14347,6 +14579,12 @@ msgstr "ออก"
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Outline"
 msgstr "เค้าโครง"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Outlined"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -14680,7 +14918,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/carousel/carousel_slider.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -14911,6 +15149,7 @@ msgstr "Portfolio"
 #: code:addons/website/static/src/builder/plugins/image/grid_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/table_of_content_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/whatsapp_option.xml:0
@@ -15026,7 +15265,7 @@ msgstr "ดูสถาปัตยกรรมก่อนหน้า"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -15068,6 +15307,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Primary"
 msgstr "หลัก"
 
@@ -15232,12 +15472,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
 msgid "Promotions"
 msgstr "โปรโมชั่น"
-
-#. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/xml/website.xml:0
-msgid "Prompt Dialog"
-msgstr ""
 
 #. module: website
 #: model:ir.ui.menu,name:website.menu_page_properties
@@ -15461,7 +15695,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Radio Buttons"
 msgstr "ปุ่มตัวเลือก"
 
@@ -15603,6 +15837,7 @@ msgstr "รีเฟรชรายการเส้นทาง"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/content_width_option.xml:0
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/base_visibility_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_option.xml:0
@@ -15659,9 +15894,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
 "Remember information about the preferred look or behavior of the website, "
-"such as your preferred language or region."
+"such as your preferred language, region or timezone."
 msgstr ""
-"จดจำข้อมูลเกี่ยวกับรูปลักษณ์หรือพฤติกรรมที่ต้องการของเว็บไซต์ เช่น ภาษาหรือภูมิภาคที่คุณต้องการ"
 
 #. module: website
 #. odoo-javascript
@@ -15897,7 +16131,7 @@ msgstr "แหล่งข้อมูล"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Respecting your privacy is our priority."
 msgstr ""
 
@@ -15997,6 +16231,7 @@ msgstr "เขียนใหม่"
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -16099,7 +16334,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Rounded"
 msgstr "โค้งมน"
 
@@ -16209,7 +16444,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_countdown
 msgid "Sale begins in:"
 msgstr ""
@@ -16393,6 +16628,7 @@ msgstr ""
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search"
@@ -16455,6 +16691,7 @@ msgid "Search within"
 msgstr "ค้นหาใน"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search..."
 msgstr ""
@@ -16507,6 +16744,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Secondary"
 msgstr "รอง"
 
@@ -16627,7 +16865,7 @@ msgstr "เลือกและลบบล็อคเพื่อลบขั
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Select your birth date"
 msgstr ""
 
@@ -16638,7 +16876,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Selection"
 msgstr "การเลือก"
 
@@ -16703,7 +16941,7 @@ msgstr "ชื่อ Seo"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Separate email addresses with a comma."
 msgstr "แยกที่อยู่อีเมลด้วยเครื่องหมายจุลภาค (,)"
 
@@ -16842,6 +17080,12 @@ msgstr "รูปทรงรูปภาพ"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Shape of the corners of the icons used across the website"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/snippets_powerbox_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_share
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -16865,7 +17109,7 @@ msgstr "การรับรองความถูกต้องของล
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Sharp"
 msgstr ""
 
@@ -17399,6 +17643,12 @@ msgid ""
 msgstr "แป้งนุ่มหวาน เคลือบอบเชยและน้ำตาล ราดด้วยครีมชีสฟรอสติ้งรสเข้มข้น"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Softer shape, with fully rounded corners"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
 msgid "Software Delivery"
 msgstr ""
@@ -17574,7 +17824,14 @@ msgstr "มาตรฐาน"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start / End"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Start After"
 msgstr "เริ่มหลังจาก"
 
@@ -17594,6 +17851,12 @@ msgstr "เริ่มเลย"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner
 msgid "Start Now <span class=\"oi ms-2\" data-icon=\"keyboard_arrow_right\"/>"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start Value"
 msgstr ""
 
 #. module: website
@@ -17749,7 +18012,6 @@ msgstr "โครงสร้าง"
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/language_selector_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/navtabs_style_option.xml:0
@@ -17792,9 +18054,9 @@ msgstr "ละเอียดอ่อน"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Success"
 msgstr "สำเร็จ"
 
@@ -17998,12 +18260,19 @@ msgid "Teas"
 msgstr "ชา"
 
 #. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
+#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
+msgid "Technical Usage"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid "Technical name:"
 msgstr "ชื่อทางเทคนิค:"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Telephone"
 msgstr "โทรศัพท์"
@@ -18038,6 +18307,18 @@ msgstr "ไอดีเทมเพลต: %s"
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Template fallback"
 msgstr "Template fallback"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "Template not found: '%(error)s' (website: %(website_id)s)"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "Terms & Conditions"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.new_page_template_utility_1_s_title_split
@@ -18080,6 +18361,7 @@ msgstr "ทดสอบ robots.txt ของคุณด้วย Google Search 
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/highlight/highlight_picker.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
@@ -18147,6 +18429,11 @@ msgid "Text Highlight"
 msgstr "เน้นข้อความ"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Text Input"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/media_list_item_option.xml:0
 msgid "Text Position"
@@ -18169,7 +18456,7 @@ msgstr "ขอบคุณ!"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Thank you for your feedback!"
 msgstr "ขอบคุณสำหรับความคิดเห็นของคุณ!"
 
@@ -18295,15 +18582,9 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "The form has been sent successfully."
 msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/controllers/form.py:0
-msgid "The form's specified model does not exist"
-msgstr "ไม่มีโมเดลที่ระบุในแบบฟอร์ม"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_ir_actions_server__website_url
@@ -18419,22 +18700,6 @@ msgstr "ชื่อนี้ใช้เพื่อสร้าง URL แล�
 #: model:ir.model.fields,help:website.field_website_controller_page__name_slugified
 msgid "The name of the page usable in a URL"
 msgstr "ชื่อของเพจที่ใช้ใน URL"
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
-msgid "The new default website is %(default_website_name)s."
-msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
-msgid ""
-"The new default website is %(default_website_name)s. The following default "
-"settings were copied from the old default website to the new one: %"
-"(transferred_settings)s. Note that these settings are still present on the "
-"old default website."
-msgstr ""
 
 #. module: website
 #. odoo-python
@@ -18708,6 +18973,13 @@ msgid "This font is missing font weight"
 msgstr ""
 
 #. module: website
+#. odoo-python
+#: code:addons/website/controllers/form.py:0
+msgid ""
+"This form cannot be submitted. Please contact the website administrator."
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "This is a \""
 msgstr "นี้คือ"
@@ -18743,6 +19015,11 @@ msgid ""
 msgstr ""
 "นี่คือการ์ดที่กว้างขึ้นซึ่งมีข้อความสนับสนุนด้านล่างเพื่อนำไปสู่เนื้อหาเพิ่มเติมอย่างเป็นธรรมชาติ "
 "เนื้อหานี้จะยาวขึ้นเล็กน้อย"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "This is how text and"
+msgstr ""
 
 #. module: website
 #: model:ir.ui.view,website_meta_description:website.contactus
@@ -18995,6 +19272,7 @@ msgstr "Tip: ใช้ภาพถ่ายปลอดค่าลิขสิ�
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Title"
 msgstr "คำนำหน้าชื่อ"
 
@@ -19010,6 +19288,7 @@ msgstr "ชื่อเรื่อง - รูปภาพ"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/social_media_option.xml:0
 msgid "Title Position"
@@ -19053,7 +19332,7 @@ msgstr "การจะประสบความสำเร็จได้น
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "To ensure you won’t lose your changes:"
-msgstr ""
+msgstr "เพื่อให้แน่ใจว่าคุณจะไม่สูญเสียการเปลี่ยนแปลงของคุณ:"
 
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
@@ -19069,7 +19348,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_warning.xml:0
+#: code:addons/website/static/src/interactions/cookies/cookies_warning.xml:0
 msgid "To see the interactive content, you need to accept optional cookies."
 msgstr ""
 
@@ -19131,6 +19410,7 @@ msgstr "ป้ายแสดงข้อมูล"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_option.xml:0
@@ -19475,6 +19755,24 @@ msgstr "URL ถึง"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Campaign"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Medium"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Source"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 msgid "Ultrawide - 21/9"
 msgstr ""
@@ -19606,6 +19904,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_theme_ir_attachment__url
 #: model:ir.model.fields,field_description:website.field_theme_website_menu__url
@@ -19876,7 +20175,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Verify"
 msgstr ""
 
@@ -19970,12 +20269,6 @@ msgid "View inheritance mode"
 msgstr "ดูโหมดการสืบทอด"
 
 #. module: website
-#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
-#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
-msgid "View's Technical Usage"
-msgstr ""
-
-#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor.js:0
 msgid "Views and Assets bundles"
@@ -20000,6 +20293,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_ir_ui_view__visibility
 #: model:ir.model.fields,field_description:website.field_website_controller_page__visibility
@@ -20088,7 +20382,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Visit our Facebook page to know if you are one of the lucky winners."
 msgstr "เยี่ยมชมหน้า Facebook ของเราเพื่อดูว่าคุณเป็นหนึ่งในผู้โชคดีหรือไม่"
 
@@ -20186,7 +20480,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "Want to add code on this page? Use the “Embed Code” building block."
-msgstr ""
+msgstr "ต้องการเพิ่มโค้ดบนหน้านี้หรือไม่? ใช้บล็อก “Embed Code”"
 
 #. module: website
 #. odoo-javascript
@@ -20207,6 +20501,8 @@ msgid ""
 "Warning: Your changes may be overwritten after updates.\n"
 "                    To understand why,"
 msgstr ""
+"คำเตือน: การเปลี่ยนแปลงของคุณอาจถูกเขียนทับหลังการอัปเดต\n"
+"                    เพื่อเข้าใจเหตุผลว่าทำไม"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_menus_logos
@@ -20536,7 +20832,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid ""
 "We use cookies to provide improved experience on this website. You can learn "
 "more about our cookies and how we use them in our"
@@ -20544,7 +20840,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "We use cookies to provide you a better user experience on this website."
 msgstr "เราใช้คุกกี้เพื่อให้คุณได้รับประสบการณ์การใช้งานที่ดีขึ้นบนเว็บไซต์นี้"
 
@@ -20703,7 +20999,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_logo
 #: model:ir.model.fields,field_description:website.field_website__logo
 msgid "Website Logo"
@@ -21199,7 +21495,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "Yes"
 msgstr ""
@@ -21351,6 +21647,13 @@ msgid "You don't have the necessary access rights to access this dashboard."
 msgstr ""
 
 #. module: website
+#. odoo-python
+#: code:addons/website/models/website.py:0
+msgid ""
+"You don't have the necessary access rights to use the website configurator."
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 msgid ""
@@ -21480,7 +21783,7 @@ msgstr "URL ของคุณ"
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "Your changes might be lost"
-msgstr ""
+msgstr "การเปลี่ยนแปลงของคุณอาจสูญหาย"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -21733,7 +22036,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -22159,8 +22462,10 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "frontend_lang (Odoo)"
-msgstr "frontend_lang (Odoo)"
+msgid ""
+"frontend_lang (Odoo)<br/>\n"
+"                                            tz (Odoo)"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -22525,6 +22830,11 @@ msgid "link"
 msgstr "ลิงก์"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "links"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid ""
 "logos, brands, clients, partners, sponsors, customers, trust, social proof, "
@@ -22778,7 +23088,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "read more here"
-msgstr ""
+msgstr "อ่านเพิ่มเติมได้ที่นี่"
 
 #. module: website
 #. odoo-javascript
@@ -22812,12 +23122,6 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "rows"
 msgstr "แถว"
-
-#. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "scope.data.label"
-msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -22866,7 +23170,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -22999,12 +23303,6 @@ msgstr "เพจนี้"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "this.state.type === 'xml' ? resource.name : resource.label"
-msgstr ""
-
-#. module: website
-#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
 msgid "to"
 msgstr "ถึง"
@@ -23016,10 +23314,15 @@ msgstr "url ไม่ควรซ้ำกัน"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_id
 msgid "website"
 msgstr "เว็บไซต์"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "will look with this color preset."
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -23103,6 +23406,21 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_key_benefits
 msgid "✽  What We Offer"
 msgstr ""
+
+#~ msgid "The form's specified model does not exist"
+#~ msgstr "ไม่มีโมเดลที่ระบุในแบบฟอร์ม"
+
+#~ msgid "Fit text"
+#~ msgstr "ข้อความที่เหมาะสม"
+
+#~ msgid ""
+#~ "Remember information about the preferred look or behavior of the website, "
+#~ "such as your preferred language or region."
+#~ msgstr ""
+#~ "จดจำข้อมูลเกี่ยวกับรูปลักษณ์หรือพฤติกรรมที่ต้องการของเว็บไซต์ เช่น ภาษาหรือภูมิภาคที่คุณต้องการ"
+
+#~ msgid "frontend_lang (Odoo)"
+#~ msgstr "frontend_lang (Odoo)"
 
 #~ msgid ""
 #~ "Changing theme requires to leave the editor. This will save all your "

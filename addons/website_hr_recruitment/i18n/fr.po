@@ -14,10 +14,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0beta\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:42+0000\n"
-"PO-Revision-Date: 2026-09-09 14:02+0000\n"
+"POT-Creation-Date: 2026-11-13 17:39+0000\n"
+"PO-Revision-Date: 2026-11-25 10:33+0000\n"
 "Last-Translator: \"Cécile Collart (cco)\" <cco@odoo.com>\n"
-"Language-Team: French <https://translate.odoo.com/projects/odoo-master/"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-20/"
 "website_hr_recruitment/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_hr_recruitment
 #. odoo-python
@@ -60,7 +60,7 @@ msgstr "'. Affichage des résultats pour '"
 #. module: website_hr_recruitment
 #: model:website.page,url:website_hr_recruitment.thankyou
 msgid "/job-thank-you"
-msgstr ""
+msgstr "/job-thank-you"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
@@ -78,10 +78,22 @@ msgstr ""
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.dynamic_filter_template_hr_job_card
+#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_card
+msgid ""
+"<i class=\"oi oi-fw oi-filled\" data-icon=\"work\" title=\"Employment type\" "
+"role=\"img\" aria-label=\"Employment type\"/>"
+msgstr ""
+"<i class=\"oi oi-fw oi-filled\" data-icon=\"work\" title=\"Employment type\" "
+"role=\"img\" aria-label=\"Type d'emploi\"/>"
+
+#. module: website_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.dynamic_filter_template_hr_job_card
 msgid ""
 "<i class=\"oi oi-fw\" data-icon=\"account_tree\" title=\"Department\" "
 "role=\"img\" aria-label=\"Department\"/>"
 msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"account_tree\" title=\"Department\" "
+"role=\"img\" aria-label=\"Département\"/>"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.dynamic_filter_template_hr_job_card
@@ -89,16 +101,8 @@ msgid ""
 "<i class=\"oi oi-fw\" data-icon=\"location_on\" title=\"Address\" "
 "role=\"img\" aria-label=\"Address\"/>"
 msgstr ""
-
-#. module: website_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.dynamic_filter_template_hr_job_card
-#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_card
-msgid ""
-"<i class=\"oi oi-fw\" data-icon=\"luggage\" title=\"Employment type\" "
-"role=\"img\" aria-label=\"Employment type\"/>"
-msgstr ""
-"<i class=\"oi oi-fw\" data-icon=\"luggage\" title=\"Type d'emploi\" "
-"role=\"img\" aria-label=\"Employment type\"/>"
+"<i class=\"oi oi-fw\" data-icon=\"location_on\" title=\"Address\" "
+"role=\"img\" aria-label=\"Adresse\"/>"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.detail
@@ -122,6 +126,11 @@ msgstr ""
 "<span class=\"h5 fw-light\">Entre-temps,</span><br/>\n"
 "                                            <span class=\"h3 mt8 mb32 fw-"
 "bold\">Jetez un coup d'œil à notre site web :</span>"
+
+#. module: website_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.apply
+msgid "<span class=\"s_website_form_label_content\">Company</span>"
+msgstr "<span class=\"s_website_form_label_content\">Société</span>"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.apply
@@ -271,7 +280,7 @@ msgstr "Tous"
 #. odoo-javascript
 #: code:addons/website_hr_recruitment/static/src/website_builder/website_hr_recruitment_floating_snippets_plugin.js:0
 msgid "All jobs"
-msgstr ""
+msgstr "Toutes les offres d’emploi"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.view_hr_job_form_website_published_button
@@ -338,7 +347,7 @@ msgstr "Fermer"
 #. odoo-javascript
 #: code:addons/website_hr_recruitment/static/src/js/systray_items/new_content.js:0
 msgid "Company Mismatch"
-msgstr ""
+msgstr "Société différente"
 
 #. module: website_hr_recruitment
 #: model:ir.model.fields,help:website_hr_recruitment.field_hr_job__job_details
@@ -417,7 +426,6 @@ msgstr "Découvrez nos produits."
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_job__display_name
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_recruitment_source__display_name
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_website__display_name
-#: model:ir.model.fields,field_description:website_hr_recruitment.field_website_page__display_name
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_website_published_multi_mixin__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
@@ -426,6 +434,7 @@ msgstr "Nom d'affichage"
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.detail
 msgid "Drag blocks here to add them on all jobs"
 msgstr ""
+"Faites glisser des blocs ici pour les ajouter à toutes les offres d'emploi"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
@@ -542,7 +551,6 @@ msgstr "J'ai de la chance"
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_job__id
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_recruitment_source__id
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_website__id
-#: model:ir.model.fields,field_description:website_hr_recruitment.field_website_page__id
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_website_published_multi_mixin__id
 msgid "ID"
 msgstr "ID"
@@ -624,7 +632,7 @@ msgstr "Page des offres d'emploi"
 #. module: website_hr_recruitment
 #: model:website.snippet.filter,name:website_hr_recruitment.dynamic_filter_latest_job_positions
 msgid "Latest Job Positions"
-msgstr ""
+msgstr "Dernières offres d’emploi"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
@@ -640,7 +648,7 @@ msgstr "Profil Linkedin"
 #. module: website_hr_recruitment
 #: model:ir.module.module,summary:base.module_website_hr_recruitment
 msgid "Manage your online hiring process"
-msgstr ""
+msgstr "Gérez votre processus de recrutement en ligne"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
@@ -689,6 +697,8 @@ msgid ""
 "No website found for the company. Please create a website for this company "
 "to be able to open the job offer on the website."
 msgstr ""
+"Aucun site web trouvé pour l'entreprise. Veuillez créer un site web pour "
+"cette entreprise afin de pouvoir publier l'offre d'emploi sur le site web."
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_filter_by_offices
@@ -704,7 +714,7 @@ msgstr "Filtre des bureaux"
 #. module: website_hr_recruitment
 #: model:ir.module.module,shortdesc:base.module_website_hr_recruitment
 msgid "Online Jobs"
-msgstr ""
+msgstr "Offres d’emploi en ligne"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.apply
@@ -727,11 +737,6 @@ msgstr "Nos offres d'emploi"
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
 msgid "Our Product"
 msgstr "Notre produit"
-
-#. module: website_hr_recruitment
-#: model:ir.model,name:website_hr_recruitment.model_website_page
-msgid "Page"
-msgstr "Page"
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.default_website_description
@@ -804,6 +809,8 @@ msgstr ""
 
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.apply
+#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.detail
+#: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_card
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_filter_by_offices
 msgid "Remote"
 msgstr "À distance"
@@ -940,7 +947,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_hr_recruitment/static/src/website_builder/website_hr_recruitment_floating_snippets_plugin.js:0
 msgid "This job"
-msgstr ""
+msgstr "Cette offre d’emploi"
 
 #. module: website_hr_recruitment
 #: model:ir.module.module,description:base.module_website_hr_recruitment
@@ -948,12 +955,14 @@ msgid ""
 "This module allows to publish your available job positions on your website "
 "and keep track of application submissions easily."
 msgstr ""
+"Ce module permet de publier vos postes à pourvoir sur votre Site Web et de "
+"suivre facilement les candidatures reçues."
 
 #. module: website_hr_recruitment
 #. odoo-javascript
 #: code:addons/website_hr_recruitment/static/src/website_builder/website_hr_recruitment_floating_snippets_plugin.js:0
 msgid "This page"
-msgstr ""
+msgstr "Cette page"
 
 #. module: website_hr_recruitment
 #. odoo-javascript
@@ -962,6 +971,8 @@ msgid ""
 "This website belongs to %(company)s, which isn't one of your active "
 "companies. Switch to it first, then try again."
 msgstr ""
+"Ce Site Web appartient à %(company)s, qui ne fait pas partie de vos sociétés "
+"actives. Basculez d’abord vers cette société, puis réessayez."
 
 #. module: website_hr_recruitment
 #. odoo-javascript
@@ -970,6 +981,9 @@ msgid ""
 "This website belongs to a company you don't have access to. Ask your "
 "administrator for access before creating a Job Position here."
 msgstr ""
+"Ce Site Web appartient à une société à laquelle vous n’avez pas accès. "
+"Demandez l’accès à votre administrateur avant de créer une offre d’emploi "
+"ici."
 
 #. module: website_hr_recruitment
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_recruitment_source__url
@@ -1005,7 +1019,7 @@ msgstr "Permis de travail valide pour la Belgique"
 #. module: website_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.dynamic_filter_template_hr_job_card
 msgid "View {{0}}"
-msgstr ""
+msgstr "Voir {{0}}"
 
 #. module: website_hr_recruitment
 #: model:ir.model.fields,field_description:website_hr_recruitment.field_hr_job__website_published
@@ -1039,7 +1053,7 @@ msgstr "URL absolue du site web"
 #. module: website_hr_recruitment
 #: model:ir.model,name:website_hr_recruitment.model_website_published_multi_mixin
 msgid "Website Published Mixin"
-msgstr ""
+msgstr "Mixin de publication sur le site web"
 
 #. module: website_hr_recruitment
 #: model:ir.actions.act_url,name:website_hr_recruitment.action_open_website
@@ -1162,3 +1176,13 @@ msgstr "postes disponibles"
 #: model_terms:ir.ui.view,arch_db:website_hr_recruitment.job_card
 msgid "scheduled"
 msgstr "planifié"
+
+#~ msgid "Page"
+#~ msgstr "Page"
+
+#~ msgid ""
+#~ "<i class=\"oi oi-fw\" data-icon=\"luggage\" title=\"Employment type\" "
+#~ "role=\"img\" aria-label=\"Employment type\"/>"
+#~ msgstr ""
+#~ "<i class=\"oi oi-fw\" data-icon=\"luggage\" title=\"Type d'emploi\" "
+#~ "role=\"img\" aria-label=\"Employment type\"/>"

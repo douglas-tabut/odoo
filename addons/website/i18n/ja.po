@@ -12,21 +12,22 @@
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
 # "Junko Augias (juau)" <juau@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:41+0000\n"
-"PO-Revision-Date: 2026-09-04 08:45+0000\n"
+"POT-Creation-Date: 2026-11-20 17:36+0000\n"
+"PO-Revision-Date: 2026-11-25 04:33+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
-"Language-Team: Japanese <https://translate.odoo.com/projects/odoo-s19-4/"
-"website/ja/>\n"
+"Language-Team: Japanese <https://translate.odoo.com/projects/odoo-20/website/"
+"ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quotes_carousel_compact
@@ -54,6 +55,8 @@ msgid ""
 "\" Their team understood our needs from day one. The result was a reliable "
 "solution that made our daily work much easier. \""
 msgstr ""
+"「チームは初日から私たちのニーズを理解してくれました。その結果、日々の業務が"
+"格段に楽になる信頼性の高いソリューションが実現しました。」"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quotes_carousel_compact
@@ -71,6 +74,8 @@ msgid ""
 "\" We were impressed by their attention to detail. Every step was clear, "
 "efficient, and focused on delivering real value. \""
 msgstr ""
+"「細部へのこだわりには大変感銘を受けました。すべてのプロセスが明確で効率的で"
+"あり、真の価値を提供することに注力している姿勢が伝わってきました。」"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_blockquote
@@ -256,6 +261,13 @@ msgid ""
 "\n"
 " Write the document in markdown language"
 msgstr ""
+"# タイトル \n"
+"\n"
+" > 任意の説明をここに入力 \n"
+"\n"
+" 任意の詳細をここに入力 \n"
+"\n"
+" マークダウン言語でドキュメントを記述してください"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_website_visitor__page_count
@@ -278,12 +290,6 @@ msgstr "ブロックの数"
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_charts
 msgid "$ 32M"
 msgstr "$ 32M"
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/ir_ui_view.py:0
-msgid "%(error)s (website: %(website_id)s)"
-msgstr "%(error)s (ウェブサイト: %(website_id)s)"
 
 #. module: website
 #. odoo-python
@@ -388,6 +394,14 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "'Aria label' adds context for people using screen readers."
+msgstr ""
+"「ARIAラベル」は、スクリーンリーダーを利用するユーザに補足情報(コンテキスト)"
+"を提供します。"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
 msgid "'Title tag' is shown as a tooltip when you hover the picture."
 msgstr "画像の上にマウスを置くと「件名タグ」はツールチップとして表示されます。"
 
@@ -395,7 +409,7 @@ msgstr "画像の上にマウスを置くと「件名タグ」はツールチッ
 #. odoo-javascript
 #: code:addons/website/static/src/interactions/a11y_new_tab_link.js:0
 msgid "(Open in new tab)"
-msgstr ""
+msgstr "(新規タブで開く)"
 
 #. module: website
 #. odoo-javascript
@@ -487,27 +501,27 @@ msgstr "/contactus"
 #. module: website
 #: model:website.page,url:website.contactus_thanks
 msgid "/contactus-thank-you"
-msgstr ""
+msgstr "/contactus-thank-you"
 
 #. module: website
 #: model:website.page,url:website.privacy_policy_page
 msgid "/privacy"
-msgstr ""
+msgstr "/privacy"
 
 #. module: website
 #: model:website.page,url:website.bs_debug_page
 msgid "/website/demo/bootstrap"
-msgstr ""
+msgstr "/website/demo/bootstrap"
 
 #. module: website
 #: model:website.page,url:website.color_combinations_debug_page
 msgid "/website/demo/color-combinations"
-msgstr ""
+msgstr "/website/demo/color-combinations"
 
 #. module: website
 #: model:website.page,url:website.snippets_debug_page
 msgid "/website/demo/snippets"
-msgstr ""
+msgstr "/website/demo/snippets"
 
 #. module: website
 #. odoo-javascript
@@ -824,6 +838,8 @@ msgid ""
 "<a class=\"o_translate_inline\" href=\"#\">Read More <i class=\"oi\" data-"
 "icon=\"keyboard_arrow_right\" role=\"img\"/></a>"
 msgstr ""
+"<a class=\"o_translate_inline\" href=\"#\">続きを読む<i class=\"oi\" data-"
+"icon=\"keyboard_arrow_right\" role=\"img\"/></a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_references
@@ -831,6 +847,8 @@ msgid ""
 "<a class=\"o_translate_inline\" href=\"#\">See our case studies <i "
 "class=\"oi ms-2\" data-icon=\"east\"/></a>"
 msgstr ""
+"<a class=\"o_translate_inline\" href=\"#\">導入事例を見る<i class=\"oi "
+"ms-2\" data-icon=\"east\"/></a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -897,6 +915,7 @@ msgstr ""
 msgid ""
 "<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Get started</a>"
 msgstr ""
+"<a href=\"#\" class=\"btn btn-primary o_translate_inline\">今すぐ始める</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_box
@@ -978,6 +997,29 @@ msgid ""
 "item-action py-2 border-0 rounded-0 "
 "table_of_content_link_depth_1\">Bootstrap-Based Templates</a>"
 msgstr ""
+"<a href=\"#table_of_content_heading_1_1\" class=\"o_translate_inline "
+"table_of_content_link list-group-item list-group-item-action py-2 border-0 "
+"rounded-0 table_of_content_link_depth_0 active\">直感的なシステム</a>\n"
+"                        <a href=\"#table_of_content_heading_1_2\" "
+"class=\"o_translate_inline table_of_content_link list-group-item list-group-"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">見たまま"
+"編集できる操作性</a>\n"
+"                        <a href=\"#table_of_content_heading_1_3\" "
+"class=\"o_translate_inline table_of_content_link list-group-item list-group-"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">カスタマ"
+"イズツール</a>\n"
+"                        <a href=\"#table_of_content_heading_1_4\" "
+"class=\"o_translate_inline table_of_content_link list-group-item list-group-"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_0\">デザイン"
+"機能</a>\n"
+"                        <a href=\"#table_of_content_heading_1_5\" "
+"class=\"o_translate_inline table_of_content_link list-group-item list-group-"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">ビルディ"
+"ングブロックシステム</a>\n"
+"                        <a href=\"#table_of_content_heading_1_6\" "
+"class=\"o_translate_inline table_of_content_link list-group-item list-group-"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">Bootstrap"
+"ベースのテンプレート</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -1153,12 +1195,12 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_text_image_full
 msgid "<font class=\"text-o-color-2\">DISCOVER</font>"
-msgstr ""
+msgstr "<font class=\"text-o-color-2\">詳細を見る</font>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_full
 msgid "<font class=\"text-o-color-2\">WHY CHOOSE US</font>"
-msgstr ""
+msgstr "<font class=\"text-o-color-2\">当社が選ばれる理由</font>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_boxed
@@ -1205,6 +1247,9 @@ msgid ""
 "                        <span class=\"o_force_ltr\"><small>+1 555-555-5556</"
 "small></span>"
 msgstr ""
+"<i class=\"oi oi-1x oi-fw i-filled me-1\" data-icon=\"phone\"/>\n"
+"                        <span class=\"o_force_ltr\"><small>+1 555-555-5556</"
+"small></span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.header_text_element
@@ -1258,6 +1303,9 @@ msgid ""
 "                                Supported formats for social share images "
 "are PNG, JPG, WEBP, or GIF."
 msgstr ""
+"<i class=\"oi oi-filled me-1\" data-icon=\"info\"/>\n"
+"                                ソーシャル共有画像でサポートされている形式は"
+"PNG、JPG、WEBP、またはGIFです。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_view_form
@@ -1285,6 +1333,8 @@ msgid ""
 "<i class=\"oi oi-fw o_not-animable\" data-icon=\"info\" role=\"img\"/> "
 "What's new ?"
 msgstr ""
+"<i class=\"oi oi-fw o_not-animable\" data-icon=\"info\" role=\"img\"/>新着情"
+"報"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form_info
@@ -1303,6 +1353,19 @@ msgid ""
 "icon=\"location_on\" role=\"img\"/>\n"
 "                      Brussels, Belgium"
 msgstr ""
+"<i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"mail\" "
+"role=\"img\"/>\n"
+"                      yourcompany@example.com\n"
+"                    <br/>\n"
+"                    <br/>\n"
+"                    <i class=\"oi oi-fw oi-filled o_not-animable\" data-"
+"icon=\"phone\" role=\"img\"/>\n"
+"                       +32(0)499 123 456\n"
+"                    <br/>\n"
+"                    <br/>\n"
+"                    <i class=\"oi oi-fw o_not-animable\" data-"
+"icon=\"location_on\" role=\"img\"/>\n"
+"                      Brussels, Belgium"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -1310,6 +1373,8 @@ msgid ""
 "<i class=\"oi oi-fw oi-filled\" data-icon=\"phone\" role=\"presentation\"/>\n"
 "                        Phone"
 msgstr ""
+"<i class=\"oi oi-fw oi-filled\" data-icon=\"phone\" role=\"presentation\"/>\n"
+"                        電話"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -1317,6 +1382,8 @@ msgid ""
 "<i class=\"oi oi-fw\" data-icon=\"business\" role=\"presentation\"/>\n"
 "                        Office"
 msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"business\" role=\"presentation\"/>\n"
+"                        オフィス"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form_bold
@@ -1332,6 +1399,16 @@ msgid ""
 "role=\"img\"/>\n"
 "                          Brussels, Belgium"
 msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"mail\" role=\"img\"/>\n"
+"                          yourcompany@example.com\n"
+"                        <br/>\n"
+"                        <i class=\"oi oi-fw\" data-icon=\"phone\" "
+"role=\"img\"/>\n"
+"                          +32(0)499 123 456\n"
+"                        <br/>\n"
+"                        <i class=\"oi oi-fw\" data-icon=\"location_on\" "
+"role=\"img\"/>\n"
+"                          Brussels, Belgium"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -1339,6 +1416,8 @@ msgid ""
 "<i class=\"oi oi-fw\" data-icon=\"mail\" role=\"presentation\"/>\n"
 "                        Email"
 msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"mail\" role=\"presentation\"/>\n"
+"                        メール"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1346,12 +1425,15 @@ msgid ""
 "<i class=\"oi text-danger\" data-icon=\"close\" role=\"img\"/>  No "
 "customization"
 msgstr ""
+"<i class=\"oi text-danger\" data-icon=\"close\" role=\"img\"/>  カスタマイズ"
+"なし"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
 msgid ""
 "<i class=\"oi text-danger\" data-icon=\"close\" role=\"img\"/>  No support"
 msgstr ""
+"<i class=\"oi text-danger\" data-icon=\"close\" role=\"img\"/>  サポートなし"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1359,6 +1441,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  24/7 toll-"
 "free support"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  24時間年中無"
+"休フリーダイヤルサポート"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1366,6 +1450,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Access all "
 "modules"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  すべてのモ"
+"ジュールへのアクセス"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1373,6 +1459,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Account "
 "management"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  アカウント管"
+"理"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1380,6 +1468,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  All modules "
 "&amp; features"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  すべてのモ"
+"ジュールと機能"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1387,6 +1477,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Complete "
 "CRM for any team"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  あらゆるチー"
+"ムに対応する充実のCRM"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1394,6 +1486,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Email "
 "support"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  メールサポー"
+"ト"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1401,6 +1495,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Limited "
 "customization"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  カスタマイズ"
+"制限あり"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1408,6 +1504,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Sales &amp; "
 "marketing for 2"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  販売・マーケ"
+"ティング機能(2名まで)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1415,6 +1513,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Unlimited "
 "CRM support"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  CRMサポート"
+"無制限"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1422,6 +1522,8 @@ msgid ""
 "<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  Unlimited "
 "customization"
 msgstr ""
+"<i class=\"oi text-success\" data-icon=\"check\" role=\"img\"/>  カスタマイズ"
+"無制限"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1430,6 +1532,9 @@ msgid ""
 "icon=\"handshake\"/>\n"
 "                            <b>Services</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-"
+"icon=\"handshake\"/>\n"
+"                            <b>サービス</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1438,6 +1543,9 @@ msgid ""
 "icon=\"headphones\"/>\n"
 "                            <b>Help center</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-"
+"icon=\"headphones\"/>\n"
+"                            <b>ヘルプセンター</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1446,6 +1554,9 @@ msgid ""
 ">\n"
 "                            <b>Guides</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"map\"/"
+">\n"
+"                            <b>ガイド</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1454,6 +1565,9 @@ msgid ""
 "icon=\"newspaper\"/>\n"
 "                            <b>Our blog</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-"
+"icon=\"newspaper\"/>\n"
+"                            <b>ブログ</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1462,6 +1576,9 @@ msgid ""
 ">\n"
 "                            <b>Products</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"sell\"/"
+">\n"
+"                            <b>プロダクト</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1470,6 +1587,9 @@ msgid ""
 ">\n"
 "                            <b>Customers</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"star\"/"
+">\n"
+"                            <b>お客様</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1478,6 +1598,9 @@ msgid ""
 "icon=\"visibility\"/>\n"
 "                            <b>About us</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-"
+"icon=\"visibility\"/>\n"
+"                            <b>当社について</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1486,6 +1609,9 @@ msgid ""
 "icon=\"calendar_today\"/>\n"
 "                            <b>Events</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw oi-filled me-2\" data-"
+"icon=\"calendar_today\"/>\n"
+"                            <b>イベント</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_little_icons
@@ -1494,6 +1620,9 @@ msgid ""
 "icon=\"group\"/>\n"
 "                            <b>Partners</b>"
 msgstr ""
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw oi-filled me-2\" data-"
+"icon=\"group\"/>\n"
+"                            <b>パートナー</b>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -1501,6 +1630,8 @@ msgid ""
 "<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-icon=\"deployed_code\"/"
 "> Free returns"
 msgstr ""
+"<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-icon=\"deployed_code\"/"
+"> 返品無料"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -1508,6 +1639,8 @@ msgid ""
 "<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-"
 "icon=\"local_shipping\"/> Express delivery"
 msgstr ""
+"<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-"
+"icon=\"local_shipping\"/> お急ぎ便"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -1515,6 +1648,8 @@ msgid ""
 "<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-"
 "icon=\"shopping_basket\"/> Pickup in store"
 msgstr ""
+"<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-"
+"icon=\"shopping_basket\"/> 店舗受取"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -1522,6 +1657,8 @@ msgid ""
 "<i class=\"s_mega_menu_thumbnails_icon oi oi-filled me-2\" data-"
 "icon=\"forum\"/> Contact us"
 msgstr ""
+"<i class=\"s_mega_menu_thumbnails_icon oi oi-filled me-2\" data-"
+"icon=\"forum\"/> お問い合わせ"
 
 #. module: website
 #. odoo-python
@@ -1800,6 +1937,40 @@ msgid "<span class=\"badge bg-primary\">14</span>"
 msgstr "<span class=\"badge bg-primary\">14</span>"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge o_website_theme_colors_preview_label align-self-start "
+"mb-2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-"
+"color: black;\">\n"
+"                            UI elements\n"
+"                        </span>"
+msgstr ""
+"<span class=\"badge o_website_theme_colors_preview_label align-self-start "
+"mb-2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-"
+"color: black;\">\n"
+"                            UI要素\n"
+"                        </span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge text-bg-success\">Success</span>\n"
+"                                    <span class=\"badge text-bg-info\">Info</"
+"span>\n"
+"                                    <span class=\"badge text-bg-"
+"warning\">Warning</span>\n"
+"                                    <span class=\"badge text-bg-"
+"danger\">Error</span>"
+msgstr ""
+"<span class=\"badge text-bg-success\">成功</span>\n"
+"                                    <span class=\"badge text-bg-info\">情報</"
+"span>\n"
+"                                    <span class=\"badge text-bg-warning\">警"
+"告</span>\n"
+"                                    <span class=\"badge text-bg-danger\">エ"
+"ラー</span>"
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
 msgid "<span class=\"base-fs\">Design &amp; Development</span>"
 msgstr "<span class=\"base-fs\">デザイン・開発</span>"
@@ -1812,7 +1983,7 @@ msgstr "<span class=\"base-fs\">インタラクション・コード</span>"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
 msgid "<span class=\"base-fs\">Motion &amp; Animation</span>"
-msgstr ""
+msgstr "<span class=\"base-fs\">モーション &amp; アニメーション</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
@@ -1828,6 +1999,9 @@ msgid ""
 "                                <span class=\"visually-hidden\">Next slide</"
 "span>"
 msgstr ""
+"<span class=\"carousel-control-next-icon\" aria-hidden=\"true\"/>\n"
+"                                <span class=\"visually-hidden\">次のスライド"
+"</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_gallery
@@ -1860,6 +2034,9 @@ msgid ""
 "                                <span class=\"visually-hidden\">Previous "
 "slide</span>"
 msgstr ""
+"<span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"/>\n"
+"                                <span class=\"visually-hidden\">前のスライド"
+"</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_gallery
@@ -2013,6 +2190,11 @@ msgstr ""
 "                        ユーザー維持率"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid "<span class=\"h2-fs\">Clients</span>"
+msgstr "<span class=\"h2-fs\">顧客数</span>"
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_grid
 msgid ""
 "<span class=\"h3-fs\">\n"
@@ -2042,6 +2224,8 @@ msgid ""
 "<span class=\"o_carousel_arrow oi p-3\" data-icon=\"chevron_backward\"/>\n"
 "                    <span class=\"visually-hidden\">Previous</span>"
 msgstr ""
+"<span class=\"o_carousel_arrow oi p-3\" data-icon=\"chevron_backward\"/>\n"
+"                    <span class=\"visually-hidden\">前へ</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_dynamic_snippet_carousel_preview_data
@@ -2049,6 +2233,8 @@ msgid ""
 "<span class=\"o_carousel_arrow oi p-3\" data-icon=\"chevron_forward\"/>\n"
 "                    <span class=\"visually-hidden\">Next</span>"
 msgstr ""
+"<span class=\"o_carousel_arrow oi p-3\" data-icon=\"chevron_forward\"/>\n"
+"                    <span class=\"visually-hidden\">次へ</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -2060,6 +2246,10 @@ msgid ""
 "hidden=\"true\"/>\n"
 "                        <span class=\"visually-hidden\">Pause slides</span>"
 msgstr ""
+"<span class=\"o_carousel_pause_icon oi oi-filled\" data-icon=\"pause\" aria-"
+"hidden=\"true\"/>\n"
+"                        <span class=\"visually-hidden\">スライドを一時停止</"
+"span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -2070,17 +2260,20 @@ msgid ""
 "hidden=\"true\"/>\n"
 "                <span class=\"visually-hidden\">Pause slides</span>"
 msgstr ""
+"<span class=\"o_carousel_pause_icon oi oi-filled\" data-icon=\"pause\" aria-"
+"hidden=\"true\"/>\n"
+"                <span class=\"visually-hidden\">スライドを一時停止</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_bordered_text_template
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_text_template
 msgid "<span class=\"o_count_item_nbs d-inline-flex fw-bold\">00</span>"
-msgstr ""
+msgstr "<span class=\"o_count_item_nbs d-inline-flex fw-bold\">00</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_big_numbers_template
 msgid "<span class=\"o_count_item_nbs fs-3 fw-bold\">00</span>"
-msgstr ""
+msgstr "<span class=\"o_count_item_nbs fs-3 fw-bold\">00</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_wrapped_numbers_template
@@ -2088,6 +2281,8 @@ msgid ""
 "<span class=\"o_count_item_nbs o_colored_item d-flex justify-content-center "
 "align-items-center rounded p-2\">00</span>"
 msgstr ""
+"<span class=\"o_count_item_nbs o_colored_item d-flex justify-content-center "
+"align-items-center rounded p-2\">00</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_dominoes_template
@@ -2099,6 +2294,12 @@ msgid ""
 "position-relative rounded py-1 px-2 fs-4 fw-bold\">0</span>\n"
 "                        </span>"
 msgstr ""
+"<span class=\"o_count_item_nbs o_count_item_nbs_split d-inline-flex\">\n"
+"                            <span class=\"o_count_item_nb o_colored_item "
+"position-relative rounded py-1 px-2 fs-4 fw-bold\">0</span>\n"
+"                            <span class=\"o_count_item_nb o_colored_item "
+"position-relative rounded py-1 px-2 fs-4 fw-bold\">0</span>\n"
+"                        </span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_list
@@ -2404,49 +2605,64 @@ msgstr "<span class=\"o_stat_text\">オフライン</span>"
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  24/7 Support"
 msgstr ""
+"<span class=\"oi\" data-icon=\"check_circle\"/>  24時間年中無休サポート"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  Access all modules"
 msgstr ""
+"<span class=\"oi\" data-icon=\"check_circle\"/>  すべてのモジュールにアクセス"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid ""
 "<span class=\"oi\" data-icon=\"check_circle\"/>  All modules &amp; features"
 msgstr ""
+"<span class=\"oi\" data-icon=\"check_circle\"/>  すべてのモジュール &amp; 機"
+"能"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid ""
 "<span class=\"oi\" data-icon=\"check_circle\"/>  Complete CRM for any team"
 msgstr ""
+"<span class=\"oi\" data-icon=\"check_circle\"/>  あらゆるチームに対応する本格"
+"的なCRM"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  Email support"
-msgstr ""
+msgstr "<span class=\"oi\" data-icon=\"check_circle\"/>  メールサポート"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  Limited Customization"
-msgstr ""
+msgstr "<span class=\"oi\" data-icon=\"check_circle\"/>  カスタマイズ制限あり"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  PaaS Access"
-msgstr ""
+msgstr "<span class=\"oi\" data-icon=\"check_circle\"/>  PaaSアクセス"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid "<span class=\"oi\" data-icon=\"check_circle\"/>  Unlimited CRM support"
-msgstr ""
+msgstr "<span class=\"oi\" data-icon=\"check_circle\"/>  無制限のCRMサポート"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid ""
 "<span class=\"oi\" data-icon=\"check_circle\"/>  Unlimited customization"
+msgstr "<span class=\"oi\" data-icon=\"check_circle\"/>  カスタマイズ無制限"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid ""
+"<span class=\"s_animated_number_value oe_unremovable o_not_editable\" "
+"contenteditable=\"false\">0</span>"
 msgstr ""
+"<span class=\"s_animated_number_value oe_unremovable o_not_editable\" "
+"contenteditable=\"false\">0</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_badge
@@ -2457,6 +2673,11 @@ msgid ""
 ">Category\n"
 "    </span>"
 msgstr ""
+"<span class=\"s_badge badge text-bg-secondary o_animable\" data-"
+"name=\"Badge\" data-vxml=\"001\">\n"
+"        <i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"folder\"/>"
+"カテゴリ\n"
+"    </span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers
@@ -2703,6 +2924,9 @@ msgid ""
 "                <i class=\"oi\" data-icon=\"schedule\"/> Sale ends in\n"
 "            </span>"
 msgstr ""
+"<span>\n"
+"                <i class=\"oi\" data-icon=\"schedule\"/> セール終了まで\n"
+"            </span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.search_result_items
@@ -3199,7 +3423,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "A great subtitle"
 msgstr "魅力的なサブタイトル"
 
@@ -3255,7 +3479,7 @@ msgstr "第3項目"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_images
 msgid ""
@@ -3296,7 +3520,7 @@ msgstr "ACME Corp"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.xml:0
 msgid "AI recommended"
-msgstr ""
+msgstr "AI推奨"
 
 #. module: website
 #. odoo-javascript
@@ -3353,7 +3577,7 @@ msgstr "アクセスが拒否されました"
 #. module: website
 #: model:ir.model,name:website.model_res_groups
 msgid "Access Groups"
-msgstr ""
+msgstr "アクセスグループ"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_website_visitor__access_token
@@ -3390,6 +3614,8 @@ msgstr "アコーディオン画像"
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
 msgid "Accounts created on this website are usable across all other websites"
 msgstr ""
+"このウェブサイトで作成されたアカウントは、他のすべてのウェブサイトで利用でき"
+"ます"
 
 #. module: website
 #. odoo-javascript
@@ -3656,7 +3882,7 @@ msgstr "新しいカードを追加"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option_plugin.js:0
 msgid "Add a new field after this one"
-msgstr ""
+msgstr "この後に新しいフィールドを追加"
 
 #. module: website
 #. odoo-javascript
@@ -3694,7 +3920,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 msgid "Add context for people using screen readers."
-msgstr ""
+msgstr "スクリーンリーダーを使用するユーザ向けにコンテキストを追加します。"
 
 #. module: website
 #. odoo-javascript
@@ -3973,6 +4199,7 @@ msgstr "上揃え"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -4068,9 +4295,9 @@ msgstr "空欄可"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow all cookies"
-msgstr "すべてのクッキーを許可"
+msgstr "すべてのCookieを許可"
 
 #. module: website
 #. odoo-javascript
@@ -4080,9 +4307,9 @@ msgstr "ユーザが独自のオプションを追加できるようにする"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow the use of cookies from this website on this browser?"
-msgstr "このブラウザにこのサイトのクッキー使用を許可しますか?"
+msgstr "このブラウザにこのサイトのCookie使用を許可しますか?"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_ir_ui_view__track
@@ -4095,7 +4322,7 @@ msgstr "ウェブサイトの1ページを追跡可能にするかどうかを�
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 msgid "Allow your visitors to pause the carousel"
-msgstr ""
+msgstr "訪問者がカルーセルを一時停止できるようにします"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_ir_model__website_form_access
@@ -4133,7 +4360,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 msgid "Always"
-msgstr "常に"
+msgstr "常時"
 
 #. module: website
 #. odoo-javascript
@@ -4153,13 +4380,13 @@ msgstr "素敵なページ"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Amber"
-msgstr ""
+msgstr "アンバー"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Amethyst"
-msgstr ""
+msgstr "アメジスト"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -4224,6 +4451,12 @@ msgstr "傾向を分析中..."
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Angular shape, with sharp corners"
+msgstr "角張った形状、鋭い角"
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option_plugin.js:0
 msgid "Animate Text"
 msgstr "テキストアニメーション"
@@ -4238,6 +4471,11 @@ msgstr "アニメーション"
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Animated Cover"
 msgstr "アニメーションカバー"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.snippets
+msgid "Animated Number"
+msgstr "カウントアップ数値"
 
 #. module: website
 #. odoo-javascript
@@ -4403,13 +4641,14 @@ msgstr "変更をすべて破棄してもよろしいですか?この操作は�
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
-msgid "Arrow Position"
-msgstr "矢印の位置"
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "Aria label"
+msgstr "ARIAラベル"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 msgid "Arrows"
 msgstr "矢印"
@@ -4425,7 +4664,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "As promised, we will offer 4 free tickets to our next summit."
 msgstr "約束通り、次のサミットに4枚の無料チケットをご提供いたします。"
 
@@ -4459,7 +4698,7 @@ msgstr "最後に"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "At least one of these words should match"
-msgstr ""
+msgstr "これらの単語の少なくとも1つが一致する必要があります"
 
 #. module: website
 #: model:ir.model,name:website.model_ir_attachment
@@ -4481,7 +4720,7 @@ msgstr "音声"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Aurora"
-msgstr ""
+msgstr "オーロラ"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
@@ -4513,6 +4752,7 @@ msgstr "承認グループ"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 msgid "Auto"
@@ -4670,7 +4910,7 @@ msgstr "背景のぼかし"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.background.video.xml:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 msgid "Background video"
 msgstr "背景動画"
 
@@ -4710,7 +4950,7 @@ msgstr "バナーに含まれる内容"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Banner Glow"
-msgstr ""
+msgstr "バナーグロー"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -4934,7 +5174,7 @@ msgstr "ブログ"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Bloom"
-msgstr ""
+msgstr "ブルーム"
 
 #. module: website
 #. odoo-javascript
@@ -4954,10 +5194,11 @@ msgstr "ぼかし"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Blush"
-msgstr ""
+msgstr "ブラッシュ"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/header/header_navigation_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -5048,7 +5289,7 @@ msgstr "角の丸み(小)"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
 msgid "Bordered Text"
-msgstr ""
+msgstr "枠線付きテキスト"
 
 #. module: website
 #. odoo-javascript
@@ -5058,6 +5299,7 @@ msgstr "両方"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
@@ -5165,7 +5407,7 @@ msgstr "無効なリンク"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Bronze"
-msgstr ""
+msgstr "ブロンズ"
 
 #. module: website
 #. odoo-javascript
@@ -5216,11 +5458,11 @@ msgstr "バンドル"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Burgundy"
-msgstr ""
+msgstr "バーガンディ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -5260,6 +5502,9 @@ msgid ""
 "By default, fonts are copied on your website. You can use Google's servers "
 "for fonts, but keep in mind it may impact GDPR compliance."
 msgstr ""
+"デフォルトでは、フォントはウェブサイトにコピーされます。フォントにGoogleの"
+"サーバーを使用することもできますが、GDPRコンプライアンスに影響を与える可能性"
+"があることにご留意ください。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.view_edit_third_party_domains
@@ -5299,6 +5544,7 @@ msgstr "CTAモバイル"
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "CTA, buttons, btn, actions, engagement, links, offers, appeal"
 msgstr ""
+"CTA, ボタン, btn, アクション, エンゲージメント, リンク, オファー, アピール"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -5306,6 +5552,8 @@ msgid ""
 "CTA, buttons, btn, actions, engagement, links, offers, appeal, call to "
 "action, prompt, interact, trigger"
 msgstr ""
+"CTA, ボタン, btn, アクション, エンゲージメント, リンク, オファー, アピール, "
+"コールトゥアクション, プロンプト, インタラクト, トリガー"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -5314,6 +5562,10 @@ msgid ""
 "action, prompt, interact, trigger, items, checklists, entries, sequences, "
 "bullets, points, lists, group, benefits, features, advantages"
 msgstr ""
+"CTA, ボタン, btn, アクション, エンゲージメント, リンク, オファー, アピール, "
+"コールトゥアクション, プロンプト, インタラクト, トリガー, アイテム, チェック"
+"リスト, エントリー, シーケンス, 箇条書き, ポイント, リスト, グループ, メリッ"
+"ト, 特徴, 利点"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -5321,6 +5573,8 @@ msgid ""
 "CTA, buttons, btn, actions, engagement, links, offers, appeal, call to "
 "action, prompt, interact, trigger, mockup"
 msgstr ""
+"CTA,ボタン,btn,アクション,エンゲージメント,リンク,オファー,アピール,コール"
+"トゥアクション,プロンプト,インタラクト,トリガー,モックアップ"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -5328,6 +5582,8 @@ msgid ""
 "CTA, buttons, btn, actions, engagement, links, offers, appeal, call to "
 "action, prompt, interact, trigger, mockups"
 msgstr ""
+"CTA, ボタン, btn, 施策, エンゲージメント, リンク, オファー, アピール, CTA, プ"
+"ロンプト, インタラクト, トリガー, モックアップ"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -5335,6 +5591,8 @@ msgid ""
 "CTA, buttons, call to action, offers, centered, minimal, conversions, "
 "signup, subscribe, join, cards"
 msgstr ""
+"CTA,ボタン,コールトゥアクション,オファー,中央揃え,ミニマル,コンバージョン,サ"
+"インアップ,購読,参加,カード"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_product_catalog
@@ -5384,7 +5642,7 @@ msgstr "公開可"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Candy"
-msgstr ""
+msgstr "キャンディ"
 
 #. module: website
 #. odoo-javascript
@@ -5438,7 +5696,7 @@ msgstr "チームカード"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "Card Title"
 msgstr "カードタイトル"
 
@@ -5456,7 +5714,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
 msgid "Card layout"
-msgstr ""
+msgstr "カードレイアウト"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -5559,6 +5817,7 @@ msgstr "Cookie分類"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -5676,7 +5935,7 @@ msgstr "グラフ"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Chart - Text"
-msgstr ""
+msgstr "グラフ - テキスト"
 
 #. module: website
 #. odoo-javascript
@@ -5728,6 +5987,7 @@ msgstr "接続を確認してから再試行してください"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Checkbox"
 msgstr "チェックボックス"
@@ -5876,7 +6136,7 @@ msgstr "円形"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Citron"
-msgstr ""
+msgstr "シトロン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_manifesto
@@ -5908,7 +6168,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Clay"
-msgstr ""
+msgstr "クレイ"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_features
@@ -5993,13 +6253,12 @@ msgstr "弊社のサービスにより、お客様は3200万ドルのコスト�
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: code:addons/website/static/src/client_actions/website_preview/create_page_message.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 #: code:addons/website/static/src/components/views/theme_preview.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
@@ -6007,6 +6266,7 @@ msgstr "弊社のサービスにより、お客様は3200万ドルのコスト�
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 #: model_terms:ir.ui.view,arch_db:website.template_header_hamburger
 #: model_terms:ir.ui.view,arch_db:website.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:website.website_info
 msgid "Close"
 msgstr "閉じる"
 
@@ -6032,13 +6292,13 @@ msgstr "拡大表示"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Coast"
-msgstr ""
+msgstr "コースト"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Cobalt"
-msgstr ""
+msgstr "コバルト"
 
 #. module: website
 #. odoo-javascript
@@ -6122,6 +6382,11 @@ msgstr ""
 "ブロックをカスタマイズしていきましょう。"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Color preset #"
+msgstr "カラープリセット数"
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_copyright_option.xml:0
@@ -6130,6 +6395,18 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 msgid "Colors"
 msgstr "色"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_preview_dialog.xml:0
+msgid "Colors Preview"
+msgstr "カラープレビュー"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+msgid "Colors preview"
+msgstr "カラープレビュー"
 
 #. module: website
 #. odoo-javascript
@@ -6152,6 +6429,8 @@ msgid ""
 "Combine images and text to highlight key details, using color options to "
 "match the card to your design."
 msgstr ""
+"画像とテキストを組み合わせて要点を強調し、カラーオプションを使用してカードを"
+"デザインに合わせます。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -6461,7 +6740,7 @@ msgstr "続行"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_media_list
 msgid "Continue reading <i class=\"oi align-middle ms-1\" data-icon=\"east\"/>"
-msgstr ""
+msgstr "閲覧を続行 <i class=\"oi align-middle ms-1\" data-icon=\"east\"/>"
 
 #. module: website
 #. odoo-javascript
@@ -6481,20 +6760,20 @@ msgstr "コントローラページ"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 msgid "Controls the text's font weight. \"Auto\" inherits the parent value"
-msgstr ""
+msgstr "テキストのフォントの太さを制御します。「自動」は親の値を継承します"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid "Cookie Policy"
-msgstr "クッキーポリシー"
+msgstr "Cookieポリシー"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/footer_option.xml:0
 msgid "Cookie Policy Link"
-msgstr "クッキーポリシーリンク"
+msgstr "Cookieポリシーリンク"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_res_config_settings__cookie_policy_id
@@ -6505,7 +6784,7 @@ msgstr "Cookieポリシーページ"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "Cookie bar"
-msgstr "クッキーバー"
+msgstr "Cookieバー"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -6522,7 +6801,7 @@ msgstr "Cookie"
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_cookies_bar
 #: model:ir.model.fields,field_description:website.field_website__cookies_bar
 msgid "Cookies Bar"
-msgstr "クッキーバー"
+msgstr "Cookieバー"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
@@ -6546,22 +6825,22 @@ msgid ""
 "data about site traffic and site interaction so that we can offer\n"
 "                            better site experiences and tools in the future."
 msgstr ""
-"クッキーは、お客様が当社のサービスにアクセスする際に、当社のサーバーからお客"
-"様のコンピュータまたはデバイスに送信される小さなテキストです。\n"
+"Cookieは、お客様が当社のサービスにアクセスする際に、当社のサーバーからお客様"
+"のコンピュータまたはデバイスに送信される小さなテキストです。\n"
 "                            これらの情報は、お客様のブラウザに保存され、後で"
 "当社のサーバーに送信されます。\n"
-"　　　　　　　 クッキーがなければ、ウェブの利用はもっと苛立ちを覚える体験にな"
-"るでしょう。\n"
+"　　　　　　　 Cookieがなければ、ウェブの利用はもっと苛立ちを覚える体験になる"
+"でしょう。\n"
 "                           これらの情報は、当ウェブサイトでのお客様の活動をサ"
 "ポートするために使用されます。例えば、（再度ログインする必要がないように）お"
 "客様のセッションやショッピングカートなどです。\n"
 "                            <br/>\n"
-"                            クッキーは、当サイトでの過去・現在の活動 （訪問し"
-"たページ）や、言語・国に基づいてお客様の嗜好を理解し、より良いサービスを提供"
-"するのに役立ちます。\n"
+"                            Cookieは、当サイトでの過去・現在の活動 （訪問した"
+"ページ）や、言語・国に基づいてお客様の嗜好を理解し、より良いサービスを提供す"
+"るのに役立ちます。\n"
 "                            また、当社はサイトトラフィック・インタラクション"
 "について集計データを集積し、将来にむけてより良いサイト体験とツールをご提供す"
-"るためにもクッキーを利用します。"
+"るためにもCookieを利用します。"
 
 #. module: website
 #. odoo-javascript
@@ -6584,7 +6863,7 @@ msgstr "Copyright &amp;copy;"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Coral"
-msgstr ""
+msgstr "コーラル"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features_grid
@@ -6617,11 +6896,13 @@ msgstr "カウントダウン"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Countdown is over - Firework"
 msgstr "カウントダウンは完了しました - 花火"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__country_id
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_view_search
 msgid "Country"
@@ -6803,7 +7084,7 @@ msgstr "成長と長期的価値を推進するソリューションの創造。
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Crimson"
-msgstr ""
+msgstr "クリムゾン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_product_catalog
@@ -6832,7 +7113,7 @@ msgstr "カスタムコード"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option_plugin.js:0
 msgid "Custom Field"
 msgstr "カスタムフィールド"
@@ -6934,7 +7215,7 @@ msgstr "ショーをカスタマイズ"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Cyan"
-msgstr ""
+msgstr "シアン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -7007,14 +7288,13 @@ msgstr "データセット色"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_page_view_search
 msgid "Date"
 msgstr "日付"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Date & Time"
 msgstr "日時"
 
@@ -7037,7 +7317,7 @@ msgstr "デバッグ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Decimal Number"
 msgstr "小数"
 
@@ -7146,6 +7426,12 @@ msgid "Default radio"
 msgstr "デフォルトラジオ"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Default style, with a mix of rounded and sharp corners"
+msgstr "角丸とシャープな角を組み合わせたデフォルトスタイルです。"
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Default switch checkbox input"
 msgstr "デフォルトスイッチチェックボックス入力"
@@ -7153,8 +7439,8 @@ msgstr "デフォルトスイッチチェックボックス入力"
 #. module: website
 #. odoo-python
 #: code:addons/website/models/website.py:0
-msgid "Default website changed"
-msgstr "デフォルトのウェブサイトが変更されました"
+msgid "Default website changed to %(default_website_name)s."
+msgstr "デフォルトのウェブサイトが%(default_website_name)sに変更されました。"
 
 #. module: website
 #. odoo-javascript
@@ -7262,7 +7548,7 @@ msgstr "画像の説明を入力してください..."
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Describe your field here."
 msgstr "ここでフィールドを説明します。"
 
@@ -7354,7 +7640,7 @@ msgstr "企業向けに最適化"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_full
 msgid "Designed to make a difference"
-msgstr ""
+msgstr "違いをもたらすデザイン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner_categories
@@ -7452,7 +7738,6 @@ msgstr "消える"
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/page_properties.xml:0
 #: code:addons/website/static/src/components/edit_head_body_dialog/edit_head_body_dialog.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Discard"
 msgstr "破棄"
@@ -7498,7 +7783,7 @@ msgstr "詳細をご覧下さい"
 #: model_terms:ir.ui.view,arch_db:website.s_card_offset
 #: model_terms:ir.ui.view,arch_db:website.s_intro_spotlight
 msgid "Discover Now"
-msgstr ""
+msgstr "今すぐ見る"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_showcase_square
@@ -7523,7 +7808,7 @@ msgstr "詳細をご覧ください"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_media_list
 msgid "Discover more <i class=\"oi align-middle ms-1\" data-icon=\"east\"/>"
-msgstr ""
+msgstr "さらに詳しく <i class=\"oi align-middle ms-1\" data-icon=\"east\"/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_chart_text
@@ -7606,6 +7891,10 @@ msgid ""
 "                        <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/"
 "><br/><br/><br/><br/><br/>"
 msgstr ""
+"環境に配慮した素材と耐久性に優れた構造で、末永く愛される心地よさと自然の美し"
+"さ、そしてぬくもりをお部屋にお届けする家具をご紹介します。\n"
+"                        <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/"
+"><br/><br/><br/><br/><br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
@@ -7616,6 +7905,8 @@ msgstr "あなたに最適な価格を見つけましょう。"
 #: model_terms:ir.ui.view,arch_db:website.s_banner_glow
 msgid "Discover what makes our story unique and see how it all comes together."
 msgstr ""
+"私たちが大切にしている想いと、そのすべてがひとつにつながる物語をご覧くださ"
+"い。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -7765,7 +8056,7 @@ msgstr "表示名"
 #: model:ir.model.fields,help:website.field_res_config_settings__website_cookies_bar
 #: model:ir.model.fields,help:website.field_website__cookies_bar
 msgid "Display a customizable cookies bar on your website."
-msgstr "ウェブサイトにカスタマイズ可能なクッキーバーを表示します。"
+msgstr "ウェブサイトにカスタマイズ可能なCookieバーを表示します。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -7773,8 +8064,8 @@ msgid ""
 "Display a customizable cookies bar on your website. Please ensure your site "
 "is GDPR-compliant (e.g. Google Fonts usage)."
 msgstr ""
-"ウェブサイトにカスタマイズ可能なクッキーバーを表示します。サイトがGDPRに準拠"
-"していることをご確認ください（Google Fontsの使用など）。"
+"ウェブサイトにカスタマイズ可能なCookieバーを表示します。サイトがGDPRに準拠し"
+"ていることをご確認ください（Google Fontsの使用など）。"
 
 #. module: website
 #. odoo-python
@@ -7937,9 +8228,15 @@ msgid "Doughnut"
 msgstr "ドーナツ"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/popup_option_plugin.js:0
+msgid "Drag blocks here"
+msgstr "ここにブロックをドラッグ"
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_dropzone
 msgid "Drag blocks into this mega menu"
-msgstr ""
+msgstr "このメガメニューにブロックをドラッグ"
 
 #. module: website
 #. odoo-javascript
@@ -7987,7 +8284,7 @@ msgstr "ドロップダウンメニュー"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
 msgid "Dropzone"
-msgstr ""
+msgstr "ドロップゾーン"
 
 #. module: website
 #. odoo-javascript
@@ -8025,6 +8322,7 @@ msgstr "ブロックを複製してステップを追加します。"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Duration"
 msgstr "期間"
 
@@ -8074,6 +8372,8 @@ msgid ""
 "Each milestone marks progress and shows how the journey has evolved over "
 "time."
 msgstr ""
+"各マイルストンは進捗の証であり、これまでの歩みがどのように進化してきたかを示"
+"しています。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_faq_horizontal
@@ -8207,6 +8507,9 @@ msgid ""
 "and links to guide visitors. Fine-tune spacing and alignment, and preview "
 "each change on phones, tablets, and desktops before publishing."
 msgstr ""
+"見出しや段落を<b>ページ上で直接</b>編集し、訪問者を案内するボタンやリンクを追"
+"加します。余白や配置を微調整し、公開前にスマートフォン、タブレット、デスク"
+"トップで変更内容をプレビューできます。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.publish_management
@@ -8216,7 +8519,7 @@ msgstr "バックエンドで編集"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
 msgid "Edit llms.txt"
-msgstr ""
+msgstr "llms.txtを編集"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -8275,7 +8578,7 @@ msgstr "action_server_id又はfilter_idを提供する必要があります。"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Electric"
-msgstr ""
+msgstr "電気"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -8309,6 +8612,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__email
 #: model_terms:ir.ui.view,arch_db:website.s_share
@@ -8336,13 +8640,13 @@ msgstr "埋め込みコード"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Ember"
-msgstr ""
+msgstr "エンバー"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Emerald"
-msgstr ""
+msgstr "エメラルド"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_company_team_detail
@@ -8411,9 +8715,15 @@ msgstr "有効にすると、スライドがクリックできるようになり
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "End Value"
+msgstr "終了値"
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "End date"
-msgstr ""
+msgstr "終了日"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_showcase
@@ -8521,13 +8831,13 @@ msgstr "メールのローカルパートを入力"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth date"
 msgstr "生年月日を入力してください"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth year"
 msgstr "生年を入力してください"
 
@@ -8610,7 +8920,7 @@ msgstr ""
 #. module: website
 #: model:ir.module.module,summary:base.module_website
 msgid "Enterprise website builder"
-msgstr ""
+msgstr "企業版ウェブサイトビルダー"
 
 #. module: website
 #. odoo-javascript
@@ -8627,7 +8937,7 @@ msgstr "同サイズ"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Error"
 msgstr "エラー"
 
@@ -8642,13 +8952,13 @@ msgstr "エラーメッセージ"
 #. odoo-python
 #: code:addons/website/controllers/main.py:0
 msgid "Error Page %s"
-msgstr ""
+msgstr "エラーページ %s"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/interactions/http_error_demo_card.edit.xml:0
 msgid "Error message:"
-msgstr ""
+msgstr "エラーメッセージ："
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_pricelist_cafe
@@ -8695,6 +9005,8 @@ msgid ""
 "pieces we handpicked and put front and center, each one chosen to capture "
 "attention and spark a little curiosity."
 msgstr ""
+"素敵なストーリーには、主役になる瞬間がふさわしいもの。思わず目を留め、好奇心"
+"をかき立てられる厳選アイテムをピックアップしました。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_sidegrid
@@ -8739,7 +9051,7 @@ msgstr "デザイン優秀賞"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Existing fields"
 msgstr "既存のフィールド"
 
@@ -8766,7 +9078,7 @@ msgstr "あらゆるやり取りにおいて、イノベーションの未来を
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_intro_spotlight
 msgid "Experience the real innovation"
-msgstr ""
+msgstr "真のイノベーションを体験"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_picture
@@ -8824,7 +9136,7 @@ msgstr "探索"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_color_blocks_2
 msgid "Explore More"
-msgstr ""
+msgstr "さらに詳しく"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner_categories
@@ -8878,7 +9190,7 @@ msgstr "当社の主要な<br/> 統計データ"
 #: model_terms:ir.ui.view,arch_db:website.s_discovery
 #: model_terms:ir.ui.view,arch_db:website.s_empowerment
 msgid "Explore <i class=\"oi\" data-icon=\"east\" role=\"img\"/>"
-msgstr ""
+msgstr "詳しく見る <i class=\"oi\" data-icon=\"east\" role=\"img\"/>"
 
 #. module: website
 #: model:ir.model.fields.selection,name:website.selection__theme_ir_ui_view__mode__extension
@@ -8892,6 +9204,12 @@ msgstr "拡張表示"
 #: model:ir.model.fields,field_description:website.field_website_page__xml_id
 msgid "External ID"
 msgstr "外部ID"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "External ID can not be loaded: %(error)s (website: %(website_id)s)"
+msgstr "外部IDをロードできません: %(error)s (ウェブサイト: %(website_id)s)"
 
 #. module: website
 #. odoo-javascript
@@ -8946,7 +9264,7 @@ msgstr "FAQブロック"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "FAQ Centered"
-msgstr ""
+msgstr "FAQ 中央揃え"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -9123,7 +9441,7 @@ msgstr "ファイル '%s' はフォントとして認識されません"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "File Upload"
 msgstr "ファイルアップロード"
 
@@ -9289,15 +9607,15 @@ msgstr "プロジェクト １"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
-msgid "Fit content"
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
+msgid "Fit Content"
 msgstr "コンテンツに合わせる"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
-msgid "Fit text"
-msgstr "テキストに合わせる"
+#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
+msgid "Fit content"
+msgstr "コンテンツに合わせる"
 
 #. module: website
 #. odoo-javascript
@@ -9442,7 +9760,7 @@ msgstr "フッタ表示"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Forest"
-msgstr ""
+msgstr "フォレスト"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -9627,7 +9945,7 @@ msgstr "フル"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Full Screen"
 msgstr "全画面表示"
 
@@ -10064,7 +10382,7 @@ msgstr "HTTPルーティング"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Half Screen"
 msgstr "画面半分"
 
@@ -10081,7 +10399,7 @@ msgstr "手作りの喜び:すべて手作り、あなたのためだけに。"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Happy Odoo Anniversary!"
 msgstr "Odoo記念日おめでとう!"
 
@@ -10292,8 +10610,7 @@ msgstr "効率的な翻訳に役立つビジュアル:"
 msgid ""
 "Here is an overview of the cookies that may be stored on your device when "
 "you visit our website:"
-msgstr ""
-"私たちのサイトにアクセス時、あなたの装置に保存できるクッキーの概要です:"
+msgstr "私たちのサイトにアクセス時、あなたの装置に保存できるCookieの概要です:"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -10337,6 +10654,7 @@ msgstr "次のものに非表示:"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/progress_bar_option.xml:0
 msgid "Hide"
@@ -10617,10 +10935,16 @@ msgstr "ハイブリッド"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "I agree"
 msgstr "同意"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "I agree to the"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -10740,7 +11064,7 @@ msgstr "アイコン一覧"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/icon_list_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Icons"
 msgstr "アイコン"
 
@@ -11066,7 +11390,7 @@ msgstr "メニュー内"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "In the meantime we invite you to visit our"
 msgstr "それまでの間、ぜひご覧ください："
 
@@ -12113,6 +12437,8 @@ msgid "Language from the website when visitor has been created"
 msgstr "訪問者が作成される時のサイトの言語"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__language_ids
 #: model:ir.model.fields,field_description:website.field_website__language_ids
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -12257,7 +12583,7 @@ msgstr "最後のページビュー日付"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 msgid "Latest Feature"
 msgstr "最新機能"
@@ -12350,6 +12676,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -12438,6 +12765,7 @@ msgstr "図書館"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/searchbar_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -12616,9 +12944,9 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/builder_urlpicker.js:0
 #: code:addons/website/static/src/components/dialog/add_page_dialog.js:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 #: code:addons/website/static/src/js/editor/html_editor.js:0
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
-#: code:addons/website/static/src/xml/website.background.video.xml:0
 msgid "Loading..."
 msgstr "読込中..."
 
@@ -12651,7 +12979,7 @@ msgstr "ロゴ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Long Text"
 msgstr "長いテキスト"
 
@@ -13069,7 +13397,7 @@ msgstr ""
 #. module: website
 #: model:ir.model,name:website.model_base_partner_merge_automatic_wizard
 msgid "Merge Partner Wizard"
-msgstr "パートナーをマージするウィザード"
+msgstr "取引先統合ウィザード"
 
 #. module: website
 #. odoo-javascript
@@ -13458,7 +13786,7 @@ msgstr "マルチウェブサイト"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Multiple Checkboxes"
 msgstr "マルチチェックボクス"
 
@@ -13692,13 +14020,13 @@ msgstr "次へ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 msgid "Next Feature"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -13724,7 +14052,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model:res.groups.privilege,placeholder:website.res_groups_privilege_website
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "No"
@@ -13774,7 +14102,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "No matching record!"
 msgstr "一致するレコードがありません。"
 
@@ -13903,8 +14231,8 @@ msgid ""
 "Note that some third-party services may install additional cookies on your "
 "browser in order to identify you."
 msgstr ""
-"一部の第三者サービスは本人認証のため、あなたのブラウザーに追加クッキーをイン"
-"ストールすることがありますのでご了承ください。"
+"一部の第三者サービスは本人認証のため、あなたのブラウザーに追加Cookieをインス"
+"トールすることがありますのでご了承ください。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.website_menus_form_view
@@ -13933,6 +14261,19 @@ msgstr ""
 "してください。"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_info
+msgid ""
+"Note: To view the website information, enable it from the Style tab in edit "
+"mode."
+msgstr ""
+
+#. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__notes
+#: model:ir.model.fields,field_description:website.field_website_page__notes
+msgid "Notes"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
@@ -13941,7 +14282,7 @@ msgstr "何もしない"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Number"
 msgstr "番号"
 
@@ -14340,9 +14681,9 @@ msgstr "閲覧のみ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Only allow essential cookies"
-msgstr "必須クッキーのみを許可"
+msgstr "必須Cookieのみを許可"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website_controller_page__mode
@@ -14367,13 +14708,13 @@ msgstr ""
 "検索され、\n"
 "   当該ビューのモデルから継承するすべてのビューが適用されます (inherit_id経"
 "由)\n"
-"* プライマリの場合、最も近い主要ビューは完全に解決され (異なる\n"
+"* メインの場合、最も近い主要ビューは完全に解決され (異なる\n"
 "   モデルを使用している場合でも)、そして当該ビューの継承仕様 (<xpath/>) が \n"
 "   適用されて当該ビューの実際アーチとして結果が使用されます。\n"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "Only essentials"
 msgstr "必須のみ"
@@ -14617,7 +14958,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/interactions/cookies/cookies_bar.js:0
 msgid "Our cookies bar was blocked by your browser or an extension."
-msgstr "ブラウザまたは拡張機能により、当社のクッキーバーがブロックされました。"
+msgstr "ブラウザまたは拡張機能により、当社のCookieバーがブロックされました。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cards_soft
@@ -14791,7 +15132,7 @@ msgstr "私たちのチーム"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Our team will message you back as soon as possible."
 msgstr "近いうちにお返信します。"
 
@@ -14833,6 +15174,12 @@ msgstr "アウト"
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Outline"
 msgstr "アウトライン"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Outlined"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -15169,7 +15516,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/carousel/carousel_slider.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -15335,7 +15682,7 @@ msgstr "いずれか1つのオプションを選択してください"
 #. odoo-javascript
 #: code:addons/website/static/src/snippets/s_website_form/form.js:0
 msgid "Please fill in the form correctly."
-msgstr "正しくフォームにご記入してください。"
+msgstr "フォームに正しく入力してください。"
 
 #. module: website
 #. odoo-javascript
@@ -15404,6 +15751,7 @@ msgstr "ポートフォリオ"
 #: code:addons/website/static/src/builder/plugins/image/grid_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/table_of_content_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/whatsapp_option.xml:0
@@ -15519,7 +15867,7 @@ msgstr "前のビューアーキテクチャ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -15561,8 +15909,9 @@ msgstr "料金プラン"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Primary"
-msgstr "プライマリ"
+msgstr "メイン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_achievements_list
@@ -15573,13 +15922,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 msgid "Primary Buttons"
-msgstr "プライマリボタン"
+msgstr "メインボタン"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_button_option.xml:0
 msgid "Primary Style"
-msgstr "プライマリスタイル"
+msgstr "メインスタイル"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -15727,12 +16076,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
 msgid "Promotions"
 msgstr "プロモーション"
-
-#. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/xml/website.xml:0
-msgid "Prompt Dialog"
-msgstr "プロンプトダイアログ"
 
 #. module: website
 #: model:ir.ui.menu,name:website.menu_page_properties
@@ -15958,7 +16301,7 @@ msgstr "ラジオボタンリスト"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Radio Buttons"
 msgstr "ラジオボタン"
 
@@ -16100,6 +16443,7 @@ msgstr "ルートリストを更新"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/content_width_option.xml:0
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/base_visibility_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_option.xml:0
@@ -16156,8 +16500,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
 "Remember information about the preferred look or behavior of the website, "
-"such as your preferred language or region."
-msgstr "言語や地区など、サイトのお好みの外観や挙動について情報を保存します。"
+"such as your preferred language, region or timezone."
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -16393,7 +16737,7 @@ msgstr "リソース"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Respecting your privacy is our priority."
 msgstr "お客様の個人情報保護は、当社の最優先事項です。"
 
@@ -16495,6 +16839,7 @@ msgstr "リライト"
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -16597,7 +16942,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Rounded"
 msgstr "丸い"
 
@@ -16707,7 +17052,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_countdown
 msgid "Sale begins in:"
 msgstr ""
@@ -16892,6 +17237,7 @@ msgstr ""
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search"
@@ -16954,6 +17300,7 @@ msgid "Search within"
 msgstr "次の範囲内で検索:"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search..."
 msgstr ""
@@ -17009,14 +17356,15 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Secondary"
-msgstr "セカンダリ"
+msgstr "サブ"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 msgid "Secondary Buttons"
-msgstr "セカンダリボタン"
+msgstr "サブボタン"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_achievements_list
@@ -17027,7 +17375,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_button_option.xml:0
 msgid "Secondary Style"
-msgstr "セカンダリスタイル"
+msgstr "サブスタイル"
 
 #. module: website
 #. odoo-javascript
@@ -17133,7 +17481,7 @@ msgstr "ブロックを選択して削除すると、いくつかの手順を省
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Select your birth date"
 msgstr "生年月日を選択してください"
 
@@ -17144,7 +17492,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Selection"
 msgstr "選択"
 
@@ -17209,7 +17557,7 @@ msgstr "SEO名"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Separate email addresses with a comma."
 msgstr "コンマでメールアドレスを区切ります。"
 
@@ -17350,6 +17698,12 @@ msgstr "形画像"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Shape of the corners of the icons used across the website"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/snippets_powerbox_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_share
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17373,7 +17727,7 @@ msgstr "共有リンク認証"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Sharp"
 msgstr ""
 
@@ -17916,6 +18270,12 @@ msgstr ""
 "トッピング。"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Softer shape, with fully rounded corners"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
 msgid "Software Delivery"
 msgstr ""
@@ -18096,7 +18456,14 @@ msgstr "標準"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start / End"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Start After"
 msgstr "次の時間後に開始:"
 
@@ -18116,6 +18483,12 @@ msgstr "今すぐ開始"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner
 msgid "Start Now <span class=\"oi ms-2\" data-icon=\"keyboard_arrow_right\"/>"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start Value"
 msgstr ""
 
 #. module: website
@@ -18271,7 +18644,6 @@ msgstr "構成"
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/language_selector_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/navtabs_style_option.xml:0
@@ -18314,9 +18686,9 @@ msgstr "控えめ"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Success"
 msgstr "成功"
 
@@ -18520,12 +18892,19 @@ msgid "Teas"
 msgstr "お茶"
 
 #. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
+#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
+msgid "Technical Usage"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid "Technical name:"
 msgstr "技術名称:"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Telephone"
 msgstr "電話"
@@ -18560,6 +18939,18 @@ msgstr "テンプレートID: %s"
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Template fallback"
 msgstr "テンプレートフォールバック"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "Template not found: '%(error)s' (website: %(website_id)s)"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "Terms & Conditions"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.new_page_template_utility_1_s_title_split
@@ -18602,6 +18993,7 @@ msgstr "Googleサーチコンソールでrobots.txtをテスト"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/highlight/highlight_picker.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
@@ -18669,6 +19061,11 @@ msgid "Text Highlight"
 msgstr "テキストハイライト"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Text Input"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/media_list_item_option.xml:0
 msgid "Text Position"
@@ -18691,7 +19088,7 @@ msgstr "ありがとうございます!"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Thank you for your feedback!"
 msgstr "ご意見頂きありがとうございます！"
 
@@ -18825,15 +19222,9 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "The form has been sent successfully."
 msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/controllers/form.py:0
-msgid "The form's specified model does not exist"
-msgstr "フォームの特定モデルは存在しません"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_ir_actions_server__website_url
@@ -18955,22 +19346,6 @@ msgstr "URLで使用可能なページ名"
 #. module: website
 #. odoo-python
 #: code:addons/website/models/website.py:0
-msgid "The new default website is %(default_website_name)s."
-msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
-msgid ""
-"The new default website is %(default_website_name)s. The following default "
-"settings were copied from the old default website to the new one: %"
-"(transferred_settings)s. Note that these settings are still present on the "
-"old default website."
-msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
 msgid "The provided website domain is not a valid URL."
 msgstr "入力されたウェブサイトのドメインは有効な URL ではありません。"
 
@@ -19010,12 +19385,12 @@ msgstr "チーム"
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
 "The website will not work properly if you reject or discard those cookies."
-msgstr "クッキーを拒否・破棄すると、サイトは正しく作動できません。"
+msgstr "Cookieを拒否・破棄すると、サイトは正しく作動できません。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid "The website will still work if you reject or discard those cookies."
-msgstr "クッキーを拒否・破棄する場合でも、サイトは正しく作動できます。"
+msgstr "Cookieを拒否・破棄する場合でも、サイトは正しく作動できます。"
 
 #. module: website
 #. odoo-javascript
@@ -19249,6 +19624,13 @@ msgid "This font is missing font weight"
 msgstr ""
 
 #. module: website
+#. odoo-python
+#: code:addons/website/controllers/form.py:0
+msgid ""
+"This form cannot be submitted. Please contact the website administrator."
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "This is a \""
 msgstr "リンク付の「"
@@ -19284,6 +19666,11 @@ msgid ""
 msgstr ""
 "これは、追加コンテンツへの自然な導線として、下にサポートテキストを配置した幅"
 "広のカードです。このコンテンツは少し長めです。"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "This is how text and"
+msgstr ""
 
 #. module: website
 #: model:ir.ui.view,website_meta_description:website.contactus
@@ -19402,8 +19789,8 @@ msgid ""
 "Those services will be blocked on your website for users until they accept "
 "optional cookies."
 msgstr ""
-"これらのサービスは、ユーザがオプションのクッキーを受け入れるまで、あなたの"
-"ウェブサイトでブロックされます。"
+"これらのサービスは、ユーザがオプションのCookieを受け入れるまで、あなたのウェ"
+"ブサイトでブロックされます。"
 
 #. module: website
 #. odoo-javascript
@@ -19538,6 +19925,7 @@ msgstr "ヒント: ロイヤリティフリーの写真を使用しましょう"
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Title"
 msgstr "タイトル"
 
@@ -19553,6 +19941,7 @@ msgstr "タイトル - 画像"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/social_media_option.xml:0
 msgid "Title Position"
@@ -19614,7 +20003,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_warning.xml:0
+#: code:addons/website/static/src/interactions/cookies/cookies_warning.xml:0
 msgid "To see the interactive content, you need to accept optional cookies."
 msgstr ""
 
@@ -19676,6 +20065,7 @@ msgstr "ツールチップ"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_option.xml:0
@@ -20026,6 +20416,24 @@ msgstr "リライトURL先:"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Campaign"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Medium"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Source"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 msgid "Ultrawide - 21/9"
 msgstr "ウルトラワイド - (21:9)"
@@ -20062,8 +20470,8 @@ msgstr ""
 "把握します。\n"
 "                                                詳しくは、 <a "
 "class=\"o_translate_inline\" href=\"https://support.google.com/analytics/"
-"answer/11397207?hl=en\">アナリティクスのクッキーとプライバシーに関する情報を"
-"ご覧ください。</a>"
+"answer/11397207?hl=en\">アナリティクスのCookieとプライバシーに関する情報をご"
+"覧ください。</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quadrant
@@ -20163,6 +20571,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_theme_ir_attachment__url
 #: model:ir.model.fields,field_description:website.field_theme_website_menu__url
@@ -20340,10 +20749,12 @@ msgid ""
 "relevant ads when you visit other websites that display ads or to improve "
 "reporting on ad campaign performance."
 msgstr ""
-"広告をもっとユーザに魅力的になって、及び出版業者や広告業者にとってもっと価値"
-"であるになるために使われてます。例えば、広告を表示する他のサイトに訪問する時"
-"に関連のある広告を提供したり、又は広告キャンペーンパフォーマンスのレポーティ"
-"ングを改善したりします。"
+"ユーザにとってより魅力的な広告にし、パブリッシャーや広告主にとってより価値の"
+"あるものにするために使用されます。たとえば、広告が表示される他のウェブサイト"
+"にアクセスした際に\n"
+"                                                関連性の高い広告を提供したり"
+"、広告キャンペーンのパフォーマンスに関するレポートを改善したりするために利用"
+"されます。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.footer_custom
@@ -20436,7 +20847,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Verify"
 msgstr ""
 
@@ -20530,12 +20941,6 @@ msgid "View inheritance mode"
 msgstr "ビュー継承モード"
 
 #. module: website
-#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
-#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
-msgid "View's Technical Usage"
-msgstr ""
-
-#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor.js:0
 msgid "Views and Assets bundles"
@@ -20560,13 +20965,14 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_ir_ui_view__visibility
 #: model:ir.model.fields,field_description:website.field_website_controller_page__visibility
 #: model:ir.model.fields,field_description:website.field_website_page__visibility
 #: model:ir.model.fields,field_description:website.field_website_page_properties__visibility
 msgid "Visibility"
-msgstr "可視性"
+msgstr "公開範囲"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_ir_ui_view__visibility_password
@@ -20648,7 +21054,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Visit our Facebook page to know if you are one of the lucky winners."
 msgstr "Facebookページで当たったかどうかを確認しましょう。"
 
@@ -20990,8 +21396,8 @@ msgid ""
 "We may not be able to provide the best service to you if you reject those "
 "cookies, but the website will work."
 msgstr ""
-"クッキーを拒否した場合は、最適なサービスを提供することはできない場合がありま"
-"すが、サイトは使用できます。"
+"Cookieを拒否した場合は、最適なサービスを提供することはできない場合があります"
+"が、サイトは使用できます。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_accordion
@@ -21111,7 +21517,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid ""
 "We use cookies to provide improved experience on this website. You can learn "
 "more about our cookies and how we use them in our"
@@ -21119,9 +21525,9 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "We use cookies to provide you a better user experience on this website."
-msgstr "私たちはクッキーを使って、より良いユーザ体験をご提供いたします。"
+msgstr "私たちはCookieを使って、より良いユーザ体験をご提供いたします。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -21279,7 +21685,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_logo
 #: model:ir.model.fields,field_description:website.field_website__logo
 msgid "Website Logo"
@@ -21774,7 +22180,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "Yes"
 msgstr ""
@@ -21822,9 +22228,9 @@ msgid ""
 "                            Each browser is a little different, so look at "
 "your browser's Help menu to learn the correct way to modify your cookies."
 msgstr ""
-"クッキーを送信する度に警告を受けるか、すべてのクッキーを無効するのを選択でき"
-"ます。各ブラウザが少しずつ違いますので、お使いのブラウザのヘルプメニューを確"
-"認して、正確にクッキーを変更してください。"
+"Cookieを送信する度に警告を受けるか、すべてのCookieを無効するのを選択できま"
+"す。各ブラウザが少しずつ違いますので、お使いのブラウザのヘルプメニューを確認"
+"して、正確にCookieを変更してください。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features_grid
@@ -21931,6 +22337,13 @@ msgid "You don't have the necessary access rights to access this dashboard."
 msgstr ""
 
 #. module: website
+#. odoo-python
+#: code:addons/website/models/website.py:0
+msgid ""
+"You don't have the necessary access rights to use the website configurator."
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 msgid ""
@@ -21955,12 +22368,12 @@ msgid ""
 "                                                The website will still work "
 "if you reject or discard those cookies."
 msgstr ""
-"サードパーティによるクッキーの使用を拒否するには、<a "
+"サードパーティによるCookieの使用を拒否するには、<a "
 "class=\"o_translate_inline\" href=\"https://optout.networkadvertising.org/?"
 "c=1\" rel=\"nofollow\">Network Advertising Initiative opt-out page</a>のオプ"
 "トアウトページにアクセスしてください。 \n"
-"                                                これらのクッキーを拒否または"
-"削除しても、ウェブサイトは引き続き正常に動作します。"
+"                                                これらのCookieを拒否または削"
+"除しても、ウェブサイトは引き続き正常に動作します。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_searchbar
@@ -22089,8 +22502,8 @@ msgid ""
 "Your experience may be degraded if you discard those cookies, but the "
 "website will still work."
 msgstr ""
-"クッキーを破棄する場合は、サイトは依然使用できますが、最適な体験は提供されま"
-"せん。"
+"Cookieを破棄する場合は、サイトは依然使用できますが、最適な体験は提供されませ"
+"ん。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cover
@@ -22328,7 +22741,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -22754,8 +23167,10 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "frontend_lang (Odoo)"
-msgstr "frontend_lang (Odoo)"
+msgid ""
+"frontend_lang (Odoo)<br/>\n"
+"                                            tz (Odoo)"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -23124,6 +23539,11 @@ msgid "link"
 msgstr "発生しました"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "links"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid ""
 "logos, brands, clients, partners, sponsors, customers, trust, social proof, "
@@ -23413,12 +23833,6 @@ msgid "rows"
 msgstr "行"
 
 #. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "scope.data.label"
-msgstr ""
-
-#. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid ""
 "scrolling, depth, effect, backgrounds, layer, visual, movement, parallax"
@@ -23465,7 +23879,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -23598,12 +24012,6 @@ msgstr "このページ"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "this.state.type === 'xml' ? resource.name : resource.label"
-msgstr ""
-
-#. module: website
-#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
 msgid "to"
 msgstr "終了位置："
@@ -23615,10 +24023,15 @@ msgstr "URLは一意である必要があります"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_id
 msgid "website"
 msgstr "ウェブサイト"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "will look with this color preset."
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -23702,6 +24115,33 @@ msgstr "✽  ピザ"
 #: model_terms:ir.ui.view,arch_db:website.s_key_benefits
 msgid "✽  What We Offer"
 msgstr "✽  当社が提供するもの"
+
+#~ msgid "%(error)s (website: %(website_id)s)"
+#~ msgstr "%(error)s (ウェブサイト: %(website_id)s)"
+
+#~ msgid "The form's specified model does not exist"
+#~ msgstr "フォームの特定モデルは存在しません"
+
+#~ msgid "Default website changed"
+#~ msgstr "デフォルトのウェブサイトが変更されました"
+
+#~ msgid "Arrow Position"
+#~ msgstr "矢印の位置"
+
+#~ msgid "Fit text"
+#~ msgstr "テキストに合わせる"
+
+#~ msgid "Prompt Dialog"
+#~ msgstr "プロンプトダイアログ"
+
+#~ msgid ""
+#~ "Remember information about the preferred look or behavior of the website, "
+#~ "such as your preferred language or region."
+#~ msgstr ""
+#~ "言語や地区など、サイトのお好みの外観や挙動について情報を保存します。"
+
+#~ msgid "frontend_lang (Odoo)"
+#~ msgstr "frontend_lang (Odoo)"
 
 #~ msgid "+ New"
 #~ msgstr "+ 新規"

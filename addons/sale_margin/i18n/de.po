@@ -11,10 +11,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~14.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:43+0000\n"
-"PO-Revision-Date: 2026-09-09 13:55+0000\n"
+"POT-Creation-Date: 2026-11-27 18:24+0000\n"
+"PO-Revision-Date: 2026-10-16 08:33+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
-"Language-Team: German <https://translate.odoo.com/projects/odoo-master/"
+"Language-Team: German <https://translate.odoo.com/projects/odoo-20/"
 "sale_margin/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -33,6 +33,13 @@ msgid ""
 "This gives the profitability by calculating the difference between the Unit\n"
 "Price and Cost Price.\n"
 msgstr ""
+"\n"
+"Dieses Modul fügt dem Verkaufsauftrag die Gewinnmarge hinzu\n"
+"======================================================\n"
+"\n"
+"Dies gibt die Rentabilität durch die Berechnung der Differenz zwischen dem "
+"Verkaufspreis\n"
+"und Herstellungspreis an.\n"
 
 #. module: sale_margin
 #: model_terms:ir.ui.view,arch_db:sale_margin.sale_report_projected_margins_list
@@ -89,6 +96,18 @@ msgid "Invoiced Qty"
 msgstr "Abgerechnete Menge"
 
 #. module: sale_margin
+#. odoo-javascript
+#: code:addons/sale_margin/static/src/js/labeled_field_short_labels.js:0
+msgid "M%:"
+msgstr "M%:"
+
+#. module: sale_margin
+#. odoo-javascript
+#: code:addons/sale_margin/static/src/js/labeled_field_short_labels.js:0
+msgid "M:"
+msgstr "M:"
+
+#. module: sale_margin
 #: model:ir.model.fields,field_description:sale_margin.field_sale_order__margin
 #: model:ir.model.fields,field_description:sale_margin.field_sale_order_line__margin
 #: model:ir.model.fields,field_description:sale_margin.field_sale_report__margin
@@ -111,7 +130,7 @@ msgstr "Marge (%)"
 #. module: sale_margin
 #: model:ir.module.module,shortdesc:base.module_sale_margin
 msgid "Margins in Sales Orders"
-msgstr ""
+msgstr "Margen in Verkaufsaufträgen"
 
 #. module: sale_margin
 #: model_terms:ir.actions.act_window,help:sale_margin.action_order_report_projected_margins
@@ -212,3 +231,9 @@ msgstr "Insgesamt verkaufte Menge"
 #: model:ir.model.fields,field_description:sale_margin.field_sale_order_template_line__purchase_price
 msgid "Unit Cost"
 msgstr "Einzelkosten"
+
+#. module: sale_margin
+#. odoo-python
+#: code:addons/sale_margin/models/sale_order_line.py:0
+msgid "You cannot change the margin of a line with a 100% discount."
+msgstr ""

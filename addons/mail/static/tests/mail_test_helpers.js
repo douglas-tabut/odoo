@@ -82,6 +82,9 @@ import { MailMessageLinkPreview } from "./mock_server/mock_models/mail_message_l
 import { MailMessageReaction } from "./mock_server/mock_models/mail_message_reaction";
 import { MailMessageSubtype } from "./mock_server/mock_models/mail_message_subtype";
 import { MailNotification } from "./mock_server/mock_models/mail_notification";
+import { MailPoll } from "./mock_server/mock_models/mail_poll";
+import { MailPollOption } from "./mock_server/mock_models/mail_poll_option";
+import { MailPollVote } from "./mock_server/mock_models/mail_poll_vote";
 import { MailPushDevice } from "./mock_server/mock_models/mail_push_device";
 import { MailScheduledMessage } from "./mock_server/mock_models/mail_scheduled_message";
 import { MailTemplate } from "./mock_server/mock_models/mail_template";
@@ -99,6 +102,15 @@ import { Store } from "./mock_server/store";
 export * from "./mail_test_helpers_contains";
 
 const { AudioContext } = window;
+
+/**
+ * Audio context that processes audio without rendering it to any output device.
+ */
+class SilentAudioContext extends AudioContext {
+    constructor(options) {
+        super({ ...options, sinkId: { type: "none" } });
+    }
+}
 
 before(prepareRegistriesWithCleanup);
 export const registryNamesToCloneWithCleanup = [];
@@ -167,6 +179,9 @@ export const mailModels = {
     MailMessageReaction,
     MailMessageSubtype,
     MailNotification,
+    MailPoll,
+    MailPollOption,
+    MailPollVote,
     MailPushDevice,
     MailScheduledMessage,
     MailTemplate,
@@ -382,6 +397,7 @@ export async function start(options) {
         },
     });
     serverState.serverVersion = options?.serverVersion ?? [99, 9]; // so local storage entries upgrade to latest version. HOOT sets 1.0 otherwise, ignoring all upgrades...
+    preventActualMediaUsage();
     if (!MockServer.current) {
         await startServer();
     }
@@ -514,7 +530,7 @@ export async function patchUiSize({ height, size, width }) {
 }
 
 function createAudioStream() {
-    const ctx = new AudioContext();
+    const ctx = new SilentAudioContext();
     const dest = ctx.createMediaStreamDestination();
     after(() => {
         closeStream(dest.stream);
@@ -535,9 +551,14 @@ export function createVideoStream() {
 /**
  * Mocks the browser's `navigator.mediaDevices.getUserMedia` and `navigator.mediaDevices.getDisplayMedia`
  * Also mocks the permissions API to return "granted" for camera and microphone permissions by default.
+ *
+ * @param {{ holdUserMedia?: boolean }} [options] keep each `getUserMedia` request pending until
+ *   the test resolves it; the held requests are returned instead of the streams
  */
-export function mockGetMedia() {
+export function mockGetMedia({ holdUserMedia = false } = {}) {
     const streams = [];
+    /** @type {{ audio: Object[], video: Object[] }} */
+    const requests = { audio: [], video: [] };
     // Mock permissions API to return "granted" by default.
     patch(navigator.permissions, {
         async query() {
@@ -551,15 +572,15 @@ export function mockGetMedia() {
     });
     patch(navigator.mediaDevices, {
         getUserMedia(constraints) {
-            if (constraints.audio) {
-                const audioStream = createAudioStream();
-                streams.push(audioStream);
-                return audioStream;
-            } else {
-                const videoStream = createVideoStream();
-                streams.push(videoStream);
-                return videoStream;
+            const kind = constraints.audio ? "audio" : "video";
+            const stream = kind === "audio" ? createAudioStream() : createVideoStream();
+            streams.push(stream);
+            if (!holdUserMedia) {
+                return stream;
             }
+            const request = { ...Promise.withResolvers(), stream };
+            requests[kind].push(request);
+            return request.promise.then(() => stream);
         },
         getDisplayMedia: () => {
             const videoStream = createVideoStream();
@@ -567,7 +588,7 @@ export function mockGetMedia() {
             return videoStream;
         },
     });
-    return streams;
+    return holdUserMedia ? requests : streams;
 }
 
 /**
@@ -661,6 +682,29 @@ export function mockPipWindow() {
         },
     });
     return { popoutWindow, popoutIframe };
+}
+
+/**
+ * Prevents tests from using the actual microphone, camera, screen and speakers:
+ * media requests that are not mocked by the test get synthetic streams, and
+ * audio is processed without being rendered to an output device.
+ *
+ * The prototype is patched so that the test's own mocks on `navigator.mediaDevices`
+ * (e.g. `mockGetMedia`, denied permissions) take precedence regardless of order.
+ */
+function preventActualMediaUsage() {
+    patch(MediaDevices.prototype, {
+        async getUserMedia(constraints) {
+            return constraints?.audio ? createAudioStream() : createVideoStream();
+        },
+        async getDisplayMedia() {
+            return createVideoStream();
+        },
+    });
+    if (window.AudioContext === AudioContext) {
+        // not already mocked by the test, e.g. with `patchVoiceMessageAudio`
+        patch(window, { AudioContext: SilentAudioContext });
+    }
 }
 
 /**
@@ -1066,7 +1110,7 @@ class MockAudioContext {
         return new MockMediaStreamAudioSourceNode();
     }
     decodeAudioData(...args) {
-        return new AudioContext().decodeAudioData(...args);
+        return new SilentAudioContext().decodeAudioData(...args);
     }
     async resume() {}
 }

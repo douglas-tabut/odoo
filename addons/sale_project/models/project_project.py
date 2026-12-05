@@ -73,7 +73,8 @@ class ProjectProject(models.Model):
 
     @api.onchange('partner_id')
     def _onchange_partner_id(self):
-        self.allow_billable = bool(self.partner_id)
+        if not self.allow_billable and self.partner_id:
+            self.allow_billable = True
 
     @api.depends('allow_billable', 'partner_id.company_id')
     def _compute_partner_id(self):
@@ -152,7 +153,15 @@ class ProjectProject(models.Model):
             # Use sudo to avoid AccessErrors when the SOLs belong to different companies.
             all_sale_orders = sale_order_lines.sudo().order_id or project.reinvoiced_sale_order_id
             project.sale_order_count = len(all_sale_orders)
-            project.sale_order_amount_total = sum(all_sale_orders.mapped('amount_total'))
+            project.sale_order_amount_total = sum(
+                order.currency_id._convert(
+                    order.amount_total,
+                    project.currency_id,
+                    project.company_id or self.env.company,
+                    order.date_order,
+                )
+                for order in all_sale_orders
+            )
 
     def _compute_invoice_count(self):
         data = self.env['account.move.line']._read_group(
@@ -434,8 +443,10 @@ class ProjectProject(models.Model):
                 ]),
         ]
         sale_order_line_query = SaleOrderLine._search(sale_order_line_domain, bypass_access=True)
+        sol_table = sale_order_line_query.table
+        so_table = sol_table._join('order_id')
         sale_order_line_sql = sale_order_line_query.select(
-            SQL("%s AS id", sale_order_line_query.table.project_id),
+            SQL("COALESCE(%s.project_id, %s.project_id) AS id", sol_table, so_table),
             SQL("%s AS sale_line_id", sale_order_line_query.table.id),
         )
 

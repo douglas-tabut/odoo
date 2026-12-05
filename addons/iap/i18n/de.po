@@ -11,11 +11,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~15.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-28 17:42+0000\n"
-"PO-Revision-Date: 2026-09-09 13:56+0000\n"
+"POT-Creation-Date: 2026-10-30 17:39+0000\n"
+"PO-Revision-Date: 2026-11-06 11:33+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
-"Language-Team: German <https://translate.odoo.com/projects/odoo-master/iap/"
-"de/>\n"
+"Language-Team: German <https://translate.odoo.com/projects/odoo-20/iap/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -31,6 +30,10 @@ msgid ""
 "helpers)\n"
 "to support In-App Purchase inside Odoo. "
 msgstr ""
+"\n"
+"Dieses Modul bietet Standardtools (Kontomodell, Kontextmanager und "
+"Hilfsfunktionen)\n"
+"zur Unterstützung von In-App-Käufen in Odoo. "
 
 #. module: iap
 #: model_terms:ir.ui.view,arch_db:iap.iap_account_view_form
@@ -84,10 +87,10 @@ msgstr "Gesperrt"
 #: model:ir.module.module,summary:base.module_iap
 msgid "Basic models and helpers to support In-App Purchase."
 msgstr ""
+"Grundlegende Modelle und Hilfsmittel zur Unterstützung von In-App-Käufen."
 
 #. module: iap
 #: model_terms:ir.ui.view,arch_db:iap.iap_account_view_form
-#: model_terms:ir.ui.view,arch_db:iap.iap_account_view_tree
 msgid "Buy Credits"
 msgstr "Guthaben kaufen"
 
@@ -95,6 +98,11 @@ msgstr "Guthaben kaufen"
 #: model:ir.model.fields,field_description:iap.field_iap_account__company_ids
 msgid "Company"
 msgstr "Unternehmen"
+
+#. module: iap
+#: model:ir.model,name:iap.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurationseinstellungen"
 
 #. module: iap
 #: model:ir.model.fields,field_description:iap.field_iap_account__create_uid
@@ -131,6 +139,7 @@ msgstr "Beschreibung"
 #: model:ir.model.fields,field_description:iap.field_iap_enrich_api__display_name
 #: model:ir.model.fields,field_description:iap.field_iap_service__display_name
 #: model:ir.model.fields,field_description:iap.field_iap_service_pack__display_name
+#: model:ir.model.fields,field_description:iap.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Anzeigename"
 
@@ -190,6 +199,7 @@ msgstr "IAP-Service-Paket"
 #: model:ir.model.fields,field_description:iap.field_iap_enrich_api__id
 #: model:ir.model.fields,field_description:iap.field_iap_service__id
 #: model:ir.model.fields,field_description:iap.field_iap_service_pack__id
+#: model:ir.model.fields,field_description:iap.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
@@ -201,7 +211,7 @@ msgstr "Kennung des IAP-Service-Pakets"
 #. module: iap
 #: model:ir.module.module,shortdesc:base.module_iap
 msgid "In-App Purchase"
-msgstr ""
+msgstr "In-App-Käufe"
 
 #. module: iap
 #: model_terms:ir.ui.view,arch_db:iap.iap_account_view_form
@@ -247,7 +257,12 @@ msgstr "Zuletzt aktualisiert am"
 #. module: iap
 #: model:iap.service,name:iap.iap_service_reveal
 msgid "Lead Generation"
-msgstr ""
+msgstr "Lead-Generierung"
+
+#. module: iap
+#: model_terms:ir.ui.view,arch_db:iap.iap_account_view_tree
+msgid "Manage"
+msgstr "Verwalten"
 
 #. module: iap
 #. odoo-javascript
@@ -326,6 +341,11 @@ msgid "Registered"
 msgstr "Registriert"
 
 #. module: iap
+#: model_terms:ir.ui.view,arch_db:iap.iap_account_view_tree
+msgid "Rotate"
+msgstr "Rotieren"
+
+#. module: iap
 #: model:ir.model.fields,field_description:iap.field_iap_service_pack__price
 msgid "Sales Price (EUR)"
 msgstr "Verkaufspreis (EUR)"
@@ -361,7 +381,7 @@ msgstr "Technische Bezeichnung"
 #. odoo-python
 #: code:addons/iap/models/iap_account.py:0
 msgid ""
-"The IAP server is unreachable and the information may not be up to date.\n"
+"The IAP server is unreachable and the information may not be up to date. "
 "Please try again later."
 msgstr ""
 "Der IAP-Server ist nicht erreichbar und die Informationen sind "
@@ -373,6 +393,32 @@ msgstr ""
 #: code:addons/iap/models/iap_account.py:0
 msgid "The IAP token provided is invalid or empty."
 msgstr "Der angegebene IAP-Token ist ungültig oder leer."
+
+#. module: iap
+#: model_terms:ir.ui.view,arch_db:iap.iap_account_view_tree
+msgid ""
+"This is useful if you think it may have leaked. It will also deactivate auto-"
+"refill if set. Are you sure to rotate your IAP token?"
+msgstr ""
+"Dies ist nützlich, wenn Sie vermuten, dass er kompromittiert wurde. Außerdem "
+"wird die automatische Aufladung deaktiviert, falls diese aktiviert ist. Sind "
+"Sie sicher, dass Sie Ihren IAP-Token rotieren möchten?"
+
+#. module: iap
+#. odoo-python
+#: code:addons/iap/models/iap_account.py:0
+msgid "Unable to rotate token, another process is busy. Please try later."
+msgstr ""
+"Token kann nicht rotiert werden, ein anderer Prozess ist ausgelastet. Bitte "
+"versuchen Sie es später erneut."
+
+#. module: iap
+#. odoo-python
+#: code:addons/iap/models/iap_account.py:0
+msgid "Unexpected while contacting IAP. Please contact the support."
+msgstr ""
+"Unerwarteter Fehler bei der Kontaktaufnahme mit IAP. Bitte kontaktieren Sie "
+"den Support."
 
 #. module: iap
 #: model:ir.model.fields,field_description:iap.field_iap_service__unit_name
@@ -401,43 +447,51 @@ msgstr "Meine Services anzeigen"
 msgid "View your IAP Services and recharge your credits"
 msgstr "Zeigen Sie Ihre IAP-Services an und laden Sie Guthaben auf."
 
-msgid "Auto-Refill"
-msgstr "Automatisch aufladen"
+#~ msgid ""
+#~ "The IAP server is unreachable and the information may not be up to date.\n"
+#~ "Please try again later."
+#~ msgstr ""
+#~ "Der IAP-Server ist nicht erreichbar und die Informationen sind "
+#~ "möglicherweise nicht aktuell.\n"
+#~ "Bitte versuchen Sie es später erneut."
 
-msgid "Auto-refill Pack"
-msgstr "Paket für automatische Aufladung"
+#~ msgid "Auto-Refill"
+#~ msgstr "Automatisch aufladen"
 
-msgid "Auto-refill Threshold"
-msgstr "Schwellenwert für automatische Aufladung"
+#~ msgid "Auto-refill Pack"
+#~ msgstr "Paket für automatische Aufladung"
 
-msgid "Buy"
-msgstr "Kaufen"
+#~ msgid "Auto-refill Threshold"
+#~ msgstr "Schwellenwert für automatische Aufladung"
 
-msgid "Manage your auto-refill payment method"
-msgstr "Verwalten Sie Ihre Zahlungsmethode für die automatische Aufladung"
+#~ msgid "Buy"
+#~ msgstr "Kaufen"
 
-msgid ""
-"Once you have this many credits or less, the system will automatically buy "
-"the following pack with your payment method on file. Set to 0 to disable "
-"auto-refill."
-msgstr ""
-"Sobald Sie diese Anzahl Guthaben oder weniger haben, kauft das System "
-"automatisch das folgende Paket mit Ihrer hinterlegten Zahlungsmethode. "
-"Setzen Sie den Wert auf 0, um die automatische Aufladung zu deaktivieren."
+#~ msgid "Manage your auto-refill payment method"
+#~ msgstr "Verwalten Sie Ihre Zahlungsmethode für die automatische Aufladung"
 
-msgid "Set Alerts & Auto-Refill"
-msgstr "Benachrichtigungen & automatische Aufladung einrichten"
+#~ msgid ""
+#~ "Once you have this many credits or less, the system will automatically "
+#~ "buy the following pack with your payment method on file. Set to 0 to "
+#~ "disable auto-refill."
+#~ msgstr ""
+#~ "Sobald Sie diese Anzahl Guthaben oder weniger haben, kauft das System "
+#~ "automatisch das folgende Paket mit Ihrer hinterlegten Zahlungsmethode. "
+#~ "Setzen Sie den Wert auf 0, um die automatische Aufladung zu deaktivieren."
 
-msgid ""
-"The In-App Purchase pack the system will automatically buy when reaching "
-"your refill threshold."
-msgstr ""
-"Das In-App-Kauf-Paket, das das System automatisch kauft, wenn Ihr "
-"Schwellenwert für die automatische Aufladung erreicht ist."
+#~ msgid "Set Alerts & Auto-Refill"
+#~ msgstr "Benachrichtigungen & automatische Aufladung einrichten"
 
-msgid ""
-"The request to the service timed out. Please contact the author of the app. "
-"The URL it tried to contact was %s"
-msgstr ""
-"Die Anfrage dieses Dienstes ist abgelaufen. Bitte kontaktieren Sie den Autor "
-"der App. Die Url, die er zu kontaktieren versuchte, war %s."
+#~ msgid ""
+#~ "The In-App Purchase pack the system will automatically buy when reaching "
+#~ "your refill threshold."
+#~ msgstr ""
+#~ "Das In-App-Kauf-Paket, das das System automatisch kauft, wenn Ihr "
+#~ "Schwellenwert für die automatische Aufladung erreicht ist."
+
+#~ msgid ""
+#~ "The request to the service timed out. Please contact the author of the "
+#~ "app. The URL it tried to contact was %s"
+#~ msgstr ""
+#~ "Die Anfrage dieses Dienstes ist abgelaufen. Bitte kontaktieren Sie den "
+#~ "Autor der App. Die Url, die er zu kontaktieren versuchte, war %s."

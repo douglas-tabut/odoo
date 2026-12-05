@@ -9,10 +9,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:42+0000\n"
-"PO-Revision-Date: 2026-09-01 02:08+0000\n"
+"POT-Creation-Date: 2026-10-30 17:39+0000\n"
+"PO-Revision-Date: 2026-11-06 03:33+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
-"Language-Team: Japanese <https://translate.odoo.com/projects/odoo-s19-4/"
+"Language-Team: Japanese <https://translate.odoo.com/projects/odoo-20/"
 "html_builder/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
@@ -297,12 +297,8 @@ msgstr "代替タグ"
 #. module: html_builder
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/anchor/anchor_plugin.js:0
-msgid ""
-"Anchor copied to clipboard%(br)s%(open_span)sLink: %(anchor_link)s%"
-"(close_span)s"
+msgid "Anchor copied to clipboard"
 msgstr ""
-"アンカーがクリップボードにコピーされました%(br)s%(open_span)sリンク：%"
-"(anchor_link)s%(close_span)s"
 
 #. module: html_builder
 #. odoo-javascript
@@ -2631,7 +2627,7 @@ msgstr "以前の値が復元されました。"
 #: code:addons/html_builder/static/src/plugins/alert_option.xml:0
 #: code:addons/html_builder/static/src/plugins/badge_option.xml:0
 msgid "Primary"
-msgstr "プライマリ"
+msgstr "メイン"
 
 #. module: html_builder
 #. odoo-javascript
@@ -2919,6 +2915,12 @@ msgstr "ブロックを検索"
 
 #. module: html_builder
 #. odoo-javascript
+#: code:addons/html_builder/static/src/core/building_blocks/builder_search_select.xml:0
+msgid "Search for items..."
+msgstr ""
+
+#. module: html_builder
+#. odoo-javascript
 #: code:addons/html_builder/static/src/core/building_blocks/select_many2x.xml:0
 msgid "Search for records..."
 msgstr "レコードを検索..."
@@ -2940,13 +2942,19 @@ msgstr "検索してさらにレコードを表示"
 #: code:addons/html_builder/static/src/plugins/alert_option.xml:0
 #: code:addons/html_builder/static/src/plugins/badge_option.xml:0
 msgid "Secondary"
-msgstr "セカンダリ"
+msgstr "サブ"
 
 #. module: html_builder
 #. odoo-javascript
 #: code:addons/html_builder/static/src/sidebar/customize_tab.xml:0
 msgid "Select a block on your page to style it."
 msgstr "ページ中のブロックを選択して編集します。"
+
+#. module: html_builder
+#. odoo-javascript
+#: code:addons/html_builder/static/src/core/building_blocks/builder_search_select.js:0
+msgid "Select an option..."
+msgstr ""
 
 #. module: html_builder
 #. odoo-javascript
@@ -3896,6 +3904,13 @@ msgstr "または"
 #: code:addons/html_builder/static/src/snippets/snippet_viewer.xml:0
 msgid "or the arrow keys. Select with"
 msgstr "または矢印キー。選択:"
+
+#~ msgid ""
+#~ "Anchor copied to clipboard%(br)s%(open_span)sLink: %(anchor_link)s%"
+#~ "(close_span)s"
+#~ msgstr ""
+#~ "アンカーがクリップボードにコピーされました%(br)s%(open_span)sリンク：%"
+#~ "(anchor_link)s%(close_span)s"
 
 #~ msgid "www.example.com"
 #~ msgstr "www.example.com"

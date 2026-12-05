@@ -38,15 +38,16 @@
 # "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
 # Saara Hakanen <sahak@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:41+0000\n"
-"PO-Revision-Date: 2026-09-09 14:11+0000\n"
+"POT-Creation-Date: 2026-11-20 17:36+0000\n"
+"PO-Revision-Date: 2026-11-13 12:28+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
-"Language-Team: Finnish <https://translate.odoo.com/projects/odoo-master/"
-"website/fi/>\n"
+"Language-Team: Finnish <https://translate.odoo.com/projects/odoo-20/website/"
+"fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -312,12 +313,6 @@ msgstr "$ 32M"
 
 #. module: website
 #. odoo-python
-#: code:addons/website/models/ir_ui_view.py:0
-msgid "%(error)s (website: %(website_id)s)"
-msgstr "%(error)s (verkkosivu: %(website_id)s)"
-
-#. module: website
-#. odoo-python
 #: code:addons/website/models/website_rewrite.py:0
 msgid "%(url)s not found"
 msgstr ""
@@ -414,8 +409,15 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "'Aria label' adds context for people using screen readers."
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
 msgid "'Title tag' is shown as a tooltip when you hover the picture."
 msgstr ""
+"'Otsikkotunniste' näytetään työkaluvihjeenä viedessäsi valitsimen kuvan ylle."
 
 #. module: website
 #. odoo-javascript
@@ -513,27 +515,27 @@ msgstr "/contactus"
 #. module: website
 #: model:website.page,url:website.contactus_thanks
 msgid "/contactus-thank-you"
-msgstr ""
+msgstr "/contactus-thank-you"
 
 #. module: website
 #: model:website.page,url:website.privacy_policy_page
 msgid "/privacy"
-msgstr ""
+msgstr "/privacy"
 
 #. module: website
 #: model:website.page,url:website.bs_debug_page
 msgid "/website/demo/bootstrap"
-msgstr ""
+msgstr "/website/demo/bootstrap"
 
 #. module: website
 #: model:website.page,url:website.color_combinations_debug_page
 msgid "/website/demo/color-combinations"
-msgstr ""
+msgstr "/website/demo/color-combinations"
 
 #. module: website
 #: model:website.page,url:website.snippets_debug_page
 msgid "/website/demo/snippets"
-msgstr ""
+msgstr "/website/demo/snippets"
 
 #. module: website
 #. odoo-javascript
@@ -1824,6 +1826,28 @@ msgid "<span class=\"badge bg-primary\">14</span>"
 msgstr "<span class=\"badge bg-primary\">14</span>"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge o_website_theme_colors_preview_label align-self-start "
+"mb-2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-"
+"color: black;\">\n"
+"                            UI elements\n"
+"                        </span>"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid ""
+"<span class=\"badge text-bg-success\">Success</span>\n"
+"                                    <span class=\"badge text-bg-info\">Info</"
+"span>\n"
+"                                    <span class=\"badge text-bg-"
+"warning\">Warning</span>\n"
+"                                    <span class=\"badge text-bg-"
+"danger\">Error</span>"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
 msgid "<span class=\"base-fs\">Design &amp; Development</span>"
 msgstr ""
@@ -2023,6 +2047,11 @@ msgid ""
 msgstr ""
 "<span class=\"h2-fs\">85%</span><br/>\n"
 "                        Asiakaspysyvyys"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid "<span class=\"h2-fs\">Clients</span>"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_grid
@@ -2460,6 +2489,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
 msgid ""
 "<span class=\"oi\" data-icon=\"check_circle\"/>  Unlimited customization"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_animated_number
+msgid ""
+"<span class=\"s_animated_number_value oe_unremovable o_not_editable\" "
+"contenteditable=\"false\">0</span>"
 msgstr ""
 
 #. module: website
@@ -3187,7 +3223,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "A great subtitle"
 msgstr "Upea alaotsikko"
 
@@ -3243,7 +3279,7 @@ msgstr "Kolmas kohta"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_images
 msgid ""
@@ -3965,6 +4001,7 @@ msgstr "Kohdista ylös"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -4060,7 +4097,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow all cookies"
 msgstr "Salli kaikki evästeet"
 
@@ -4072,7 +4109,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Allow the use of cookies from this website on this browser?"
 msgstr "Sallitko tämän verkkosivuston evästeiden käytön tällä selaimella?"
 
@@ -4146,13 +4183,13 @@ msgstr "Mahtavat sivut"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Amber"
-msgstr ""
+msgstr "Kullanruskea"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Amethyst"
-msgstr ""
+msgstr "Ametisti"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -4220,6 +4257,12 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Angular shape, with sharp corners"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option_plugin.js:0
 msgid "Animate Text"
 msgstr "Animoi tekstiä"
@@ -4233,6 +4276,11 @@ msgstr "Animoitu"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Animated Cover"
+msgstr ""
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.snippets
+msgid "Animated Number"
 msgstr ""
 
 #. module: website
@@ -4401,13 +4449,14 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
-msgid "Arrow Position"
-msgstr "Nuolen sijainti"
+#: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
+msgid "Aria label"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 msgid "Arrows"
 msgstr "Nuolet"
@@ -4423,7 +4472,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "As promised, we will offer 4 free tickets to our next summit."
 msgstr ""
 "Kuten lupasimme, tarjoamme 4 ilmaista lippua seuraavaan huippukokoukseen."
@@ -4480,7 +4529,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Aurora"
-msgstr ""
+msgstr "Aurora"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
@@ -4513,6 +4562,7 @@ msgstr "Valtuutetut ryhmät"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 msgid "Auto"
@@ -4599,7 +4649,7 @@ msgstr "B"
 #. module: website
 #: model:website.page,name:website.bs_debug_page
 msgid "BS Debug"
-msgstr ""
+msgstr "BS-viankorjaus"
 
 #. module: website
 #. odoo-javascript
@@ -4672,7 +4722,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.background.video.xml:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 msgid "Background video"
 msgstr "Taustavideo"
 
@@ -4936,7 +4986,7 @@ msgstr "Blogit"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Bloom"
-msgstr ""
+msgstr "Kukka"
 
 #. module: website
 #. odoo-javascript
@@ -4956,10 +5006,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Blush"
-msgstr ""
+msgstr "Puna"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/header/header_navigation_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -5060,6 +5111,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
@@ -5167,7 +5219,7 @@ msgstr "Rikkinäiset linkit"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Bronze"
-msgstr ""
+msgstr "Pronssi"
 
 #. module: website
 #. odoo-javascript
@@ -5218,11 +5270,11 @@ msgstr "Tuotepaketti"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Burgundy"
-msgstr ""
+msgstr "Burgundi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -5386,7 +5438,7 @@ msgstr "Voi julkaista"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Candy"
-msgstr ""
+msgstr "Karkki"
 
 #. module: website
 #. odoo-javascript
@@ -5440,7 +5492,7 @@ msgstr "Korttitiimi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks_option.xml:0
+#: code:addons/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml:0
 msgid "Card Title"
 msgstr "Kortin otsikko"
 
@@ -5559,6 +5611,7 @@ msgstr "Evästeen kategoria"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_width_option.xml:0
@@ -5728,6 +5781,7 @@ msgstr "Tarkista yhteys ja yritä uudelleen"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Checkbox"
 msgstr "Valintaruutu"
@@ -5876,12 +5930,12 @@ msgstr "Rinki"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Citron"
-msgstr ""
+msgstr "Sitruuna"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_manifesto
 msgid "Clarity"
-msgstr ""
+msgstr "Selkeys"
 
 #. module: website
 #. odoo-javascript
@@ -5908,7 +5962,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Clay"
-msgstr ""
+msgstr "Savi"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_features
@@ -5992,13 +6046,12 @@ msgstr "Palveluidemme avulla asiakkaamme säästivät 32 miljoonaa dollaria."
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: code:addons/website/static/src/client_actions/website_preview/create_page_message.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 #: code:addons/website/static/src/components/views/theme_preview.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
@@ -6006,6 +6059,7 @@ msgstr "Palveluidemme avulla asiakkaamme säästivät 32 miljoonaa dollaria."
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 #: model_terms:ir.ui.view,arch_db:website.template_header_hamburger
 #: model_terms:ir.ui.view,arch_db:website.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:website.website_info
 msgid "Close"
 msgstr "Sulje"
 
@@ -6031,13 +6085,13 @@ msgstr "Lähempi katselu"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Coast"
-msgstr ""
+msgstr "Rannikko"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Cobalt"
-msgstr ""
+msgstr "Koboltti"
 
 #. module: website
 #. odoo-javascript
@@ -6087,7 +6141,7 @@ msgstr "Väri"
 #. module: website
 #: model:website.page,name:website.color_combinations_debug_page
 msgid "Color Combinations Debug"
-msgstr ""
+msgstr "Väriyhdistelmien viankorjaus"
 
 #. module: website
 #. odoo-javascript
@@ -6121,6 +6175,11 @@ msgstr ""
 "kuvakkeita palikkojen mukauttamiseksi."
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Color preset #"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_copyright_option.xml:0
@@ -6129,6 +6188,18 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
 msgid "Colors"
 msgstr "Värit"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_preview_dialog.xml:0
+msgid "Colors Preview"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+msgid "Colors preview"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -6486,7 +6557,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid "Cookie Policy"
 msgstr "Evästekäytäntö"
@@ -6590,7 +6661,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Coral"
-msgstr ""
+msgstr "Koralli"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features_grid
@@ -6623,11 +6694,13 @@ msgstr "Lähtölaskenta"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Countdown is over - Firework"
 msgstr "Lähtölaskenta on ohi - ilotulitus"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__country_id
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_view_search
 msgid "Country"
@@ -6809,7 +6882,7 @@ msgstr "Ratkaisujen luominen, jotka edistävät kasvua ja pitkäaikaista arvoa."
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Crimson"
-msgstr ""
+msgstr "Purppura"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_product_catalog
@@ -6838,7 +6911,7 @@ msgstr "Mukautettu koodi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option_plugin.js:0
 msgid "Custom Field"
 msgstr "Räätälöity kenttä"
@@ -6940,7 +7013,7 @@ msgstr "Mukauta näkymää"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Cyan"
-msgstr ""
+msgstr "Syaani"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -7010,14 +7083,13 @@ msgstr "Tietojoukon väri"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model_terms:ir.ui.view,arch_db:website.website_visitor_page_view_search
 msgid "Date"
 msgstr "Päivämäärä"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Date & Time"
 msgstr "Päiväys ja aika"
 
@@ -7036,11 +7108,11 @@ msgstr "Päivää"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Debug"
-msgstr "Virheenkorjaus"
+msgstr "Viankorjaus"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Decimal Number"
 msgstr "Desimaalinumero"
 
@@ -7149,6 +7221,12 @@ msgid "Default radio"
 msgstr "Oletusradio"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Default style, with a mix of rounded and sharp corners"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Default switch checkbox input"
 msgstr "Oletuskytkimen valintaruudun syöttö"
@@ -7156,7 +7234,7 @@ msgstr "Oletuskytkimen valintaruudun syöttö"
 #. module: website
 #. odoo-python
 #: code:addons/website/models/website.py:0
-msgid "Default website changed"
+msgid "Default website changed to %(default_website_name)s."
 msgstr ""
 
 #. module: website
@@ -7262,7 +7340,7 @@ msgstr "Kuvaile kuvaa..."
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Describe your field here."
 msgstr "Kuvaile alaa tässä."
 
@@ -7454,7 +7532,6 @@ msgstr "Katoaa"
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/page_properties.xml:0
 #: code:addons/website/static/src/components/edit_head_body_dialog/edit_head_body_dialog.xml:0
-#: code:addons/website/static/src/xml/website.xml:0
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Discard"
 msgstr "Hylkää"
@@ -7937,6 +8014,12 @@ msgid "Doughnut"
 msgstr "Donitsi"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/popup_option_plugin.js:0
+msgid "Drag blocks here"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_dropzone
 msgid "Drag blocks into this mega menu"
 msgstr ""
@@ -7987,7 +8070,7 @@ msgstr "Alasvetovalikko"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
 msgid "Dropzone"
-msgstr ""
+msgstr "Pudotusalue"
 
 #. module: website
 #. odoo-javascript
@@ -8025,6 +8108,7 @@ msgstr "Monista elementit lisätäksesi vaiheita."
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Duration"
 msgstr "Kesto"
 
@@ -8277,7 +8361,7 @@ msgstr "Joko action_server_id tai filter_id on annettava."
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Electric"
-msgstr ""
+msgstr "Sähköinen"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -8310,6 +8394,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_website_visitor__email
 #: model_terms:ir.ui.view,arch_db:website.s_share
@@ -8337,13 +8422,13 @@ msgstr "Upota koodi"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Ember"
-msgstr ""
+msgstr "Hiillos"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Emerald"
-msgstr ""
+msgstr "Smaragdi"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_company_team_detail
@@ -8410,6 +8495,12 @@ msgstr "Ota tämä käyttöön avataksesi linkin uudessa välilehdessä"
 #: code:addons/website/static/src/builder/plugins/options/carousel_slides_option.xml:0
 msgid "Enable to make the slide clickable"
 msgstr "Ota käyttöön tehdäksesi diasta klikattavan"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "End Value"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -8526,13 +8617,13 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth date"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Enter your birth year"
 msgstr ""
 
@@ -8632,7 +8723,7 @@ msgstr "Saman kokoinen"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Error"
 msgstr "Virhe"
 
@@ -8742,7 +8833,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Existing fields"
 msgstr "Olemassa olevat kentät"
 
@@ -8896,6 +8987,12 @@ msgstr "Lisäosan näkymä"
 #: model:ir.model.fields,field_description:website.field_website_page__xml_id
 msgid "External ID"
 msgstr "Ulkoinen ID"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "External ID can not be loaded: %(error)s (website: %(website_id)s)"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -9127,7 +9224,7 @@ msgstr "Tiedostoa '%s' ei voida tunnistaa fontiksi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "File Upload"
 msgstr "Tiedoston lähetys"
 
@@ -9297,15 +9394,15 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
-msgid "Fit content"
-msgstr "Sovita sisältö"
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
+msgid "Fit Content"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
-msgid "Fit text"
-msgstr "Sovita teksti"
+#: code:addons/website/static/src/builder/plugins/options/scroll_button_option.xml:0
+msgid "Fit content"
+msgstr "Sovita sisältö"
 
 #. module: website
 #. odoo-javascript
@@ -9450,7 +9547,7 @@ msgstr "Alatunniste näkyvissä"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Forest"
-msgstr ""
+msgstr "Metsä"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -9640,7 +9737,7 @@ msgstr "Täysi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Full Screen"
 msgstr "Kokosivu"
 
@@ -9692,7 +9789,7 @@ msgstr "Pelaaminen"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/portal_option.xml:0
 msgid "Gap"
-msgstr ""
+msgstr "Väli"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -9958,7 +10055,7 @@ msgstr "Google avain, tai ota käyttöön päästäksesi ensimmäiseen vastaukse
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Graphite"
-msgstr ""
+msgstr "Grafiitti"
 
 #. module: website
 #. odoo-javascript
@@ -10021,7 +10118,7 @@ msgstr "Ryhmät"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Grove"
-msgstr ""
+msgstr "Lehto"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
@@ -10077,7 +10174,7 @@ msgstr "HTTP-reititys"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.js:0
+#: code:addons/website/static/src/builder/plugins/options/cover_properties_option.xml:0
 msgid "Half Screen"
 msgstr "Puoli näyttöä"
 
@@ -10094,7 +10191,7 @@ msgstr "Käsintehtyjä herkkuja: Kaikki kotitekoista, juuri sinulle."
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Happy Odoo Anniversary!"
 msgstr "Hyvää Odoon vuosipäivää!"
 
@@ -10349,6 +10446,7 @@ msgstr "Piilotettu seuraavilta"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/progress_bar_option.xml:0
 msgid "Hide"
@@ -10628,10 +10726,16 @@ msgstr "Hybridi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "I agree"
 msgstr "Hyväksyn"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "I agree to the"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -10751,7 +10855,7 @@ msgstr "Kuvakeluettelo"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/icon_list_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Icons"
 msgstr "Kuvakkeet"
 
@@ -10803,8 +10907,8 @@ msgid ""
 "If this error is caused by a change of yours in the templates, you have the "
 "possibility to reset the template to its <strong>factory settings</strong>."
 msgstr ""
-"Jos tämä virhe johtuu siitä, että olet muuttanut malleja, voit palauttaa "
-"mallin <strong>tehdasasetukset</strong>."
+"Jos tämä virhe johtuu tekemistäsi muutoksista mallipohjiin, voit palauttaa "
+"mallipohjan <strong>tehdasasetukset</strong>."
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website_controller_page__group_ids
@@ -11077,7 +11181,7 @@ msgstr "Menussa"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "In the meantime we invite you to visit our"
 msgstr "Sillä välin kutsumme teidät vierailemaan"
 
@@ -11572,7 +11676,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Iris"
-msgstr ""
+msgstr "Iiris"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_company_team
@@ -12035,7 +12139,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:website.field_website_llms__content
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
 msgid "LLMs.txt"
-msgstr ""
+msgstr "LLMs.txt"
 
 #. module: website
 #: model:ir.model,name:website.model_website_llms
@@ -12093,7 +12197,7 @@ msgstr "Otsikkojen leveys"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Lagoon"
-msgstr ""
+msgstr "Laguuni"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_ecomm_categories_showcase
@@ -12128,6 +12232,8 @@ msgid "Language from the website when visitor has been created"
 msgstr "Verkkosivuston kieli, kun vierailija on luotu"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__language_ids
 #: model:ir.model.fields,field_description:website.field_website__language_ids
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -12272,7 +12378,7 @@ msgstr "Viimeisen sivun katselun päivämäärä"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_timeline
 msgid "Latest Feature"
 msgstr "Viimeisimmät ominaisuudet"
@@ -12369,6 +12475,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -12457,6 +12564,7 @@ msgstr "Kirjasto"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/searchbar_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_font_weight_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_tab_plugin.js:0
@@ -12473,7 +12581,7 @@ msgstr "Vaalea ja tumma"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Lilac"
-msgstr ""
+msgstr "Syreeni"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_website_snippet_filter__limit
@@ -12634,9 +12742,9 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/builder_urlpicker.js:0
 #: code:addons/website/static/src/components/dialog/add_page_dialog.js:0
+#: code:addons/website/static/src/interactions/video/background_video.xml:0
 #: code:addons/website/static/src/js/editor/html_editor.js:0
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
-#: code:addons/website/static/src/xml/website.background.video.xml:0
 msgid "Loading..."
 msgstr "Lataa..."
 
@@ -12669,7 +12777,7 @@ msgstr "Logot"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Long Text"
 msgstr "Pitkä teksti"
 
@@ -12699,7 +12807,7 @@ msgstr "Alin"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Luna"
-msgstr ""
+msgstr "Luna"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_grid_avatars
@@ -12722,7 +12830,7 @@ msgstr "Päävalikko"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
 msgid "Maintenance"
-msgstr ""
+msgstr "Huolto"
 
 #. module: website
 #. odoo-javascript
@@ -13095,7 +13203,7 @@ msgstr "Ohjattu kumppaneiden yhdistämistoiminto"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Merlot"
-msgstr ""
+msgstr "Merlot"
 
 #. module: website
 #. odoo-javascript
@@ -13170,7 +13278,7 @@ msgstr "Keskellä"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Midnight"
-msgstr ""
+msgstr "Keskiyö"
 
 #. module: website
 #. odoo-javascript
@@ -13219,13 +13327,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Mink"
-msgstr ""
+msgstr "Minkki"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Mint"
-msgstr ""
+msgstr "Minttu"
 
 #. module: website
 #. odoo-javascript
@@ -13478,7 +13586,7 @@ msgstr "Moniverkkosivu"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Multiple Checkboxes"
 msgstr "Monivalinta"
 
@@ -13586,7 +13694,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Neon"
-msgstr ""
+msgstr "Neon"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -13714,13 +13822,13 @@ msgstr "Seuraava"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/timeline_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/timeline.edit.xml:0
 msgid "Next Feature"
 msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -13747,7 +13855,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model:res.groups.privilege,placeholder:website.res_groups_privilege_website
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "No"
@@ -13797,7 +13905,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "No matching record!"
 msgstr "Ei vastaavaa tietuetta!"
 
@@ -13954,6 +14062,19 @@ msgid "Note: To hide this page, uncheck it from the Style tab in edit mode."
 msgstr ""
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_info
+msgid ""
+"Note: To view the website information, enable it from the Style tab in edit "
+"mode."
+msgstr ""
+
+#. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__notes
+#: model:ir.model.fields,field_description:website.field_website_page__notes
+msgid "Notes"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
@@ -13962,7 +14083,7 @@ msgstr "Ei mitään"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Number"
 msgstr "Numero"
 
@@ -14193,6 +14314,142 @@ msgid ""
 "Schedule, organize, promote or sell events online; conferences, trainings, "
 "webinars, etc.\n"
 msgstr ""
+"Odoo Verkkosivun rakennustyökalu\n"
+"--------------------\n"
+"\n"
+"Hanki upea ja <a href=\"https://www.odoo.com/app/website\">ilmainen "
+"verkkosivu</a>,\n"
+"joka on helposti mukautettavissa Odoon <a href=\"https://www.odoo.com/app/"
+"website\">Verkkosivun rakennustyökalun</a> avulla.\n"
+"\n"
+"Luo bisnestason verkkosivu superhelpon rakennustyökalumme avulla. Käytä "
+"viimeisimmän päälle\n"
+"suunniteltuja rakennuspalikoita ja muokkaa mitä tahansa suoraan sivulla.\n"
+"\n"
+"Hyödynnä valmiita yritysominaisuuksista: verkkokauppa, tapahtumat, blogit,\n"
+"työpaikkailmoitukset, asiakas-suositukset, toimintakehoitteet, jne.\n"
+"\n"
+"Muokkaa mitä tahansa suoraan sivulla\n"
+"--------------------\n"
+"\n"
+"Luo kauniita verkkosivuja ilman teknistä osaamista. Odoon ainutlaatuinen "
+"*'suoramuokkaus'* \n"
+"lähestymistapa tekee verkkosivujen luomisesta yllättävän helppoa. Ei enää "
+"monimutkaisia\n"
+"taustajärjestelmiä; voit muokata mitä tahansa sisältöä yksinkertaisesti "
+"klikkaamalla sitä.\n"
+"\n"
+"\"Haluatko muuttaa tuotteen hintaa? Haluatko lihavoida sen? Haluatko "
+"muuttaa\n"
+"blogin otsikkoa?\" Klikkaa ja muuta. Saat sen, mitä näet. Ihan oikeasti.\n"
+"\n"
+"Upea. Hämmästyttävän kaunis.\n"
+"---------------------------------\n"
+"\n"
+"Odoon rakennuspalikat mahdollistavat nykyaikaisten verkkosivujen "
+"suunnittelun, mikä ei ole mahdollista\n"
+"perinteisillä WYSIWYG-sivueditoreilla.\n"
+"\n"
+"Olipa kyse tuotekuvauksista, blogeista tai staattisista sivuista, sinun ei "
+"tarvitse\n"
+"olla ammattisuunnittelija luodaksesi sisältöä. Sen kuin raahaat ja pudotat "
+"ennalta\n"
+"määritettyjä rakennuspalikoita, ja räätälöit ne haluamallasi tavalla.\n"
+"\n"
+"Yritysmaailmaan valmisteltu, heti käyttövalmis\n"
+"--------------------------------\n"
+"\n"
+"Aktivoi käyttövalmiit yritysominaisuudet yhdellä klikkauksella; "
+"verkkokauppa,\n"
+"toimintakehoitteet, työpaikkailmoitukset, tapahtumat, asiakas-suositukset, "
+"blogit, jne.\n"
+"\n"
+"Perinteiset verkkokauppa- ja CMS-taustajärjestelmät on suunniteltu kehnosti, "
+"koska ne eivät ole järjestelmän\n"
+"keskiössä. Odoo-integraation avulla saat parhaan\n"
+"hallinto-ohjelmiston, jonka avulla voit seurata tilauksiasi, "
+"työnhakijoitasi, liidejäsi, jne.\n"
+"\n"
+"Loistava mobiilikokemus\n"
+"-------------------------\n"
+"\n"
+"Saat mobiiliystävällisen verkkosivun, joka perustuu responsiiviseen "
+"bootstrap-pohjaiseen suunnitteluumme.\n"
+"Kaikki sivusi mukautuvat automaattisesti näytön kokoon (mobiili,\n"
+"tabletti, pöytäkone). Sinun ei tarvitse huolehtia mobiilisisällöstä, se\n"
+"toimii oletuksena.\n"
+"\n"
+"SEO-työkalut käden ulottuvilla\n"
+"-----------------------------\n"
+"\n"
+"*Mainosta*-työkalu ehdottaa avainsanoja Googlen eniten haettujen termien "
+"perusteella.\n"
+"Hakukoneoptimoinnin työkalut ovat käyttövalmiita, eikä niitä tarvitse "
+"määrittää\n"
+"erikseen.\n"
+"\n"
+"Google Analytics seuraa ostoskorin tapahtumia oletuksena. Sivukartta ja\n"
+"jäsennelty sisältö luodaan automaattisesti Googlen indeksointia varten.\n"
+"\n"
+"Monikielisyys tehty helpoksi\n"
+"-------------------------\n"
+"\n"
+"Saat käännettyä verkkosivusi useille kielille vaivattomasti. Odoo ehdottaa\n"
+"ja lisää käännökset automaattisesti eri sivuille sekä seuraa, mitä muokkaat\n"
+"pääsivulla.\n"
+"\n"
+"Suunnittelijaystävälliset mallipohjat\n"
+"---------------------------\n"
+"\n"
+"Mallipohjat ovat hyödyllisiä ja helposti suunniteltavia. Sinun ei tarvitse "
+"kehittää luodaksesi\n"
+"uusia sivuja, teemoja tai rakennuspalikoita. Käytämme puhdasta HTML-"
+"rakennetta,\n"
+"[bootstrap](http://getbootstrap.com/) CSS:ää.\n"
+"\n"
+"Räätälöi jokaista sivua lennossa integroidun mallipohjaeditorin avulla. Jaa\n"
+"työsi helposti Odoo-moduulina.\n"
+"\n"
+"Fluid Grid -asettelu\n"
+"--------------------\n"
+"\n"
+"Suunnittele täydelliset sivut raahaamalla ja pudottamalla rakennuspalikoita. "
+"Siirrä ja skaalaa niitä\n"
+"haluamallasi tavalla.\n"
+"\n"
+"Rakennuspalikat perustuvat responsiiviseen, mobiiliystävälliseen ja "
+"mukautuvaan ruudukkojärjestelmään,\n"
+"joka skaalautuu 12 sarakkeeseen laitteen tai näkymän koon\n"
+"perusteella.\n"
+"\n"
+"Ammattimaiset teemat\n"
+"-------------------\n"
+"\n"
+"Suunnittele oma teema tai käytä uudelleen valmiita teemoja muokataksesi "
+"ulkoasua ja\n"
+"sivuston tunnelmaa.\n"
+"\n"
+"Testaa uutta värimaailmaa helposti; voit vaihtaa teemaa koska tahansa vain "
+"yhdellä\n"
+"klikkauksella.\n"
+"\n"
+"Integroitu Odoo-sovellusten kanssa\n"
+"-------------------------\n"
+"\n"
+"### Verkkokauppa\n"
+"\n"
+"Mainosta tuotteita, myy verkossa, optimoi kävijöiden ostokokemus.\n"
+"\n"
+"\n"
+"### Blogi\n"
+"\n"
+"Kirjoita uutisia, houkuttele uusia kävijöitä, rakenna asiakasuskollisuutta.\n"
+"\n"
+"\n"
+"### Verkkotapahtumat\n"
+"\n"
+"Aikatauluta, järjestä, mainosta tai myy tapahtumia verkossa; konferensseja, "
+"koulutuksia, webinaareja, jne.\n"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_key_images
@@ -14361,7 +14618,7 @@ msgstr "Vain näytöt"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Only allow essential cookies"
 msgstr "Salli vain välttämättömät evästeet"
 
@@ -14398,7 +14655,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.cookies_bar
 msgid "Only essentials"
 msgstr "Vain välttämättömät"
@@ -14516,7 +14773,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Orbit"
-msgstr ""
+msgstr "Orbit"
 
 #. module: website
 #. odoo-javascript
@@ -14823,7 +15080,7 @@ msgstr "Tiimimme"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Our team will message you back as soon as possible."
 msgstr "Olemme yhteydessä niin pian kuin mahdollista."
 
@@ -14865,6 +15122,12 @@ msgstr "Pois"
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "Outline"
 msgstr "Ääriviivat"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Outlined"
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -15203,7 +15466,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/carousel/carousel_slider.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -15299,7 +15562,7 @@ msgstr "Pillerit"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Pine"
-msgstr ""
+msgstr "Mänty"
 
 #. module: website
 #. odoo-javascript
@@ -15370,7 +15633,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/snippets/s_website_form/form.js:0
 msgid "Please fill in the form correctly."
-msgstr "Täytä lomakkeen vaaditut kentät."
+msgstr "Ole hyvä ja täytä lomake oikein."
 
 #. module: website
 #. odoo-javascript
@@ -15386,7 +15649,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Plum"
-msgstr ""
+msgstr "Luumu"
 
 #. module: website
 #. odoo-javascript
@@ -15439,6 +15702,7 @@ msgstr "Portfolio"
 #: code:addons/website/static/src/builder/plugins/image/grid_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/popup_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/table_of_content_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/whatsapp_option.xml:0
@@ -15554,7 +15818,7 @@ msgstr "Aiempi näkymäarkkitehtuuri"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
 #: model_terms:ir.ui.view,arch_db:website.s_carousel_cards
@@ -15596,6 +15860,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Primary"
 msgstr "Ensisijainen"
 
@@ -15762,12 +16027,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
 msgid "Promotions"
 msgstr "Kampanjat"
-
-#. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/xml/website.xml:0
-msgid "Prompt Dialog"
-msgstr ""
 
 #. module: website
 #: model:ir.ui.menu,name:website.menu_page_properties
@@ -15993,7 +16252,7 @@ msgstr "Radiopainikelista"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Radio Buttons"
 msgstr "Radiopainikkeet"
 
@@ -16135,6 +16394,7 @@ msgstr "Virkistä reittien lista"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/content_width_option.xml:0
+#: code:addons/website/static/src/builder/plugins/font/add_font_dialog.xml:0
 #: code:addons/website/static/src/builder/plugins/options/base_visibility_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/footer_option.xml:0
@@ -16191,10 +16451,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
 "Remember information about the preferred look or behavior of the website, "
-"such as your preferred language or region."
+"such as your preferred language, region or timezone."
 msgstr ""
-"Muista tiedot verkkosivuston haluamastasi ulkoasusta tai käyttäytymisestä, "
-"kuten haluamastasi kielestä tai alueesta."
 
 #. module: website
 #. odoo-javascript
@@ -16432,7 +16690,7 @@ msgstr "Resurssit"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "Respecting your privacy is our priority."
 msgstr "Yksityisyytesi kunnioittaminen on meille ensisijaisen tärkeää."
 
@@ -16534,6 +16792,7 @@ msgstr "Uudelleenkirjoita"
 #: code:addons/website/static/src/builder/plugins/carousel_cards_option.xml:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/avatars_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
@@ -16612,7 +16871,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Rose"
-msgstr ""
+msgstr "Rose"
 
 #. module: website
 #. odoo-javascript
@@ -16636,7 +16895,7 @@ msgstr ""
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Rounded"
 msgstr "Pyöristetty"
 
@@ -16690,7 +16949,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Ruby"
-msgstr ""
+msgstr "Rubiini"
 
 #. module: website
 #. odoo-javascript
@@ -16736,7 +16995,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/configurator/configurator.js:0
 msgid "Saffron"
-msgstr ""
+msgstr "Sahrami"
 
 #. module: website
 #. odoo-javascript
@@ -16746,7 +17005,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_countdown
 msgid "Sale begins in:"
 msgstr ""
@@ -16931,6 +17190,7 @@ msgstr ""
 #: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search"
@@ -16994,6 +17254,7 @@ msgid "Search within"
 msgstr "Haku kodistaen"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 #: model_terms:ir.ui.view,arch_db:website.website_search_box_input
 msgid "Search..."
 msgstr ""
@@ -17049,6 +17310,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/header/header_font_option.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Secondary"
 msgstr "Toissijainen"
 
@@ -17173,7 +17435,7 @@ msgstr "Valitse ja poista lohkoja joidenkin vaiheiden poistamiseksi."
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Select your birth date"
 msgstr ""
 
@@ -17184,7 +17446,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 msgid "Selection"
 msgstr "Valinta"
 
@@ -17249,7 +17511,7 @@ msgstr "SEO-nimi"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/form/utils.js:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Separate email addresses with a comma."
 msgstr "Erottele useampi sähköpostiosoite pilkulla"
 
@@ -17390,6 +17652,12 @@ msgstr "Muodon kuva"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Shape of the corners of the icons used across the website"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/snippets_powerbox_plugin.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_share
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17413,7 +17681,7 @@ msgstr "Jaetun linkin valtuutus"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/theme/theme_tab.xml:0
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
 msgid "Sharp"
 msgstr ""
 
@@ -17917,7 +18185,7 @@ msgstr "Älypuhelimet"
 #. module: website
 #: model:website.page,name:website.snippets_debug_page
 msgid "Snippet Debug"
-msgstr ""
+msgstr "Koodipätkän viankorjaus"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17957,6 +18225,12 @@ msgid ""
 msgstr ""
 "Pehmeä, makea taikina, jossa on kanelia ja sokeria ja jonka päällä on "
 "täyteläinen tuorejuustokuorrute."
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/theme/theme_advanced_option.xml:0
+msgid "Softer shape, with fully rounded corners"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
@@ -18141,7 +18415,14 @@ msgstr "Normaali"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start / End"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 msgid "Start After"
 msgstr "Aloita sen jälkeen kun"
 
@@ -18161,6 +18442,12 @@ msgstr "Aloita nyt"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner
 msgid "Start Now <span class=\"oi ms-2\" data-icon=\"keyboard_arrow_right\"/>"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
+msgid "Start Value"
 msgstr ""
 
 #. module: website
@@ -18320,7 +18607,6 @@ msgstr "Rakenne"
 #: code:addons/website/static/src/builder/plugins/carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/accordion_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/blockquote_option.xml:0
-#: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_carousel_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/language_selector_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/navtabs_style_option.xml:0
@@ -18363,9 +18649,9 @@ msgstr "Hienovarainen"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: code:addons/website/static/src/builder/plugins/theme/theme_colors_option.xml:0
-#: code:addons/website/static/src/xml/website_form.xml:0
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "Success"
 msgstr "Onnistuminen"
 
@@ -18569,12 +18855,19 @@ msgid "Teas"
 msgstr "Teet"
 
 #. module: website
+#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
+#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
+msgid "Technical Usage"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid "Technical name:"
 msgstr "Tekninen nimi:"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 msgid "Telephone"
 msgstr "Puhelin"
@@ -18609,6 +18902,18 @@ msgstr "Mallipohjan tunnus: %s"
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
 msgid "Template fallback"
 msgstr "Rikkinäinen sivupohja"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/ir_ui_view.py:0
+msgid "Template not found: '%(error)s' (website: %(website_id)s)"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
+msgid "Terms & Conditions"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.new_page_template_utility_1_s_title_split
@@ -18651,6 +18956,7 @@ msgstr "Testaa robots.txt-tiedostosi Google Search Console -palvelun avulla"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/highlight/highlight_picker.xml:0
 #: code:addons/website/static/src/builder/plugins/options/announcement_scroll_option.xml:0
@@ -18718,6 +19024,11 @@ msgid "Text Highlight"
 msgstr "Tekstin korostus"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "Text Input"
+msgstr ""
+
+#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/media_list_item_option.xml:0
 msgid "Text Position"
@@ -18740,7 +19051,7 @@ msgstr "Kiitos!"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 msgid "Thank you for your feedback!"
 msgstr "Kiitos palautteestasi!"
 
@@ -18874,15 +19185,9 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/form.xml:0
 msgid "The form has been sent successfully."
 msgstr "Lomake lähetettiin onnistuneesti."
-
-#. module: website
-#. odoo-python
-#: code:addons/website/controllers/form.py:0
-msgid "The form's specified model does not exist"
-msgstr "Lomakkeen määritettyä mallia ei ole olemassa"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_ir_actions_server__website_url
@@ -19002,22 +19307,6 @@ msgstr ""
 #: model:ir.model.fields,help:website.field_website_controller_page__name_slugified
 msgid "The name of the page usable in a URL"
 msgstr "Sivun nimi, jota voidaan käyttää URL-osoitteessa"
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
-msgid "The new default website is %(default_website_name)s."
-msgstr ""
-
-#. module: website
-#. odoo-python
-#: code:addons/website/models/website.py:0
-msgid ""
-"The new default website is %(default_website_name)s. The following default "
-"settings were copied from the old default website to the new one: %"
-"(transferred_settings)s. Note that these settings are still present on the "
-"old default website."
-msgstr ""
 
 #. module: website
 #. odoo-python
@@ -19304,6 +19593,13 @@ msgid "This font is missing font weight"
 msgstr ""
 
 #. module: website
+#. odoo-python
+#: code:addons/website/controllers/form.py:0
+msgid ""
+"This form cannot be submitted. Please contact the website administrator."
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
 msgid "This is a \""
 msgstr "Tämä on \""
@@ -19340,6 +19636,11 @@ msgid ""
 msgstr ""
 "Tämä on laajempi kortti, jonka alla on tukiteksti, joka johtaa "
 "luonnollisesti lisäsisältöön. Tämä sisältö on hieman pidempi."
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "This is how text and"
+msgstr ""
 
 #. module: website
 #: model:ir.ui.view,website_meta_description:website.contactus
@@ -19597,6 +19898,7 @@ msgstr "Vinkki: Käytä rojaltivapaita kuvia"
 #: code:addons/website/static/src/components/dialog/edit_menu.xml:0
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 #: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
 msgid "Title"
 msgstr "Otsikko"
 
@@ -19612,6 +19914,7 @@ msgstr "Otsikko - Kuva"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/social_media_option.xml:0
 msgid "Title Position"
@@ -19676,7 +19979,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_warning.xml:0
+#: code:addons/website/static/src/interactions/cookies/cookies_warning.xml:0
 msgid "To see the interactive content, you need to accept optional cookies."
 msgstr ""
 "Vuorovaikutteisen sisällön näkeminen edellyttää valinnaisten evästeiden "
@@ -19735,11 +20038,12 @@ msgstr "Liian lyhyt (vähintään 50 merkkiä)"
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/translation/options/attribute_translation_plugin.js:0
 msgid "Tooltip"
-msgstr "Työkaluvinkki"
+msgstr "Työkaluvihje"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/animated_number_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/chart_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/dynamic_snippet_option.xml:0
@@ -20094,6 +20398,24 @@ msgstr "URL kohde"
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Campaign"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Medium"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
+msgid "UTM Source"
+msgstr ""
+
+#. module: website
+#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/card_image_option.xml:0
 msgid "Ultrawide - 21/9"
 msgstr "Ultrawide - 21/9"
@@ -20229,6 +20551,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_field_option.js:0
 #: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: model:ir.model.fields,field_description:website.field_theme_ir_attachment__url
 #: model:ir.model.fields,field_description:website.field_theme_website_menu__url
@@ -20509,7 +20832,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 msgid "Verify"
 msgstr ""
 
@@ -20603,12 +20926,6 @@ msgid "View inheritance mode"
 msgstr "Näkymän perintätapa"
 
 #. module: website
-#: model:ir.model.fields,field_description:website.field_website_controller_page__technical_usage
-#: model:ir.model.fields,field_description:website.field_website_page__technical_usage
-msgid "View's Technical Usage"
-msgstr ""
-
-#. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor.js:0
 msgid "Views and Assets bundles"
@@ -20633,6 +20950,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
+#: code:addons/website/static/src/builder/plugins/form/form_option.xml:0
 #: code:addons/website/static/src/builder/plugins/options/visibility_option.xml:0
 #: model:ir.model.fields,field_description:website.field_ir_ui_view__visibility
 #: model:ir.model.fields,field_description:website.field_website_controller_page__visibility
@@ -20721,7 +21039,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/countdown_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 msgid "Visit our Facebook page to know if you are one of the lucky winners."
 msgstr "Käy Facebook-sivullamme! Onni on voinut potkaista."
 
@@ -21198,7 +21516,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid ""
 "We use cookies to provide improved experience on this website. You can learn "
 "more about our cookies and how we use them in our"
@@ -21208,7 +21526,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 msgid "We use cookies to provide you a better user experience on this website."
 msgstr ""
 "Käytämme evästeitä tarjotaksemme sinulle paremman käyttökokemuksen tällä "
@@ -21371,7 +21689,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website.cookies_bar.xml:0
+#: code:addons/website/static/src/builder/plugins/options/cookies_bar.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_logo
 #: model:ir.model.fields,field_description:website.field_website__logo
 msgid "Website Logo"
@@ -21873,7 +22191,7 @@ msgstr "X"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/age_verification_popup_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/age_verification_popup.edit.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_age_verification_popup
 msgid "Yes"
 msgstr ""
@@ -22029,6 +22347,13 @@ msgstr "Sinulla ei ole oikeuksia muokata tätä tietuetta."
 #: code:addons/website/models/website.py:0
 msgid "You don't have the necessary access rights to access this dashboard."
 msgstr "Sinulla ei ole tarvittavia käyttöoikeuksia tätä koontinäyttöä varten."
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/website.py:0
+msgid ""
+"You don't have the necessary access rights to use the website configurator."
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -22430,7 +22755,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -22857,8 +23182,10 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "frontend_lang (Odoo)"
-msgstr "frontend_lang (Odoo)"
+msgid ""
+"frontend_lang (Odoo)<br/>\n"
+"                                            tz (Odoo)"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -23227,6 +23554,11 @@ msgid "link"
 msgstr "linkki"
 
 #. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "links"
+msgstr ""
+
+#. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid ""
 "logos, brands, clients, partners, sponsors, customers, trust, social proof, "
@@ -23516,12 +23848,6 @@ msgid "rows"
 msgstr "riviä"
 
 #. module: website
-#. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "scope.data.label"
-msgstr ""
-
-#. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid ""
 "scrolling, depth, effect, backgrounds, layer, visual, movement, parallax"
@@ -23568,7 +23894,7 @@ msgstr ""
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/builder/plugins/options/image_gallery_option.xml:0
+#: code:addons/website/static/src/builder/plugins/options/image_gallery.edit.xml:0
 #: code:addons/website/static/src/interactions/image_lightbox.xml:0
 #: code:addons/website/static/src/snippets/s_dynamic_snippet_carousel/000.xml:0
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -23701,12 +24027,6 @@ msgstr "tämä sivu"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
-msgid "this.state.type === 'xml' ? resource.name : resource.label"
-msgstr ""
-
-#. module: website
-#. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/animate_option.xml:0
 msgid "to"
 msgstr "->"
@@ -23718,10 +24038,15 @@ msgstr "URL:n tulee olla uniikki"
 
 #. module: website
 #. odoo-javascript
-#: code:addons/website/static/src/xml/website_form_editor.xml:0
+#: code:addons/website/static/src/builder/plugins/form/form.edit.xml:0
 #: model:ir.model.fields,field_description:website.field_res_config_settings__website_id
 msgid "website"
 msgstr "verkkosivusto"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.theme_colors_preview
+msgid "will look with this color preset."
+msgstr ""
 
 #. module: website
 #. odoo-javascript
@@ -23805,6 +24130,28 @@ msgstr "✽ Pizzat"
 #: model_terms:ir.ui.view,arch_db:website.s_key_benefits
 msgid "✽  What We Offer"
 msgstr "✽ Mitä tarjoamme"
+
+#~ msgid "%(error)s (website: %(website_id)s)"
+#~ msgstr "%(error)s (verkkosivu: %(website_id)s)"
+
+#~ msgid "The form's specified model does not exist"
+#~ msgstr "Lomakkeen määritettyä mallia ei ole olemassa"
+
+#~ msgid "Arrow Position"
+#~ msgstr "Nuolen sijainti"
+
+#~ msgid "Fit text"
+#~ msgstr "Sovita teksti"
+
+#~ msgid ""
+#~ "Remember information about the preferred look or behavior of the website, "
+#~ "such as your preferred language or region."
+#~ msgstr ""
+#~ "Muista tiedot verkkosivuston haluamastasi ulkoasusta tai "
+#~ "käyttäytymisestä, kuten haluamastasi kielestä tai alueesta."
+
+#~ msgid "frontend_lang (Odoo)"
+#~ msgstr "frontend_lang (Odoo)"
 
 #~ msgid ""
 #~ "Changing theme requires to leave the editor. This will save all your "

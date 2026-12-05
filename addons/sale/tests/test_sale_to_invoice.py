@@ -409,6 +409,17 @@ class TestSaleToInvoice(TestSaleCommon):
             "The downpayment line amount should be equal to the sum of the invoice and credit note amount",
         )
 
+        payment = self.env['sale.advance.payment.inv'].with_context(self.context).create({})
+        payment.create_invoices()
+        invoice = max(self.sale_order.invoice_ids)
+        invoice_downpayment_line = invoice.invoice_line_ids.filtered('is_downpayment')
+        self.assertEqual(len(invoice_downpayment_line), 1,
+                         "The downpayment line should exist in the final invoice.")
+        self.assertEqual(invoice_downpayment_line.quantity, -1,
+                         "The downpayment line qty should be -1 for the final invoice.")
+        self.assertEqual(invoice_downpayment_line.price_unit, downpayment_line.price_unit,
+                         "The downpayment line price unit should match the price unit on the sale order.")
+
     def test_downpayment_reference_after_reverse_and_create_invoice(self):
         """Test that the down payment line shows the re-issued invoice reference
         after a "Reverse and Create Invoice" on the down payment invoice."""
@@ -1387,7 +1398,8 @@ class TestSaleToInvoice(TestSaleCommon):
         line.qty_delivered = 15
         self.assertEqual(line.qty_invoiced, 10)
         self.assertEqual(line.untaxed_amount_invoiced, 300)
-        self.assertEqual(sale_order.amount_to_invoice, 150)
+        # 10 of the 20 ordered units are invoiced, whatever was delivered.
+        self.assertEqual(sale_order.amount_to_invoice, 300)
 
     def test_salesperson_in_invoice_followers(self):
         """Test if the salesperson is in the followers list of invoice created from SO."""
@@ -2164,3 +2176,98 @@ class TestSaleToInvoice(TestSaleCommon):
                 }
             ],
         )
+
+    def test_productless_sol_delivery_policy_amount_to_invoice(self):
+        """The untaxed amount to invoice of a productless line follows the company invoicing policy,
+        like its quantity to invoice."""
+        self.env.company.sale_invoice_policy = "delivery"
+        order = self.env["sale.order"].create({
+            "partner_id": self.partner_a.id,
+            "order_line": [
+                Command.create({
+                    "name": "Productless SOL",
+                    "product_uom_qty": 5,
+                    "price_unit": 100,
+                    "tax_ids": False,
+                }),
+            ],
+        })
+        order.action_confirm()
+        line = order.order_line
+        self.assertEqual(line.invoice_policy, "delivery")
+        self.assertRecordValues(line, [{"qty_to_invoice": 0.0, "untaxed_amount_to_invoice": 0.0}])
+
+        line.qty_delivered = 2
+        self.assertRecordValues(line, [{"qty_to_invoice": 2.0, "untaxed_amount_to_invoice": 200.0}])
+
+        order._create_invoices().action_post()
+        self.assertRecordValues(line, [{
+            "qty_invoiced": 2.0,
+            "untaxed_amount_invoiced": 200.0,
+            "untaxed_amount_to_invoice": 0.0,
+        }])
+
+    def test_invoice_line_name_partner_specific_code_not_duplicated(self):
+        """Preserve an existing description containing a customer-specific product code."""
+        product = self.company_data['product_order_no']
+        self.env['product.supplierinfo'].create({
+            'partner_id': self.partner_a.id,
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_code': 'CUSTOM-CODE',
+        })
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [Command.create({'product_id': product.id, 'product_uom_qty': 1})],
+        })
+        # Existing descriptions may still contain the product name and code.
+        so.order_line.name = product.with_context(partner_id=self.partner_a.id).display_name
+        so.action_confirm()
+        invoice = so._create_invoices()
+        self.assertEqual(
+            invoice.invoice_line_ids.name, so.order_line.name,
+            "Invoicing shouldn't duplicate the product name when the order line "
+            "already used a partner-specific product code",
+        )
+
+    def test_invoice_line_name_standard_code_not_duplicated(self):
+        """Preserve an existing description containing the standard product name."""
+        product = self.company_data['product_order_no']
+        self.env['product.supplierinfo'].create({
+            'partner_id': self.partner_a.id,
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_code': 'CUSTOM-CODE',
+        })
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [Command.create({'product_id': product.id, 'product_uom_qty': 1})],
+        })
+        so.order_line.name = product.display_name
+        self.assertNotIn('CUSTOM-CODE', so.order_line.name)
+        so.action_confirm()
+        invoice = so._create_invoices()
+        self.assertEqual(invoice.invoice_line_ids.name, so.order_line.name)
+
+    def test_invoice_line_name_partner_specific_code_other_company(self):
+        """Product codes defined for the customer in another company must not
+        be used when invoicing, as the order line never used them.
+        """
+        product = self.company_data['product_order_no']
+        other_company = self.env['res.company'].create({'name': 'Other Company'})
+        self.env['product.supplierinfo'].create([{
+            'partner_id': self.partner_a.id,
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_code': code,
+            'company_id': company.id,
+        } for code, company in (('CUSTOM-CODE', self.env.company), ('OTHER-CODE', other_company))])
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [Command.create({'product_id': product.id, 'product_uom_qty': 1})],
+        })
+        # Preserve an existing description using the product name for this company.
+        so.order_line.name = product.with_context(
+            partner_id=self.partner_a.id, company_id=so.company_id.id,
+        ).display_name
+        self.assertNotIn('OTHER-CODE', so.order_line.name)
+        so.action_confirm()
+        invoice = so._create_invoices()
+        self.assertEqual(invoice.invoice_line_ids.name, so.order_line.name)

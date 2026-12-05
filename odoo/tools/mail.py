@@ -81,6 +81,7 @@ safe_attrs = defs.safe_attrs | frozenset(
      'data-heading-link-id',
      'data-mimetype-before-conversion',
      'data-language-id',
+     'data-oe-zws-empty-inline',
      'data-bs-toggle',  # support nav-tabs
      'data-icon',
      ])
@@ -107,6 +108,7 @@ class _Cleaner(clean.Cleaner):
         'padding', 'padding-top', 'padding-left', 'padding-bottom', 'padding-right',
         'margin', 'margin-top', 'margin-left', 'margin-bottom', 'margin-right',
         'white-space',
+        'list-style',
         # appearance
         'background-image', 'background-position', 'background-size', 'background-repeat', 'background-origin',
         # box model
@@ -378,13 +380,16 @@ def html_normalize(src, filter_callback=None, output_method="html"):
         return src
 
     # html: remove encoding attribute inside tags
-    src = re.sub(r'(<[^>]*\s)(encoding=(["\'][^"\']*?["\']|[^\s\n\r>]+)(\s[^>]*|/)?>)', "", src)
+    src = re.sub(r'(<(?=[^<>]*>)[^<>]*\s)(encoding=(["\'][^"\'<>]*?["\']|[^\s\n\r<>]+)(\s[^<>]*|/)?>)', "", src)
+    # html: remove charset declarations from meta tags, the source is already decoded
+    src = re.sub(r'(<meta\b[^<>]*?)\bcharset\s*=\s*(?:"[^"<>]*"|\'[^\'<>]*\'|[^\s"\'<>;]+)', r'\1', src, flags=re.IGNORECASE)
+
+    # On the specific case of Outlook desktop it adds unnecessary '<o:.*></o:.*>' tags which are parsed
+    # in '<p></p>' which may alter the appearance (eg. spacing) of the mail body
+    src = re.sub(r'</?o:[^<>\n]*?>', '', src)
 
     src = src.replace('--!>', '-->')
     src = re.sub(r'(<!-->|<!--->)', '<!-- -->', src)
-    # On the specific case of Outlook desktop it adds unnecessary '<o:.*></o:.*>' tags which are parsed
-    # in '<p></p>' which may alter the appearance (eg. spacing) of the mail body
-    src = re.sub(r'</?o:.*?>', '', src)
 
     try:
         doc, single_body_element = fromstring(src)
@@ -398,7 +403,10 @@ def html_normalize(src, filter_callback=None, output_method="html"):
     for el in doc.iter(tag=etree.Element):
         tag_quote(el)
 
-    doc = html.fromstring(html.tostring(doc, method=output_method))
+    serialized = html.tostring(doc, method=output_method)
+    serialized = serialized.replace(b'--!>', b'-->')
+    serialized = re.sub(rb'(<!-->|<!--->)', b'<!-- -->', serialized)
+    doc = html.fromstring(serialized)
 
     if filter_callback:
         doc = filter_callback(doc)

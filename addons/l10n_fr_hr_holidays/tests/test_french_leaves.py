@@ -292,7 +292,7 @@ class TestFrenchLeaves(TransactionCase):
         - Company works from 9 to 18 without a lunch break on Tuesday
         - Employee requests 1 day off on Monday -> duration should be 1.0
         - Employee requests 0.5 day off on Monday morning or afternoon -> duration should be 0.5
-        - Employee requests a full day off on Tuesday using a time off type in half-days -> duration should be 1.0
+        - Employee requests a full day off on Tuesday using a time type in half-days -> duration should be 1.0
         - Employee requests a half-day off on Tuesday in the morning -> duration should be 0.5
         """
         employee_calendar = self.env['resource.calendar'].create({
@@ -486,6 +486,32 @@ class TestFrenchLeaves(TransactionCase):
         self.assertEqual(leave_2.number_of_days, 5.0)
         self.assertEqual(leave_2.date_from.date(), date(2024, 10, 21))
         self.assertEqual(leave_2.date_to.date(), date(2024, 10, 27))
+
+    def test_leave_on_non_working_day(self):
+        """Check that a one day time off taken on a non-working day of the
+        employee (a Saturday for a Monday-to-Friday schedule) keeps its own
+        date range instead of being shifted onto the surrounding working days."""
+        employee_calendar = self.env['resource.calendar'].create({
+            'name': 'Employee Calendar',
+            'attendance_ids': [
+                (0, 0, {'dayofweek': weekday, 'hour_from': hour, 'hour_to': hour + 4})
+                for weekday in ['0', '1', '2', '3', '4']
+                for hour in [8, 13]
+            ],
+        })
+        self.company.resource_calendar_id = self.base_calendar
+        self.employee.resource_calendar_id = employee_calendar
+
+        # 2021-09-11 is a Saturday
+        leave = self.env['hr.leave'].with_context(leave_fast_create=True).create({
+            'name': 'Test',
+            'work_entry_type_id': self.time_off_type.id,
+            'employee_id': self.employee.id,
+            'request_date_from': '2021-09-11',
+            'request_date_to': '2021-09-11',
+        })
+        self.assertEqual(leave.date_from.date(), date(2021, 9, 11))
+        self.assertEqual(leave.date_to.date(), date(2021, 9, 11))
 
     def test_leave_flexible_employee(self):
         self.company.resource_calendar_id = self.base_calendar

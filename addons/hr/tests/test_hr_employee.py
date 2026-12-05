@@ -10,8 +10,12 @@ from odoo.fields import Domain
 from odoo.tests import Form, users, new_test_user, HttpCase, tagged, TransactionCase
 from odoo.addons.hr.tests.common import TestHrCommon
 from odoo.tools import mute_logger
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from psycopg2.errors import NotNullViolation
+
+# 1x1 px pictures, to tell an employee's own photo from its user's avatar.
+IMG_1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC'
+IMG_2 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC'
 
 
 @tagged('at_install', '-post_install')  # LEGACY at_install, fails post install
@@ -312,6 +316,26 @@ class TestHrEmployee(TestHrCommon):
         self.assertFalse(employee_A.work_contact_id)
         self.assertEqual(employee_B.work_contact_id, user.partner_id)
 
+    def test_hr_manager_link_employee_to_user(self):
+        """
+            An HR manager can link an employee to an internal user even
+            without the rights to write on users/partners.
+        """
+        hr_manager = new_test_user(self.env, login='hrm', groups='base.group_user,hr.group_hr_manager', name='HR Manager', email='hrm@example.com')
+        user = self.env['res.users'].create({
+            'name': 'Test',
+            'login': 'test',
+            'email': 'test@example.com',
+        })
+        employee = self.env['hr.employee'].create({
+            'name': 'Employee',
+            'work_email': 'employee@example.com',
+        })
+        with Form(employee.with_user(hr_manager)) as employee_form:
+            employee_form.user_id = user
+        self.assertEqual(employee.work_contact_id, user.partner_id)
+        self.assertEqual(employee.work_email, 'test@example.com')
+
     def test_availability_user_infos_employee(self):
         """ Ensure that all the user infos needed to display the avatar popover card
             are available on the model hr.employee.
@@ -425,6 +449,25 @@ class TestHrEmployee(TestHrCommon):
         self.assertEqual(new_employee.work_contact_id, user.partner_id)
         self.assertEqual(new_employee.user_id, user)
 
+    def test_change_work_email_after_removing_user(self):
+        """ The partner of a user removed from the employee is kept, but changing the work email or phone of
+            the employee doesn't change the ones of the user. """
+        user = self.env['res.users'].create({
+            'name': 'Test User',
+            'login': 'test_user',
+            'email': 'user@example.com',
+        })
+        employee = self.env['hr.employee'].create({
+            'name': 'Test User - employee',
+            'user_id': user.id,
+        })
+        employee.user_id = None
+        employee.write({'work_email': 'employee@example.com', 'work_phone': '+32 470 00 00 00'})
+        self.assertEqual(employee.work_contact_id, user.partner_id)
+        self.assertEqual(employee.work_email, 'employee@example.com')
+        self.assertEqual(user.email, 'user@example.com')
+        self.assertFalse(user.partner_id.phone)
+
     def test_change_user_on_employee_multi_company(self):
         """
             Removing user from employee keeps the link in work_contact_id in the correct company until the user
@@ -499,25 +542,45 @@ class TestHrEmployee(TestHrCommon):
         self.assertEqual(employee_norbert.image_1920.content, user_norbert.image_1920.content)
         self.assertEqual(employee_norbert.avatar_1920.content, user_norbert.avatar_1920.content)
 
+    def test_avatar_own_picture_kept_on_user_write(self):
+        # check employee's picture stays when user's avatar changes
+        user = self.env['res.users'].create({'name': 'Solal Meyer', 'login': 'solal5321'})
+        employee = self.env['hr.employee'].create({
+            'user_id': user.id,
+            'image_1920': IMG_1,
+        })
+        own_picture = employee.image_1920.content
+        self.assertNotEqual(own_picture, user.image_1920.content)
+
+        user.write({
+            'image_1920': IMG_2,
+        })
+        self.assertEqual(employee.image_1920.content, own_picture)
+
+    def test_avatar_missing_picture_set_on_user_write(self):
+        # check employee without picture still follows the user's avatar.
+        # the employee took its user's generated avatar on creation
+        self.employee_without_image.image_1920 = False
+
+        self.user_without_image.write({'image_1920': IMG_2})
+        self.assertEqual(self.employee_without_image.image_1920.content, self.user_without_image.image_1920.content)
+
     def test_badge_validation(self):
-        # check employee's barcode should be a sequence of digits and alphabets
+        # check employee's barcode should be printable ASCII characters except spaces
         employee = self.env['hr.employee'].create({
             'name': 'Badge Employee',
         })
 
         employee_form = Form(employee)
-        employee_form.barcode = 'Test@badge1'
-        with self.assertRaises(ValidationError):
-            employee_form.save()
-
-        employee_form.barcode = 'Testàë@badge'
-        with self.assertRaises(ValidationError):
-            employee_form.save()
-
-        employee_form.barcode = 'Testbadge2'
+        employee_form.barcode = 'Test@badge_1'
         employee_form.save()
 
-        self.assertEqual(employee_form.barcode, 'Testbadge2')
+        self.assertEqual(employee_form.barcode, 'Test@badge_1')
+
+        for invalid_barcode in ('Testàë@badge', 'Test badge', ' Testbadge', 'Testbadge ', 'Testbadge\n', 'A' * 19):
+            with self.subTest(barcode=invalid_barcode), self.assertRaises(ValidationError):
+                employee_form.barcode = invalid_barcode
+                employee_form.save()
 
     def test_search_hr_employee_no_access(self):
         new_user = new_test_user(self.env, 'employee')
@@ -634,6 +697,20 @@ class TestHrEmployee(TestHrCommon):
         self.assertTrue(days)
         self.assertFalse(days['2025-01-04'])
 
+    def test_unusual_days_before_contract_start(self):
+        """
+        The days of a version before the start of its contract are unusual days.
+        """
+        employee = self.env['hr.employee'].create({
+            'name': 'Employee',
+            'date_version': datetime(2025, 1, 1),
+        })
+        employee.version_id.with_context(sync_contract_dates=True).contract_date_start = datetime(2025, 1, 15)
+        days = employee._get_unusual_days(str(datetime(2025, 1, 1)), str(datetime(2025, 1, 31)))
+        # Monday 06/01/2025 is before the contract start, Monday 20/01/2025 is in contract
+        self.assertTrue(days['2025-01-06'])
+        self.assertFalse(days['2025-01-20'])
+
     def test_user_creation_from_employee_with_invalid_email(self):
         employee = self.env['hr.employee'].create({
             'name': 'Test Employee',
@@ -679,6 +756,26 @@ class TestHrEmployee(TestHrCommon):
         no_email_emp = self.env['hr.employee'].create({'name': 'No Email'})
         with self.assertRaises(ValidationError):
             no_email_emp.user_id = no_email_emp._get_or_create_light_user()
+
+    def test_employee_form_links_user_of_work_email(self):
+        user = self.env['res.users'].create({'name': 'Free', 'login': 'free_login', 'email': 'free@example.com'})
+        portal_user = self.env['res.users'].create({
+            'name': 'Portal', 'login': 'portal@example.com', 'group_ids': [Command.set(self.env.ref('base.group_portal').ids)]})
+
+        employee_form = Form(self.env['hr.employee'])
+        employee_form.name = 'Portal'
+        employee_form.work_email = portal_user.login
+        self.assertFalse(employee_form.user_id)
+        employee_form.work_email = 'Free <free@example.com>'
+        self.assertEqual(employee_form.user_id, user)
+        employee = employee_form.save()
+
+        # the user already is an employee of the company
+        employee_form = Form(self.env['hr.employee'])
+        employee_form.name = 'Other'
+        employee_form.work_email = 'free@example.com'
+        self.assertFalse(employee_form.user_id)
+        self.assertEqual(employee.user_id, user)
 
     def test_user_contact_phone_sync(self):
         partner = self.env['res.partner'].create({'name': 'Partner Test'})
@@ -858,6 +955,29 @@ class TestHrEmployee(TestHrCommon):
             if presence_state == 'out_of_working_hour':
                 self.assertEqual(employees.ids, [out_working_emp.id])
 
+    def test_unusual_days_historical_flexible_calendar(self):
+        flex_calendar = self.env['resource.calendar'].create({
+            'name': 'Flexible Calendar',
+            'calendar_type': 'undefined',
+        })
+        employee = self.env['hr.employee'].create({
+            'name': 'Test Employee',
+            'date_version': date(2025, 1, 1),
+            'contract_date_start': date(2025, 1, 1),
+            'contract_date_end': date(2025, 10, 31),
+            'resource_calendar_id': flex_calendar.id,
+            'tz': 'UTC',
+        })
+        employee.create_version({
+            'date_version': date(2025, 11, 1),
+            'resource_calendar_id': self.env.ref('resource.resource_calendar_std').id,
+        })
+
+        days = employee._get_unusual_days('2025-01-01 00:00:00', '2025-12-31 23:59:59')
+
+        self.assertFalse(days['2025-01-04'])  # Flexible Saturday
+        self.assertTrue(days['2025-11-08'])   # Fixed Saturday
+
     def test_exclude_archived_employees_from_direct_subordinate_filter(self):
         """ Test that archived subordinates aren't included when searching on child_ids. """
         employee_1, employee_2 = self.env['hr.employee'].create([
@@ -873,6 +993,27 @@ class TestHrEmployee(TestHrCommon):
 
         result = self.env['hr.employee'].search([('child_ids', '!=', False)])
         self.assertNotIn(employee_1, result)
+
+    def test_read_public_inherited_fields_without_hr_access(self):
+        """Users without access to hr.employee can read the public fields inherited from the
+        version, and searching on private fields raises an AccessError."""
+        job = self.env['hr.job'].create({'name': 'Public Job'})
+        department = self.env['hr.department'].create({'name': 'Public Department'})
+        employee = self.env['hr.employee'].create({
+            'name': 'Public Employee',
+            'job_id': job.id,
+            'job_title': 'Public Job Title',
+            'department_id': department.id,
+            'private_email': 'private@example.com',
+        })
+        internal_user = new_test_user(self.env, login='internal_user', groups='base.group_user')
+        self.env.invalidate_all()
+        employee_as_user = self.env['hr.employee'].with_user(internal_user).search([('id', '=', employee.id)])
+        self.assertEqual(employee_as_user.job_title, 'Public Job Title')
+        self.assertEqual(employee_as_user.job_id, job)
+        self.assertEqual(employee_as_user.department_id, department)
+        with self.assertRaises(AccessError):
+            self.env['hr.employee'].with_user(internal_user).search([('private_email', '!=', False)])
 
 
 @tagged('-at_install', 'post_install')

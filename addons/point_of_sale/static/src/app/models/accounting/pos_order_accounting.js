@@ -36,19 +36,37 @@ export class PosOrderAccounting extends Base {
     }
 
     get paymentAmountInCurrency() {
-        const otherCurrencyPayments = this.payment_ids.filter(
-            (payment) => payment.foreign_currency_id
-        );
-        if (!otherCurrencyPayments.length) {
-            return formatCurrency(this.totalDue, this.config.currency_id.id);
-        }
+        return this.formatAmountInCurrency(this.totalDue, this.orderCurrency);
+    }
 
-        const currency = otherCurrencyPayments[0].currency;
-        const totalOtherCurrencyAmount = otherCurrencyPayments.reduce(
-            (total, payment) => total + payment.amount_currency,
-            0
+    convertAmountToCurrency(amount, currency) {
+        return currency.convert(amount, this.currency);
+    }
+
+    /**
+     * Remaining amount to pay in the given currency, without converting back and forth
+     * through the POS currency. Positive when an amount is due, negative for change.
+     */
+    getRemainingDueCurrency(currency) {
+        let remaining = this.totalDue;
+        let amountPaidInCurrency = 0;
+        for (const paymentLine of this.payment_ids) {
+            if (!paymentLine.isDone() || paymentLine.is_change) {
+                continue;
+            }
+            if (paymentLine.currency.id === currency.id && paymentLine.amount_currency) {
+                amountPaidInCurrency += paymentLine.amount_currency;
+            } else {
+                remaining -= paymentLine.amount;
+            }
+        }
+        return currency.round(
+            this.convertAmountToCurrency(remaining, currency) - amountPaidInCurrency
         );
-        return formatCurrency(totalOtherCurrencyAmount, currency.id);
+    }
+
+    formatAmountInCurrency(amount, currency) {
+        return formatCurrency(this.convertAmountToCurrency(amount, currency), currency.id);
     }
 
     /**
@@ -231,7 +249,10 @@ export class PosOrderAccounting extends Base {
      * @param paymentMethod: The payment method of the payment to be created.
      * @returns A monetary value.
      */
-    getDefaultAmountDueToPayIn(paymentMethod) {
+    getDefaultAmountDueToPayIn(paymentMethod, currency = this.currency) {
+        if (currency.id !== this.currency.id) {
+            return this.getRemainingDueCurrency(currency);
+        }
         const amount = this.shouldRound(paymentMethod)
             ? this.config_id.rounding_method.round(this.remainingDue)
             : this.remainingDue;
@@ -343,7 +364,9 @@ export class PosOrderAccounting extends Base {
      */
     _constructPriceData(opts = {}) {
         const data = this._computeAllPrices(opts);
-        const noDiscount = this._computeAllPrices({ baseLineOpts: { discount: 0.0 }, ...opts });
+        const addedBlOpts = opts.baseLineOpts || {};
+        const ndBaseLineOpts = { ...addedBlOpts, discount: 0.0 };
+        const noDiscount = this._computeAllPrices({ ...opts, baseLineOpts: ndBaseLineOpts });
         const currency = this.currency;
 
         for (const key of Object.keys(data.baseLineByLineUuids)) {

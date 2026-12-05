@@ -10,10 +10,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~18.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-04 17:44+0000\n"
-"PO-Revision-Date: 2026-08-31 19:36+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Polish <https://translate.odoo.com/projects/odoo-s19-4/"
+"POT-Creation-Date: 2026-11-13 17:39+0000\n"
+"PO-Revision-Date: 2026-11-12 12:44+0000\n"
+"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"Language-Team: Polish <https://translate.odoo.com/projects/odoo-20/"
 "account_edi_ubl_cii/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -45,6 +45,25 @@ msgid ""
 "present in the `EAS list\n"
 "<https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/>`_.\n"
 msgstr ""
+"\n"
+"Moduł fakturowania elektronicznego\n"
+"===========================\n"
+"\n"
+"Umożliwia eksport i import formatów: E-FFF, UBL Bis 3, EHF3, NLCIUS, Factur-"
+"X (CII), XRechnung (UBL).\n"
+"Podczas generowania pliku PDF z fakturą, plik ten zostanie osadzony w pliku "
+"XML dla wszystkich formatów UBL. Pozwala to\n"
+"odbiorcy na pobranie pliku PDF wyłącznie na podstawie pliku XML. Należy "
+"pamiętać, że **format EHF3 jest w pełni zaimplementowany w standardzie UBL "
+"Bis 3** (`źródło\n"
+"<https://anskaffelser.dev/postaward/g3/spec/current/billing-3.0/norway/"
+"#_implementation>`_).\n"
+"\n"
+"Należy pamiętać, że formaty E-FFF, NLCIUS i XRechnung (UBL) są dostępne "
+"wyłącznie dla przedsiębiorstw belgijskich, holenderskich i niemieckich,\n"
+"odpowiednio. Format UBL Bis 3 jest dostępny wyłącznie dla przedsiębiorstw z "
+"krajów wymienionych na `liście EAS\n"
+"<https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/>`_.\n"
 
 #. module: account_edi_ubl_cii
 #. odoo-python
@@ -141,6 +160,12 @@ msgstr "Andorski VAT"
 
 #. module: account_edi_ubl_cii
 #. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "At least one Invoice Line is required [IBR-016]."
+msgstr "Wymagany jest przynajmniej jeden wiersz faktury [IBR-016]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
 #: code:addons/account_edi_ubl_cii/models/account_edi_common.py:0
 msgid ""
 "At least one of the following fields %(field_list)s is required on %"
@@ -194,7 +219,7 @@ msgstr "BIS3 DE (XRechnung)"
 #. module: account_edi_ubl_cii
 #: model:ir.model,name:account_edi_ubl_cii.model_account_edi_cii
 msgid "Base helpers for CII"
-msgstr ""
+msgstr "Podstawowe pomocniki dla CII"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model,name:account_edi_ubl_cii.model_account_edi_ubl
@@ -228,6 +253,32 @@ msgstr "Sieć rejestrów przedsiębiorstw"
 
 #. module: account_edi_ubl_cii
 #. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Buyer Country Code is missing [IBR-011]."
+msgstr "Brakuje kodu kraju nabywcy [IBR-011]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Buyer Electronic Address / Endpoint ID is missing [IBR-080]."
+msgstr ""
+"Brakuje elektronicznego adresu nabywcy / ID punktu końcowego [IBR-080]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Buyer Electronic Address Scheme Identifier is missing [IBR-063]."
+msgstr ""
+"Brakuje identyfikatora schematu adresu elektronicznego nabywcy [IBR-063]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Buyer Name is missing [IBR-007]."
+msgstr "Brakuje nazwy nabywcy [IBR-007]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
 #: code:addons/account_edi_ubl_cii/models/account_move.py:0
 msgid "Cannot decode origin file, try by importing it again"
 msgstr ""
@@ -238,6 +289,13 @@ msgstr ""
 #: code:addons/account_edi_ubl_cii/models/account_move.py:0
 msgid "Cannot find the origin file, try by importing it again"
 msgstr "Nie można znaleźć pliku źródłowego. Spróbuj zaimportować go ponownie."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_common.py:0
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl.py:0
+msgid "Charge"
+msgstr "Opłata"
 
 #. module: account_edi_ubl_cii
 #. odoo-python
@@ -284,6 +342,14 @@ msgstr "Konfiguruj"
 #: model:ir.model,name:account_edi_ubl_cii.model_res_partner
 msgid "Contact"
 msgstr "Kontakt"
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_common.py:0
+msgid ""
+"Could not retrieve a partner corresponding to '%s' with the same VAT and "
+"country. A new partner was created."
+msgstr ""
 
 #. module: account_edi_ubl_cii
 #. odoo-python
@@ -355,6 +421,12 @@ msgid "Croatia VAT"
 msgstr "Chorwacki VAT"
 
 #. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Currency Code is missing [IBR-005]."
+msgstr "Brakuje kodu kraju [IBR-005]."
+
+#. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9928
 msgid "Cyprus VAT"
 msgstr "Cypryjski VAT"
@@ -391,6 +463,7 @@ msgstr "Dyrekcje Komisji Europejskiej"
 
 #. module: account_edi_ubl_cii
 #. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_common.py:0
 #: code:addons/account_edi_ubl_cii/models/account_edi_ubl.py:0
 msgid "Discount"
 msgstr "Zniżka"
@@ -421,6 +494,40 @@ msgstr "Zniżka"
 #: model:ir.model.fields,field_description:account_edi_ubl_cii.field_uom_uom__display_name
 msgid "Display Name"
 msgstr "Nazwa wyświetlana"
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid ""
+"Document Allowance %(charge)s of line %(line)s: Amount is missing [IBR-031]."
+msgstr "Upust dokumentu %(charge)s w wierszu %(line)s: brak kwoty [IBR-031]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid ""
+"Document Allowance %(charge)s of line %(line)s: Reason or Reason Code is "
+"required [IBR-033]."
+msgstr ""
+"Upust dokumentu %(charge)s w wierszu %(line)s: wymagany jest powód lub kod "
+"powodu [IBR-033]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid ""
+"Document Charge %(charge)s of line %(line)s: Amount is missing [IBR-036]."
+msgstr "Opłata dokumentu %(charge)s w wierszu %(line)s: brak kwoty [IBR-036]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid ""
+"Document Charge %(charge)s of line %(line)s: Reason or Reason Code is "
+"required [IBR-038]."
+msgstr ""
+"Opłata dokumentu %(charge)s w wierszu %(line)s: wymagany jest powód lub kod "
+"powodu [IBR-038]."
 
 #. module: account_edi_ubl_cii
 #. odoo-python
@@ -511,7 +618,7 @@ msgstr "Eksport poza UE"
 #. module: account_edi_ubl_cii
 #: model:ir.model,name:account_edi_ubl_cii.model_account_edi_xml_cii
 msgid "Factur-x/ZUGFeRD CII 2.2.0"
-msgstr ""
+msgstr "Factur-x/ZUGFeRD CII 2.2.0"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__au
@@ -673,7 +780,7 @@ msgstr "Pozycje pogrupowane wg. podatku"
 #: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_bank_statement_line__has_grouped_lines
 #: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_move__has_grouped_lines
 msgid "Has Grouped Lines"
-msgstr ""
+msgstr "Posiada zgrupowane wiersze"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9910
@@ -721,7 +828,7 @@ msgstr "Islandia Kennitala"
 #. module: account_edi_ubl_cii
 #: model:ir.module.module,shortdesc:base.module_account_edi_ubl_cii
 msgid "Import/Export electronic invoices with UBL/CII"
-msgstr ""
+msgstr "Import/eksport faktur elektronicznych za pomocą UBL/CII"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__0202
@@ -746,6 +853,12 @@ msgstr ""
 #: code:addons/account_edi_ubl_cii/models/account_edi_common.py:0
 msgid "Intra-Community supply"
 msgstr "Zaopatrzenie wewnątrzwspólnotowe"
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Invoice Issue Date is missing [IBR-003]."
+msgstr "Brak daty wystawienia faktury [IBR-003]."
 
 #. module: account_edi_ubl_cii
 #: model_terms:ir.ui.view,arch_db:account_edi_ubl_cii.account_invoice_pdfa_3_facturx_metadata
@@ -783,7 +896,7 @@ msgstr "Czy obsługiwany jest kod UNECE"
 #: model:ir.model.fields,help:account_edi_ubl_cii.field_account_bank_statement_line__has_grouped_lines
 #: model:ir.model.fields,help:account_edi_ubl_cii.field_account_move__has_grouped_lines
 msgid "Is move lines Grouped"
-msgstr ""
+msgstr "Czy wiersze przesunięć są zgrupowane"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__0097
@@ -845,6 +958,49 @@ msgstr "Identyfikator podmiotu prawnego (LEI)"
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9936
 msgid "Liechtenstein VAT"
 msgstr "Liechtenstein VAT"
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Invoice line net amount is missing [IBR-024]."
+msgstr "Pozycja %s: Brakuje kwoty netto pozycji faktury [IBR-024]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Invoiced quantity is missing [IBR-022]."
+msgstr "Pozycja %s: Brakuje fakturowanej kwoty [IBR-022]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Invoiced quantity unit of measure code is missing [IBR-023]."
+msgstr ""
+"Pozycja %s: Brak kodu jednostki miary dla fakturowanej ilości [IBR-023]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Item name is missing [IBR-025]."
+msgstr "Pozycja %s: Brakuje nazwy elementu [IBR-025]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Item net price MUST NOT be negative [IBR-027]."
+msgstr "Pozycja %s: Cena netto elementu NIE MOŻE być ujemna [IBR-027]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Item net price is missing [IBR-026]."
+msgstr "Pozycja %s: Brakuje ceny netto elementu [IBR-026]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Line %s: Item tax category code is missing [IBR-SR-58]."
+msgstr "Pozycja %s: Brakuje kodu kategorii podatkowej elementu [IBR-SR-58]."
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__0200
@@ -1002,6 +1158,11 @@ msgid ""
 "met, the customer will be liable for the payment of the tax, interest, and "
 "penalties due in relation to this condition."
 msgstr ""
+"Odwrotne obciążenie: W przypadku braku pisemnego sprzeciwu w ciągu miesiąca "
+"od otrzymania faktury uznaje się, że klient potwierdza, iż jest podatnikiem "
+"zobowiązanym do składania okresowych deklaracji podatkowych. Jeśli warunek "
+"ten nie zostanie spełniony, klient będzie zobowiązany do zapłaty podatku, "
+"odsetek i kar należnych w związku z tym warunkiem."
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9947
@@ -1076,6 +1237,32 @@ msgstr "Numer identyfikacji podatkowej SK (DIČ)"
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9951
 msgid "San Marino VAT"
 msgstr "San Marino VAT"
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Seller Country Code is missing [IBR-009]."
+msgstr "Brakuje kodu kraju sprzedawcy [IBR-009]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Seller Electronic Address / Endpoint ID is missing [IBR-081]."
+msgstr ""
+"Brakuje adresu elektronicznego / ID punktu końcowego sprzedawcy [IBR-081]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Seller Electronic Address Scheme Identifier is missing [IBR-062]."
+msgstr ""
+"Brakuje identyfikatora schematu adresu elektronicznego sprzedawcy [IBR-062]."
+
+#. module: account_edi_ubl_cii
+#. odoo-python
+#: code:addons/account_edi_ubl_cii/models/account_edi_ubl_pint.py:0
+msgid "Seller Name is missing [IBR-006]."
+msgstr "Brakuje nazwy sprzedawcy [IBR-006]."
 
 #. module: account_edi_ubl_cii
 #: model:ir.model,name:account_edi_ubl_cii.model_account_move_send_wizard
@@ -1374,6 +1561,16 @@ msgstr "Kod UN/ECE"
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9959
 msgid "USA EIN"
 msgstr "USA EIN"
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_available_tax_category_codes
+msgid "Ubl Cii Available Tax Category Codes"
+msgstr ""
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_available_tax_exemption_reason_codes
+msgid "Ubl Cii Available Tax Exemption Reason Codes"
+msgstr ""
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_requires_exemption_reason
@@ -2147,7 +2344,7 @@ msgstr ""
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-f
 msgid "VATEX-FR-F - Second-hand sales"
-msgstr ""
+msgstr "VATEX-FR-F – Sprzedaż towarów używanych"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-franchise
@@ -2157,12 +2354,12 @@ msgstr "VATEX-FR-FRANCHISE - Francja; krajowa franczyza VAT w podstawie"
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-i
 msgid "VATEX-FR-I - Sales of works of art"
-msgstr ""
+msgstr "VATEX-FR-I – Sprzedaż dzieł sztuki"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-j
 msgid "VATEX-FR-J - Sales of antiques"
-msgstr ""
+msgstr "VATEX-FR-J – Sprzedaż antyków"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__routing_scheme__9953
@@ -2207,7 +2404,7 @@ msgstr "Można grupować tylko wiersze faktury"
 #. odoo-python
 #: code:addons/account_edi_ubl_cii/models/account_move.py:0
 msgid "You need at least two lines to group them."
-msgstr ""
+msgstr "Potrzebujesz co najmniej dwóch wierszy, aby je zgrupować."
 
 #. module: account_edi_ubl_cii
 #. odoo-python
@@ -2267,70 +2464,72 @@ msgstr "fx"
 msgid "urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#"
 msgstr "urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#"
 
-msgid ""
-"%s should have a KVK or OIN number set in Company ID field or as Peppol e-"
-"address (EAS code 0106 or 0190)."
-msgstr ""
-"%s powinien mieć numer KVK lub OIN skonfigurowany w polu ID Firmy lub jako e-"
-"adres Peppol (EAS numer 0106 lub 0190)."
+#~ msgid ""
+#~ "%s should have a KVK or OIN number set in Company ID field or as Peppol e-"
+#~ "address (EAS code 0106 or 0190)."
+#~ msgstr ""
+#~ "%s powinien mieć numer KVK lub OIN skonfigurowany w polu ID Firmy lub "
+#~ "jako e-adres Peppol (EAS numer 0106 lub 0190)."
 
-msgid "%s should have a valid KBO/BCE number in the Company ID field"
-msgstr "%s powinna mieć ważny numer KBO/BCE w polu ID firmy"
+#~ msgid "%s should have a valid KBO/BCE number in the Company ID field"
+#~ msgstr "%s powinna mieć ważny numer KBO/BCE w polu ID firmy"
 
-msgid "Available Peppol Eas"
-msgstr "Dostępne Peppol Eas"
+#~ msgid "Available Peppol Eas"
+#~ msgstr "Dostępne Peppol Eas"
 
-msgid ""
-"Code used to identify the Endpoint for BIS Billing 3.0 and its derivatives.\n"
-"             List available at https://docs.peppol.eu/poacc/billing/3.0/"
-"codelist/eas/"
-msgstr ""
-"Kod używany do identyfikacji punktu końcowego dla BIS Billing 3.0 i jego "
-"pochodnych.\n"
-"             Lista dostępna pod adresem https://docs.peppol.eu/poacc/billing/"
-"3.0/codelist/eas/"
+#~ msgid ""
+#~ "Code used to identify the Endpoint for BIS Billing 3.0 and its "
+#~ "derivatives.\n"
+#~ "             List available at https://docs.peppol.eu/poacc/billing/3.0/"
+#~ "codelist/eas/"
+#~ msgstr ""
+#~ "Kod używany do identyfikacji punktu końcowego dla BIS Billing 3.0 i jego "
+#~ "pochodnych.\n"
+#~ "             Lista dostępna pod adresem https://docs.peppol.eu/poacc/"
+#~ "billing/3.0/codelist/eas/"
 
-msgid "Export XML"
-msgstr "Wyeksportuj XML"
+#~ msgid "Export XML"
+#~ msgstr "Wyeksportuj XML"
 
-msgid "Is Peppol Edi Format"
-msgstr "Jest formatem EDI Peppol"
+#~ msgid "Is Peppol Edi Format"
+#~ msgstr "Jest formatem EDI Peppol"
 
-msgid "Peppol Endpoint"
-msgstr "Punkt końcowy Peppol"
+#~ msgid "Peppol Endpoint"
+#~ msgstr "Punkt końcowy Peppol"
 
-msgid "Peppol ID"
-msgstr "Peppol ID"
+#~ msgid "Peppol ID"
+#~ msgstr "Peppol ID"
 
-msgid ""
-"The Peppol endpoint (%s) is not valid. It should contain only letters and "
-"digit."
-msgstr ""
-"Punkt końcowy Peppol (%s) jest nieprawidłowy. Powinien zawierać jedynie "
-"litery i cyfrę."
+#~ msgid ""
+#~ "The Peppol endpoint (%s) is not valid. It should contain only letters and "
+#~ "digit."
+#~ msgstr ""
+#~ "Punkt końcowy Peppol (%s) jest nieprawidłowy. Powinien zawierać jedynie "
+#~ "litery i cyfrę."
 
-msgid ""
-"The Peppol endpoint is not valid. It should contain exactly 10 digits "
-"(Company Registry number).The expected format is: 1234567890"
-msgstr ""
-"Punkt końcowy Peppol jest nieprawidłowy. Powinien zawierać dokładnie 10 cyfr "
-"(numer rejestru firmy). Oczekiwany format to: 1234567890"
+#~ msgid ""
+#~ "The Peppol endpoint is not valid. It should contain exactly 10 digits "
+#~ "(Company Registry number).The expected format is: 1234567890"
+#~ msgstr ""
+#~ "Punkt końcowy Peppol jest nieprawidłowy. Powinien zawierać dokładnie 10 "
+#~ "cyfr (numer rejestru firmy). Oczekiwany format to: 1234567890"
 
-msgid "The Peppol endpoint is not valid. The expected format is: 0239843188"
-msgstr ""
-"Punkt końcowy Peppol jest nieprawidłowy. Oczekiwany format to: 1234567890"
+#~ msgid "The Peppol endpoint is not valid. The expected format is: 0239843188"
+#~ msgstr ""
+#~ "Punkt końcowy Peppol jest nieprawidłowy. Oczekiwany format to: 1234567890"
 
-msgid ""
-"The Peppol endpoint is not valid. The expected format is: 73282932000074"
-msgstr ""
-"Punkt końcowy Peppol jest nieprawidłowy. Oczekiwany format to: 73282932000074"
+#~ msgid ""
+#~ "The Peppol endpoint is not valid. The expected format is: 73282932000074"
+#~ msgstr ""
+#~ "Punkt końcowy Peppol jest nieprawidłowy. Oczekiwany format to: "
+#~ "73282932000074"
 
-msgid ""
-"Unique identifier used by the BIS Billing 3.0 and its derivatives, also "
-"known as 'Endpoint ID'."
-msgstr ""
-"Unikalny identyfikator używany przez BIS Billing 3.0 i jego pochodne, znany "
-"również jako „Endpoint ID”."
+#~ msgid ""
+#~ "Unique identifier used by the BIS Billing 3.0 and its derivatives, also "
+#~ "known as 'Endpoint ID'."
+#~ msgstr ""
+#~ "Unikalny identyfikator używany przez BIS Billing 3.0 i jego pochodne, "
+#~ "znany również jako „Endpoint ID”."
 
-msgid "EN 16931"
-msgstr "EN 16931"
+#~ msgid "EN 16931"
+#~ msgstr "EN 16931"

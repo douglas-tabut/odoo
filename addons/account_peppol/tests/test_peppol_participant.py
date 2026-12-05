@@ -91,15 +91,10 @@ class TestPeppolParticipant(TransactionCase):
             self.assertEqual(wizard_form.peppol_endpoint, '0239843188')
             self.assertEqual(wizard_form.edi_mode, 'test')
             self.assertEqual(wizard_form.contact_email, 'yourcompany@test.example.com')
-            self.assertEqual(wizard_form.phone_number, '+32483123456')
             self.assertFalse(wizard_form.use_parent_connection)
             # No authentication required in test mode: the plain "Activate" button is shown.
             self.assertTrue(wizard_form.display_no_auth_buttons)
             self.assertFalse(wizard_form.display_itsme_login)
-
-            # The onchange normalizes the phone number
-            wizard_form.phone_number = '+32 483 12 34 56'
-            self.assertEqual(wizard_form.phone_number, '+32483123456')
 
             wizard = wizard_form.save()
             self.assertTrue(wizard.smp_registration)
@@ -165,7 +160,7 @@ class TestPeppolParticipant(TransactionCase):
             mock_can_connect(),
             mock_connect(peppol_state='rejected'),
             mock_lookup_not_found(peppol_identifier='0208:0239843188'),
-            self.assertRaisesRegex(UserError, "There was an issue with the Peppol Participant"),
+            self.assertRaisesRegex(UserError, "Unable to register, please contact our support team at peppol.support@odoo.com."),
         ):
             wizard = self.env['peppol.registration'].create({})
             self.assertRecordValues(wizard, [{'smp_registration': True}])
@@ -211,7 +206,7 @@ class TestPeppolParticipant(TransactionCase):
         }])
 
         wizard.write({
-            'contact_email': "turlututu@tsointsoin",
+            'contact_email': "turlututu@tsointsoin.com",
             'phone_number': "+3236656565",
             'peppol_eas': '0208',
             'peppol_endpoint': '0239843188',
@@ -228,7 +223,7 @@ class TestPeppolParticipant(TransactionCase):
         self.assertRecordValues(branch, [{
             'peppol_parent_company_id': False,
             'routing_identifier': '0208:0477472701',
-            'account_peppol_contact_email': "turlututu@tsointsoin",
+            'account_peppol_contact_email': "turlututu@tsointsoin.com",
             'account_peppol_phone_number': "+3236656565",
         }])
 
@@ -459,30 +454,6 @@ class TestPeppolParticipant(TransactionCase):
             'routing_identifier': '0088:9780471117094',
         }])
 
-    def test_do_not_recompute_routing_for_valid_peppol_partner(self):
-        """A partner whose Peppol status is 'valid' keeps its routing scheme/endpoint,
-        even when a field the routing identifier depends on changes.
-        """
-        partner = self.env['res.partner'].create({
-            'name': 'Valid Peppol Partner',
-            'country_id': self.env.ref('base.be').id,
-            'invoice_edi_format': 'ubl_bis3',
-        })
-        partner.routing_identifier = '0208:0475646428'
-
-        with mock_lookup_success(peppol_identifier='0208:0475646428'):
-            partner.button_account_peppol_check_partner_endpoint()
-        self.assertEqual(partner.peppol_verification_state, 'valid')
-
-        # Setting a VAT would normally recompute the routing scheme/endpoint (to
-        # '0208'/'0477472701'), but the partner is a valid Peppol participant whose
-        # scheme/endpoint are already set, so its routing must be left untouched.
-        partner.vat = 'BE0477472701'
-        self.assertRecordValues(partner, [{
-            'routing_scheme': '0208',
-            'routing_endpoint': '0475646428',
-        }])
-
     def test_recompute_routing_for_unverified_peppol_partner(self):
         """A partner whose Peppol status is not 'valid' still has its routing
         scheme/endpoint recomputed when a routing dependency changes.
@@ -501,4 +472,25 @@ class TestPeppolParticipant(TransactionCase):
         self.assertRecordValues(partner, [{
             'routing_scheme': '0208',
             'routing_endpoint': '0477472701',
+        }])
+
+    def test_routing_endpoint_recompute_for_valid_peppol_partner(self):
+        """A partner already verified on Peppol still gets its routing
+        scheme/endpoint updated when its VAT changes."""
+        partner = self.env['res.partner'].create({
+            'name': 'Valid Peppol Partner',
+            'country_id': self.env.ref('base.be').id,
+            'vat': 'BE0411905847',
+            'invoice_edi_format': 'ubl_bis3',
+            'peppol_verification_state': 'valid',
+        })
+        self.assertRecordValues(partner, [{
+            'routing_scheme': '0208',
+            'routing_endpoint': '0411905847',
+        }])
+
+        partner.vat = 'BE0691480435'
+        self.assertRecordValues(partner, [{
+            'routing_scheme': '0208',
+            'routing_endpoint': '0691480435',
         }])
