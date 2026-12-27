@@ -215,6 +215,7 @@ export class ClosePosPopup extends Component {
         try {
             const context = {
                 device_identifier: this.pos.device.identifier,
+                closing_notes: this.state.notes,
             };
             const amountByPaymentMethod = Object.entries(this.state.payments).reduce(
                 (acc, [id, { counted }]) => {
@@ -223,12 +224,18 @@ export class ClosePosPopup extends Component {
                 },
                 {}
             );
-            const response = await this.pos.data.call(
-                "pos.session",
-                "close_session_from_ui",
-                [this.pos.session.id, amountByPaymentMethod],
-                { context }
-            );
+            let response;
+            this.ui.block();
+            try {
+                response = await this.pos.data.call(
+                    "pos.session",
+                    "close_session_from_ui",
+                    [this.pos.session.id, amountByPaymentMethod],
+                    { context }
+                );
+            } finally {
+                this.ui.unblock();
+            }
             if (!response.status) {
                 return this.handleClosingError(response);
             }

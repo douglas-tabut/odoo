@@ -21,11 +21,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-19 09:19+0000\n"
+"POT-Creation-Date: 2026-12-18 17:48+0000\n"
+"PO-Revision-Date: 2026-12-24 04:33+0000\n"
 "Last-Translator: Nusara Boonma <nuboo@odoo.com>\n"
-"Language-Team: Thai <https://translate.odoo.com/projects/odoo-20/account/th/"
-">\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-20/account/th/>"
+"\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -128,7 +128,7 @@ msgstr " ใช้ได้จนถึง %s"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment__reconciled_statement_lines_count
 msgid "# Reconciled Bank Transactions"
-msgstr ""
+msgstr "# จำนวนรายการธนาคารที่กระทบยอดแล้ว"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment__reconciled_bills_count
@@ -233,6 +233,8 @@ msgid ""
 "To be consistent, the journal entry must always have exactly one suspense "
 "line."
 msgstr ""
+"%(move)s อยู่ในสถานะที่ไม่ถูกต้องเกี่ยวกับรายการธนาคารที่เกี่ยวข้อง\n"
+"เพื่อให้สอดคล้องกัน รายการสมุดรายวันต้องมีบรรทัดบัญชีพักบรรทัดเดียวเสมอ"
 
 #. module: account
 #. odoo-python
@@ -312,6 +314,7 @@ msgid "'%(filename)s' (type=%(type)s)"
 msgstr "'%(filename)s' (ประเภท=%(type)s)"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_financial_year_op__company_vat_disabled_available
 #: model:ir.model.fields,field_description:account.field_res_company__vat_disabled_available
 msgid "'Not Subject to VAT' Available"
 msgstr "'ไม่รวมภาษีมูลค่าเพิ่ม' มีให้บริการ"
@@ -323,6 +326,8 @@ msgid ""
 "'active' field of account.report shouldn't be directly written to in data "
 "files. Use active_fallback. (Detected while loading %(file_path)s)"
 msgstr ""
+"ไม่ควรเขียนฟิลด์ 'active' ของ account.report โดยตรงในไฟล์ข้อมูล แต่ให้ใช้ "
+"active_fallback แทน (ตรวจพบขณะโหลด %(file_path)s)"
 
 #. module: account
 #: model:ir.actions.server,name:account.action_move_block_payment
@@ -504,6 +509,8 @@ msgid ""
 "<b>%(count)s</b> - Installment of <b>%(amount)s</b> due on <b style='color: "
 "#704A66;'>%(date)s</b>"
 msgstr ""
+"<b>%(count)s</b> - งวดชำระจำนวน <b>%(amount)s</b> ครบกำหนดวันที่ <b "
+"style='color: #704A66;'>%(date)s</b>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
@@ -558,6 +565,48 @@ msgid ""
 "        </div>\n"
 "                    "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"            <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                เรียน\n"
+"                <t t-if=\"object.partner_id.parent_id\">\n"
+"                    <t t-out=\"object.partner_id.name or ''\">Brandon "
+"Freeman</t> (<t t-out=\"object.partner_id.parent_id.name or ''\">Azure "
+"Interior</t>),\n"
+"                </t>\n"
+"                <t t-else=\"\">\n"
+"                    <t t-out=\"object.partner_id.name or ''\">Brandon "
+"Freeman</t>,\n"
+"                </t>\n"
+"                <br><br>\n"
+"                ขออนุญาตแจ้งเกี่ยวกับ\n"
+"                <t t-if=\"object.name\">\n"
+"                    ใบลดหนี้แบบออกใบแจ้งหนี้ด้วยตนเอง <span style=\"font-"
+"weight:bold;\" t-out=\"object.name or ''\">RINV/2021/05/0001</span> ของคุณ\n"
+"                </t>\n"
+"                <t t-else=\"\">\n"
+"                    ใบลดหนี้แบบออกใบแจ้งหนี้ด้วยตนเองของคุณ\n"
+"                </t>\n"
+"                <t t-if=\"object.invoice_origin\">\n"
+"                    (หมายเลขอ้างอิง: <t t-out=\"object.invoice_origin or ''\">"
+"SUB003</t>)\n"
+"                </t>\n"
+"                เป็นจำนวนเงิน <span style=\"font-weight:bold;\" t-"
+"out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ "
+"143,750.00</span>\n"
+"                จาก <t t-out=\"object.company_id.name or ''\">YourCompany</t>"
+"\n"
+"                <br><br>\n"
+"                หากคุณมีคำถามเพิ่มเติม โปรดติดต่อเราได้ทันที\n"
+"                <t t-if=\"not is_html_empty(object.invoice_user_id.signature)"
+"\">\n"
+"                    <br><br>\n"
+"                    <div data-o-mail-quote=\"1\">--<br data-o-mail-"
+"quote=\"1\"><t t-out=\"object.invoice_user_id.signature or ''\">Mitchell "
+"Admin</t></div>\n"
+"                </t>\n"
+"            </p>\n"
+"        </div>\n"
+"                    "
 
 #. module: account
 #: model:mail.template,body_html:account.email_template_edi_invoice
@@ -622,6 +671,64 @@ msgid ""
 "</div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        เรียน\n"
+"        <t t-if=\"object.partner_id.parent_id\">\n"
+"            <t t-if=\"object.partner_id.name\">\n"
+"                <t t-out=\"object.partner_id.name\">Brandon Freeman</t> (<t "
+"t-out=\"object.partner_id.parent_id.name or ''\">Azure Interior</t>),\n"
+"            </t>\n"
+"            <t t-else=\"\">\n"
+"                <t t-out=\"object.partner_id.parent_id.name or ''\">Azure "
+"Interior</t>,\n"
+"            </t>\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,\n"
+"        </t>\n"
+"        <br><br>\n"
+"        ขออนุญาตแจ้งเกี่ยวกับ\n"
+"        <t t-if=\"object.name\">\n"
+"            ใบแจ้งหนี้ <span style=\"font-weight:bold;\" t-out=\"object.name or "
+"''\">INV/2021/05/0005</span> ของคุณ\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            ใบแจ้งหนี้ของคุณ\n"
+"        </t>\n"
+"        <t t-if=\"object.invoice_origin\">\n"
+"            (หมายเลขอ้างอิง: <t t-out=\"object.invoice_origin or ''\">SUB003</"
+"t>)\n"
+"        </t>\n"
+"        เป็นจำนวนเงิน <span style=\"font-weight:bold;\" t-out=\"format_amount"
+"(object.amount_total, object.currency_id) or ''\">$ 143,750.00</span>\n"
+"        จาก <t t-out=\"object.company_id.name or ''\">YourCompany</t>\n"
+"        <t t-if=\"object.payment_state in ('paid', 'in_payment')\">\n"
+"            ใบแจ้งหนี้นี้ได้รับการชำระเงินแล้ว\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            โปรดชำระเงินตามความสะดวกของคุณโดยเร็วที่สุด\n"
+"            <t t-if=\"object.payment_reference\">\n"
+"                <br><br>\n"
+"                โปรดระบุข้อความต่อไปนี้ในการชำระเงินของคุณ: <strong t-"
+"out=\"object.payment_reference or ''\">INV/2021/05/0005</strong>\n"
+"                <t t-if=\"object.partner_bank_id\">\n"
+"                    เข้าบัญชี <strong t-"
+"out=\"object.partner_bank_id.account_number\"></strong>\n"
+"                </t>\n"
+"                \n"
+"            </t>\n"
+"        </t>\n"
+"        <br><br>\n"
+"        หากคุณมีคำถามเพิ่มเติม โปรดติดต่อเราได้ทันที\n"
+"        <t t-if=\"not is_html_empty(object.invoice_user_id.signature)\">\n"
+"            <br><br>\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-"
+"out=\"object.invoice_user_id.signature or ''\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
 
 #. module: account
 #: model:mail.template,body_html:account.email_template_edi_self_billing_invoice
@@ -673,6 +780,51 @@ msgid ""
 "</div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        เรียน\n"
+"        <t t-if=\"object.partner_id.parent_id\">\n"
+"            <t t-if=\"object.partner_id.name\">\n"
+"                <t t-out=\"object.partner_id.name\">Brandon Freeman</t> (<t "
+"t-out=\"object.partner_id.parent_id.name or ''\">Azure Interior</t>),\n"
+"            </t>\n"
+"            <t t-else=\"\">\n"
+"                <t t-out=\"object.partner_id.parent_id.name or ''\">Azure "
+"Interior</t>,\n"
+"            </t>\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,\n"
+"        </t>\n"
+"        <br><br>\n"
+"        ขออนุญาตแจ้งเกี่ยวกับ\n"
+"        <t t-if=\"object.name\">\n"
+"            ใบแจ้งหนี้แบบออกใบแจ้งหนี้ด้วยตนเอง <span style=\"font-weight:bold;\" t-"
+"out=\"object.name or ''\">INV/2021/05/0005</span> ของคุณ\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            ใบแจ้งหนี้แบบออกใบแจ้งหนี้ด้วยตนเองของคุณ\n"
+"        </t>\n"
+"        <t t-if=\"object.invoice_origin\">\n"
+"            (หมายเลขอ้างอิง: <t t-out=\"object.invoice_origin or ''\">SUB003</"
+"t>)\n"
+"        </t>\n"
+"        เป็นจำนวนเงิน <span style=\"font-weight:bold;\" t-out=\"format_amount"
+"(object.amount_total, object.currency_id) or ''\">$ 143,750.00</span>\n"
+"        จาก <t t-out=\"object.company_id.name or ''\">YourCompany</t>\n"
+"        <t t-if=\"object.payment_state in ('paid', 'in_payment')\">\n"
+"            ใบแจ้งหนี้แบบออกใบแจ้งหนี้ด้วยตนเองนี้ได้รับการชำระเงินแล้ว\n"
+"        </t>\n"
+"        <br><br>\n"
+"        หากคุณมีคำถามเพิ่มเติม โปรดติดต่อเราได้ทันที\n"
+"        <t t-if=\"not is_html_empty(object.invoice_user_id.signature)\">\n"
+"            <br><br>\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-"
+"out=\"object.invoice_user_id.signature or ''\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
 
 #. module: account
 #: model:mail.template,body_html:account.email_template_edi_credit_note
@@ -715,6 +867,42 @@ msgid ""
 "</div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        เรียน\n"
+"        <t t-if=\"object.partner_id.parent_id\">\n"
+"            <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t> "
+"(<t t-out=\"object.partner_id.parent_id.name or ''\">Azure Interior</t>),\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,\n"
+"        </t>\n"
+"        <br><br>\n"
+"        ขออนุญาตแจ้งเกี่ยวกับ\n"
+"        <t t-if=\"object.name\">\n"
+"            ใบลดหนี้ <span style=\"font-weight:bold;\" t-out=\"object.name or "
+"''\">RINV/2021/05/0001</span> ของคุณ\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            ใบลดหนี้ของคุณ\n"
+"        </t>\n"
+"        <t t-if=\"object.invoice_origin\">\n"
+"            (หมายเลขอ้างอิง: <t t-out=\"object.invoice_origin or ''\">SUB003</"
+"t>)\n"
+"        </t>\n"
+"        เป็นจำนวนเงิน <span style=\"font-weight:bold;\" t-out=\"format_amount"
+"(object.amount_total, object.currency_id) or ''\">$ 143,750.00</span>\n"
+"        จาก <t t-out=\"object.company_id.name or ''\">YourCompany</t>\n"
+"        <br><br>\n"
+"        หากคุณมีคำถามเพิ่มเติม โปรดติดต่อเราได้ทันที\n"
+"        <t t-if=\"not is_html_empty(object.invoice_user_id.signature)\">\n"
+"            <br><br>\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-"
+"out=\"object.invoice_user_id.signature or ''\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
 
 #. module: account
 #: model:mail.template,body_html:account.mail_template_data_payment_receipt
@@ -748,6 +936,34 @@ msgid ""
 "    </p>\n"
 "</div>\n"
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        เรียน <t t-out=\"object.partner_id.name or ''\">Azure Interior</t><br>"
+"<br>\n"
+"        <t t-if=\"object.partner_type == 'customer' and object.payment_type "
+"== 'outbound'\">เราได้ดำเนินการคืนเงินของคุณเป็นจำนวน</t>\n"
+"        <t t-elif=\"object.partner_type == 'supplier' and "
+"object.payment_type == 'outbound'\">เราได้ดำเนินการชำระเงินของคุณเป็นจำนวน</t>\n"
+"        <t t-elif=\"object.partner_type == 'supplier' and "
+"object.payment_type == 'inbound'\">ขอขอบคุณสำหรับการคืนเงินเป็นจำนวน</t>\n"
+"        <t t-else=\"\">ขอขอบคุณสำหรับการชำระเงินเป็นจำนวน</t> <span style=\"font-"
+"weight:bold;\" t-out=\"format_amount(object.amount, object.currency_id) or "
+"''\">$ 10.00</span>\n"
+"        โปรดดู <t t-out=\"object.payment_receipt_title.lower()\">ใบเสร็จรับเงิน</"
+"t> <span t-if=\"object.name\" style=\"font-weight:bold;\" t-"
+"out=\"object.name.replace('/','-')\">BNK1-2021-05-0002</span> จาก <t t-"
+"out=\"object.company_id.name or ''\">YourCompany</t>\n"
+"        <br><br>\n"
+"        หากคุณมีคำถามเพิ่มเติม โปรดติดต่อเราได้ทันที\n"
+"        <br><br>\n"
+"        ขอแสดงความนับถือ\n"
+"        <t t-if=\"not is_html_empty(user.signature)\">\n"
+"            <br><br>\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-"
+"out=\"user.signature or ''\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_home_menu_invoice
@@ -760,11 +976,12 @@ msgid ""
 "<i class=\"o_button_icon oi me-2\" data-icon=\"east\"/> Configure Alias "
 "Domain"
 msgstr ""
+"<i class=\"o_button_icon oi me-2\" data-icon=\"east\"/> กำหนดค่าโดเมนอีเมลสำรอง"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.address_form_additional_identifiers
 msgid "<i class=\"oi me-1\" data-icon=\"add\"/>Add identifier"
-msgstr ""
+msgstr "<i class=\"oi me-1\" data-icon=\"add\"/>เพิ่มตัวระบุ"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_terms_conditions_setting_banner
@@ -780,6 +997,11 @@ msgid ""
 "                            <span class=\"text-danger\" "
 "invisible=\"duplicated_ref_ids.length &gt; 1\">Delete duplicate</span>"
 msgstr ""
+"<i class=\"oi oi-filled text-danger\" data-icon=\"delete\"/>\n"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length == 1\">ลบข้อมูลที่ซ้ำกันทั้งหมด</span>\n"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length &gt; 1\">ลบข้อมูลที่ซ้ำกัน</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_invoices
@@ -965,8 +1187,23 @@ msgid ""
 "                                <span class=\"o_stat_text\" "
 "invisible=\"move_type != 'in_refund'\">Vendor Bill</span>\n"
 "                                <span class=\"o_stat_text\" "
-"invisible=\"move_type != 'entry'\">Journal Entry</span>"
+"invisible=\"move_type != 'entry'\">Journal Entry</span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type not in ('out_invoice', 'out_receipt')\">Credit Note</"
+"span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type not in ('in_invoice', 'in_receipt')\">Refund</span>"
 msgstr ""
+"<span class=\"o_stat_text\" invisible=\"move_type != 'out_refund'\">ใบแจ้งหนี้</"
+"span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type != 'in_refund'\">บิลผู้ขาย</span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type != 'entry'\">รายการบันทึกบัญชี</span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type not in ('out_invoice', 'out_receipt')\">ใบลดหนี้</span>\n"
+"                                <span class=\"o_stat_text\" "
+"invisible=\"move_type not in ('in_invoice', 'in_receipt')\">คืนเงิน</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_lock_exception_form
@@ -1260,11 +1497,6 @@ msgstr "<span>เลขที่ใบแจ้งหนี้</span>"
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "<span>New</span>"
 msgstr "<span>ใหม่</span>"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.setup_financial_year_opening_form
-msgid "<span>Not Subject to VAT</span>"
-msgstr ""
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
@@ -2357,6 +2589,8 @@ msgid ""
 "A statement (%(statement_name)s) belonging to a hashed journal (%"
 "(journal_code)s) cannot be draft."
 msgstr ""
+"ใบแจ้งยอด (%(statement_name)s) ที่อยู่ในสมุดรายวันแบบแฮช (%(journal_code)s) ไม่สามารถ"
+"เป็นฉบับร่างได้"
 
 #. module: account
 #. odoo-python
@@ -8415,6 +8649,12 @@ msgid "EU Intra-community Distance Selling"
 msgstr "การขายทางไกลภายในคอมมูนิตี้ของสหภาพยุโรป"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/res_config_settings.py:0
+msgid "EU OSS tax mapping has been successfully activated and updated."
+msgstr ""
+
+#. module: account
 #: model:account.incoterms,name:account.incoterm_EXW
 msgid "EX WORKS"
 msgstr "EX WORKS"
@@ -9682,6 +9922,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_search
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
+#: model_terms:ir.ui.view,arch_db:account.view_partner_bank_search_inherit
 msgid "Future Activities"
 msgstr "กิจกรรมในอนาคต"
 
@@ -11360,7 +11601,7 @@ msgstr "การแจ้งหนี้"
 #. module: account
 #: model:ir.module.module,summary:base.module_account
 msgid "Invoices & Payments"
-msgstr ""
+msgstr "การออกใบแจ้งหนี้และการชำระเงิน"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_home_menu_invoice
@@ -12166,6 +12407,7 @@ msgstr "ล่าช้า"
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_search
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
+#: model_terms:ir.ui.view,arch_db:account.view_partner_bank_search_inherit
 msgid "Late Activities"
 msgstr "กิจกรรมล่าสุด"
 
@@ -13071,6 +13313,7 @@ msgstr "ตัวคูณขึ้นอยู่กับประเภทข
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_search
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
+#: model_terms:ir.ui.view,arch_db:account.view_partner_bank_search_inherit
 msgid "My Activities"
 msgstr "กิจกรรมของฉัน"
 
@@ -13450,6 +13693,11 @@ msgstr "ไม่ใช่เจ้าหนี้การค้า"
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "Non Trade Receivable"
 msgstr "ไม่ใช่ลูกหนี้การค้า"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_search
+msgid "Non-Trade Accounts"
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_account__account_type__asset_non_current
@@ -16325,6 +16573,11 @@ msgstr "การกลับรายการของ: %(move_name)s, %(reaso
 #: code:addons/account/wizard/accrued_orders.py:0
 msgid "Reversal of: %s"
 msgstr "การกลับรายการของ:%s"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_move_form
+msgid "Reversals"
+msgstr ""
 
 #. module: account
 #: model:ir.actions.act_window,name:account.action_view_account_move_reversal
@@ -19507,11 +19760,6 @@ msgid "The sections defined on a report cannot have sections themselves."
 msgstr "ส่วนที่ได้กำหนดไว้ในรายงานไม่สามารถมีส่วนต่างๆได้เอง"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
-msgid "The selected"
-msgstr ""
-
-#. module: account
 #: model:ir.model.fields,help:account.field_account_secure_entries_wizard__hash_date
 msgid "The selected Date"
 msgstr "วันที่เลือก"
@@ -20293,6 +20541,7 @@ msgstr "วันนี้"
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_search
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
+#: model_terms:ir.ui.view,arch_db:account.view_partner_bank_search_inherit
 msgid "Today Activities"
 msgstr "กิจกรรมวันนี้"
 
@@ -22447,12 +22696,6 @@ msgid "[Partner id]"
 msgstr ""
 
 #. module: account
-#. odoo-python
-#: code:addons/account/models/account_move.py:0
-msgid "account.move.line"
-msgstr ""
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid "activate the currency of the bill"
 msgstr "เปิดใช้งานสกุลเงินของการเรียกเก็บเงิน"
@@ -22481,11 +22724,6 @@ msgstr "จำนวนเงินสำหรับ"
 #. odoo-javascript
 #: code:addons/account/static/src/components/invoice_guide/invoice_guide.xml:0
 msgid "and"
-msgstr ""
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
-msgid "and will not be posted automatically."
 msgstr ""
 
 #. module: account
@@ -22684,19 +22922,6 @@ msgid "here"
 msgstr "ที่นี้"
 
 #. module: account
-#. odoo-python
-#: code:addons/account/models/account_journal.py:0
-#: code:addons/account/models/account_journal_dashboard.py:0
-#: code:addons/account/models/account_move.py:0
-#: code:addons/account/models/account_move_line.py:0
-#: code:addons/account/models/company.py:0
-#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
-#: code:addons/account/wizard/account_secure_entries_wizard.py:0
-#: code:addons/account/wizard/accrued_orders.py:0
-msgid "id"
-msgstr "ไอดี"
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid "in"
 msgstr "in"
@@ -22707,12 +22932,6 @@ msgid ""
 "in its entirety and does not include any costs relating to the legislation "
 "of the country in which the client is located."
 msgstr "ทั้งหมดและไม่รวมค่าใช้จ่ายที่เกี่ยวข้องกับกฎหมายของประเทศที่ลูกค้าตั้งอยู่"
-
-#. module: account
-#. odoo-python
-#: code:addons/account/controllers/portal.py:0
-msgid "in_invoice"
-msgstr ""
 
 #. module: account
 #. odoo-javascript
@@ -22747,12 +22966,6 @@ msgstr "รายการด้านล่างสำหรับลูกค
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid "listed below for this vendor."
 msgstr "รายการด้านล่างสำหรับผู้ขายรายนี้"
-
-#. module: account
-#. odoo-python
-#: code:addons/account/controllers/portal.py:0
-msgid "move_type"
-msgstr ""
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_default_terms_and_conditions
@@ -22790,12 +23003,6 @@ msgstr "หรือ"
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_register_form
 msgid "out of"
 msgstr "จาก"
-
-#. module: account
-#. odoo-python
-#: code:addons/account/controllers/portal.py:0
-msgid "out_invoice"
-msgstr ""
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
@@ -22934,11 +23141,6 @@ msgstr ""
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
-msgid "will be posted. Some of them may be future-dated or require hashing,"
-msgstr ""
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
 msgid "will be secured with hash."
 msgstr ""
 
@@ -23002,6 +23204,9 @@ msgid ""
 "{{ object.company_id.name }} {{ object.payment_receipt_title }} (Ref "
 "{{ object.name or 'n/a' }})"
 msgstr ""
+
+#~ msgid "id"
+#~ msgstr "ไอดี"
 
 #~ msgid ""
 #~ "%(auto_post_name)s auto-posting enabled. Next accounting date: %"

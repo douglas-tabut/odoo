@@ -13,10 +13,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 17:40+0000\n"
-"PO-Revision-Date: 2026-08-31 17:05+0000\n"
+"POT-Creation-Date: 2026-12-25 17:37+0000\n"
+"PO-Revision-Date: 2026-12-06 22:44+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-s19-4/"
+"Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-20/"
 "product/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -26,7 +26,7 @@ msgstr ""
 "11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product
 #: model:ir.module.module,description:base.module_product
@@ -1360,6 +1360,7 @@ msgstr ""
 #. module: product
 #. odoo-python
 #: code:addons/product/models/res_company.py:0
+#: code:addons/product/models/res_partner.py:0
 msgid "Default"
 msgstr "За замовчуванням"
 
@@ -4245,6 +4246,15 @@ msgstr "Немає можливої комбінації."
 
 #. module: product
 #. odoo-python
+#: code:addons/product/models/product_attribute.py:0
+msgid ""
+"This attribute was already used on products. Changing its Variants Creation "
+"Mode can lead to unexpected behaviors on these products, consider creating a "
+"new attribute instead."
+msgstr ""
+
+#. module: product
+#. odoo-python
 #: code:addons/product/models/product_template.py:0
 msgid ""
 "This configuration of product attributes, values, and exclusions would lead "
@@ -4755,6 +4765,12 @@ msgstr "Величина одиниці вимірювання"
 #: model:ir.model.fields,field_description:product.field_product_template__volume_uom_name
 msgid "Volume unit of measure label"
 msgstr "Мітка величини одиниці вимірювання"
+
+#. module: product
+#. odoo-python
+#: code:addons/product/models/product_attribute.py:0
+msgid "Warning"
+msgstr ""
 
 #. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_template_search_view
@@ -5435,12 +5451,6 @@ msgid ""
 "^PW457\n"
 "^LL254\n"
 "^FO0,13^A0N,30^FB457,1,0,C^FH^FD"
-msgstr ""
-
-#. module: product
-#. odoo-python
-#: code:addons/product/models/product_attribute.py:0
-msgid "attribute_id"
 msgstr ""
 
 #. module: product

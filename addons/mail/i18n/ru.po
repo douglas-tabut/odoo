@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-12 12:45+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-24 14:21+0000\n"
 "Last-Translator: \"Anastasiia Koroleva (koan)\" <koan@odoo.com>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-20/mail/ru/"
 ">\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #: model:ir.module.module,description:base.module_mail
@@ -2069,6 +2069,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_message_input.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu.xml:0
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "All"
 msgstr "Все"
 
@@ -2084,12 +2085,6 @@ msgstr "Все дела"
 #: model:ir.model.fields.selection,name:mail.selection__res_users_settings__channel_notifications__all
 msgid "All Messages"
 msgstr "Все сообщения"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/web/follower_subtype_dialog.xml:0
-msgid "All Notifications"
-msgstr "Все уведомления"
 
 #. module: mail
 #. odoo-javascript
@@ -2228,16 +2223,6 @@ msgstr ""
 #: code:addons/mail/static/src/chatter/web/scheduled_message.js:0
 msgid "Are you sure you want to cancel the scheduled message?"
 msgstr "Вы уверены, что хотите отменить запланированное сообщение?"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid ""
-"Are you sure you want to delete \"%(name)s\"?\n"
-"This action cannot be undone."
-msgstr ""
-"Вы уверены, что хотите удалить «%(name)s»?\n"
-"Это действие невозможно отменить."
 
 #. module: mail
 #. odoo-javascript
@@ -2475,6 +2460,12 @@ msgstr "Загрузка счетчика вложений..."
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__attachment_links
 msgid "Attachment links"
 msgstr "Ссылки на вложения"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/store_service.js:0
+msgid "Attachment not found"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -2992,6 +2983,12 @@ msgstr "По электронной почте"
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "By order of server priority"
 msgstr "В порядке приоритета серверов"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "Bye-bye, attachment!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -3557,6 +3554,18 @@ msgstr "Канал должен иметь название."
 #: code:addons/mail/static/src/discuss/core/public_web/discuss_command_palette.xml:0
 msgid "Channel name"
 msgstr "Название канала"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types (filters active)"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -4314,7 +4323,7 @@ msgstr ""
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_search
 msgid "Created By"
-msgstr "Создано:"
+msgstr "Создано"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_call_history__create_uid
@@ -4361,13 +4370,13 @@ msgstr "Создано:"
 #: model:ir.model.fields,field_description:mail.field_res_role__create_uid
 #: model:ir.model.fields,field_description:mail.field_res_users_settings_volumes__create_uid
 msgid "Created by"
-msgstr "Создано:"
+msgstr "Создано"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.xml:0
 msgid "Created by:"
-msgstr "Создал:"
+msgstr "Создано:"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_call_history__create_date
@@ -4413,13 +4422,13 @@ msgstr "Создал:"
 #: model:ir.model.fields,field_description:mail.field_res_role__create_date
 #: model:ir.model.fields,field_description:mail.field_res_users_settings_volumes__create_date
 msgid "Created on"
-msgstr "Дата создания:"
+msgstr "Дата создания"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.xml:0
 msgid "Created on:"
-msgstr "Дата создания:"
+msgstr "Дата создания"
 
 #. module: mail
 #. odoo-javascript
@@ -4681,6 +4690,11 @@ msgid "Default User"
 msgstr "Пользователь по умолчанию"
 
 #. module: mail
+#: model:ir.model,name:mail.model_ir_default
+msgid "Default Value"
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_alias__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin_optional__alias_defaults
@@ -4751,6 +4765,7 @@ msgstr "Задержка:"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
 #: code:addons/mail/static/src/core/common/link_preview_confirm_delete.xml:0
 #: code:addons/mail/static/src/core/common/message_actions.js:0
 #: code:addons/mail/static/src/core/common/message_delete_dialog.xml:0
@@ -4782,12 +4797,6 @@ msgstr "Удалить дела"
 #: code:addons/mail/static/src/core/common/attachment_delete_dialog.js:0
 msgid "Delete All"
 msgstr "Удалить все"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid "Delete Attachment"
-msgstr "Удалить вложение"
 
 #. module: mail
 #. odoo-javascript
@@ -4915,6 +4924,12 @@ msgstr "Определяет, доступен ли готовый ответ д
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
+msgid "Direct messages"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Disable"
 msgstr "Отключить"
@@ -5039,6 +5054,7 @@ msgstr "Скрыть предупреждение"
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_cron__display_name
+#: model:ir.model.fields,field_description:mail.field_ir_default__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_http__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_model__display_name
@@ -6557,6 +6573,8 @@ msgid "Group related channels together to make them easier to find."
 msgstr "Группируйте похожие каналы, чтобы их было проще искать."
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 #: model_terms:ir.ui.view,arch_db:mail.discuss_channel_view_tree
 msgid "Groups"
 msgstr "Группы"
@@ -6886,6 +6904,7 @@ msgstr "ICE:"
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__id
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__id
 #: model:ir.model.fields,field_description:mail.field_ir_cron__id
+#: model:ir.model.fields,field_description:mail.field_ir_default__id
 #: model:ir.model.fields,field_description:mail.field_ir_http__id
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__id
 #: model:ir.model.fields,field_description:mail.field_ir_model__id
@@ -8071,7 +8090,7 @@ msgstr "Просмотрено"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel_rtc_session__write_date
 msgid "Last Updated On"
-msgstr "Дата последнего обновления:"
+msgstr "Дата последнего обновления"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_call_history__write_uid
@@ -8119,7 +8138,7 @@ msgstr "Дата последнего обновления:"
 #: model:ir.model.fields,field_description:mail.field_res_role__write_uid
 #: model:ir.model.fields,field_description:mail.field_res_users_settings_volumes__write_uid
 msgid "Last Updated by"
-msgstr "Последнее обновление:"
+msgstr "Последнее обновление"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_call_history__write_date
@@ -8166,7 +8185,7 @@ msgstr "Последнее обновление:"
 #: model:ir.model.fields,field_description:mail.field_res_role__write_date
 #: model:ir.model.fields,field_description:mail.field_res_users_settings_volumes__write_date
 msgid "Last Updated on"
-msgstr "Дата последнего обновления:"
+msgstr "Дата последнего обновления"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_canned_response__last_used
@@ -8712,6 +8731,12 @@ msgstr "Отметить как выполненное"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Mark as read"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Marked as unread"
 msgstr "Отмечено как непрочитанное"
@@ -8907,6 +8932,7 @@ msgstr "Сообщение %(thread name)s…"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "Message Actions"
 msgstr "Действия с сообщениями"
@@ -9726,6 +9752,12 @@ msgid "No, go back"
 msgstr "Нет, вернуться"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "No, keep it"
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity__technical_usage__none
 msgid "Non Technical"
 msgstr "Нетехнический"
@@ -10184,8 +10216,9 @@ msgstr "Экспортировать почтовые сообщения мог�
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "Только администраторы могут изменять поля 'model' и 'res_id'."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__is_readonly
@@ -10386,6 +10419,12 @@ msgstr "Открыть владельца"
 #: code:addons/mail/static/src/core/web/message_patch.js:0
 msgid "Open card"
 msgstr "Открыть карточку"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Open document"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -11529,6 +11568,14 @@ msgstr "Только для чтения"
 #: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_status__ready
 msgid "Ready to Send"
 msgstr "Готово к отправке"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid ""
+"Ready to say goodbye to \"%(name)s\"?\n"
+"It will be gone forever!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -13050,6 +13097,12 @@ msgstr "Горячая клавиша"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Show %(count)s more"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/web/command_palette.js:0
 msgid "Show All Activities"
 msgstr "Показать все дела"
@@ -13844,6 +13897,12 @@ msgstr ""
 "(plan_name)s\", поскольку он ограничен моделью \"%(activity_type_model)s\"."
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr ""
+
+#. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_category_name_unique
 msgid "The category name must be unique"
 msgstr "Название категории должно быть уникальным"
@@ -14277,7 +14336,7 @@ msgstr "Это начало канала #%(channelName)s"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/chat_bubble.js:0
+#: code:addons/mail/static/src/core/common/thread_preview.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "This is the start of your conversation"
 msgstr "Это начало вашей переписки"
@@ -16198,9 +16257,21 @@ msgstr "Вам не разрешено создавать персональны
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/controllers/attachment.py:0
+msgid "You are not allowed to delete this attachment."
+msgstr ""
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/mail_scheduled_message.py:0
 msgid "You are not allowed to send this scheduled message"
 msgstr "Вам не разрешено отправлять это запланированное сообщение"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/ir_default.py:0
+msgid "You are not allowed to set default values on this model."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -16347,6 +16418,12 @@ msgstr ""
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "You cannot pin messages in a read-only channel."
 msgstr "Вы не можете закреплять сообщения в канале с режимом «только чтение»."
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "You cannot post on this record."
+msgstr ""
 
 #. module: mail
 #. odoo-python
@@ -16955,12 +17032,6 @@ msgid "has just assigned you the following activity on document"
 msgstr "только что назначил(а) вам следующее дело по документу"
 
 #. module: mail
-#. odoo-python
-#: code:addons/mail/wizard/mail_activity_schedule.py:0
-msgid "id"
-msgstr "id"
-
-#. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/relative_time.js:0
 msgid "in a few seconds"
@@ -17318,6 +17389,25 @@ msgstr ""
 #: code:addons/mail/models/mail_canned_response.py:0
 msgid "🔒 Private"
 msgstr "🔒 Закрытый"
+
+#~ msgid "All Notifications"
+#~ msgstr "Все уведомления"
+
+#~ msgid ""
+#~ "Are you sure you want to delete \"%(name)s\"?\n"
+#~ "This action cannot be undone."
+#~ msgstr ""
+#~ "Вы уверены, что хотите удалить «%(name)s»?\n"
+#~ "Это действие невозможно отменить."
+
+#~ msgid "Delete Attachment"
+#~ msgstr "Удалить вложение"
+
+#~ msgid "id"
+#~ msgstr "id"
+
+#~ msgid "Only administrators can modify 'model' and 'res_id' fields."
+#~ msgstr "Только администраторы могут изменять поля 'model' и 'res_id'."
 
 #~ msgid "followers"
 #~ msgstr "подписчики"

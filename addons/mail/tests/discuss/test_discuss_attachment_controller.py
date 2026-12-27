@@ -46,6 +46,7 @@ class TestDiscussAttachmentController(MailControllerAttachmentCommon):
             token=False,
             allowed=False,
             thread=channel,
+            exp_error="werkzeug.exceptions.NotFound",
         )
 
     def test_attachment_delete_linked_to_private_channel(self):
@@ -61,6 +62,7 @@ class TestDiscussAttachmentController(MailControllerAttachmentCommon):
             token=False,
             allowed=False,
             thread=channel,
+            exp_error="werkzeug.exceptions.NotFound",
         )
 
     def test_attachment_edit_and_delete_from_other_tab(self):
@@ -192,6 +194,23 @@ class TestDiscussAttachmentController(MailControllerAttachmentCommon):
         self.assertEqual(channel.message_ids.author_id, self.user_public.partner_id)
         self.assertEqual(channel.message_ids.attachment_ids, attachment)
         self.assertNotIn("ownership_token", "".join(self._new_bus_notifs.mapped("message")))
+
+    def test_attachment_update_thumbnail_audio_only_video(self):
+        """Test an audio-only video gets the fallback thumbnail. It has no size, so the client
+        either sends an empty string, or "data:," from an empty canvas instead of base64 data."""
+        with file_open("web/static/img/mimetypes/unknown.svg", "rb") as f:
+            fallback_thumbnail = f.read()
+        self.authenticate("admin", "admin")
+        for thumbnail in ("", "data:,"):
+            with self.subTest(thumbnail=thumbnail):
+                attachment = self.env["ir.attachment"].create(
+                    {"name": "audio.webm", "raw": b"audio", "mimetype": "video/webm"}
+                )
+                self.make_jsonrpc_request(
+                    "/mail/attachment/update_thumbnail",
+                    {"attachment_id": attachment.id, "thumbnail": thumbnail},
+                )
+                self.assertEqual(attachment.thumbnail.content, fallback_thumbnail)
 
     def test_first_page_access_of_mail_attachment_pdf(self):
         """Test accessing the first page of a PDF that is encrypted(test_AES.pdf) or has invalid encoding(test_unicode.pdf)."""

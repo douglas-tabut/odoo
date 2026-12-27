@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 17:40+0000\n"
-"PO-Revision-Date: 2026-11-20 10:09+0000\n"
-"Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
+"POT-Creation-Date: 2026-12-25 17:38+0000\n"
+"PO-Revision-Date: 2026-12-07 03:23+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-20/"
 "spreadsheet/ja/>\n"
 "Language: ja\n"
@@ -335,12 +335,6 @@ msgstr "%s 有効な秒ではありません(0から59までの数値である�
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "%s is not a valid week (it should be a number between 0 and 53)"
 msgstr "%s 有効な週ではありません(0から53までの数値である必要があります)"
-
-#. module: spreadsheet
-#. odoo-javascript
-#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid "'${str}'"
-msgstr "'${str}'"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1036,7 +1030,8 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "All ranges in [[FUNCTION_NAME]] must have the same number of rows (got %s)."
-msgstr "[[FUNCTION_NAME]]のすべての範囲は同じ行数である必要があります(%sを取得)。"
+msgstr ""
+"[[FUNCTION_NAME]]のすべての範囲は同じ行数である必要があります(%sを取得)。"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1096,6 +1091,14 @@ msgid ""
 msgstr ""
 "操作前に、データベースの値をフィルタリングするためのゼロ個以上の基準を含む配"
 "列または範囲。"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"An error occurred while converting the XLSX file. The file may be corrupted "
+"or invalid."
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6396,7 +6399,8 @@ msgstr "末尾に一致"
 msgid ""
 "Match(es) cannot be replaced as they are part of a formula or inside a "
 "locked sheet"
-msgstr "一致箇所は数式の一部であるか、ロックされたシート内にあるため置換できません"
+msgstr ""
+"一致箇所は数式の一部であるか、ロックされたシート内にあるため置換できません"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6949,15 +6953,11 @@ msgstr "キャプチャグループが見つかりませんでした。"
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "No chart suggestions available for the selected data. Note that the order of "
-"selected\n"
-"        columns can impact chart suggestions."
+"selected columns can impact chart suggestions."
 msgstr ""
-"選択したデータに利用可能なグラフの提案はありません。なお、選択した列の順序に"
-"よって\n"
-"        グラフの提案が変わる場合があります。"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8875,11 +8875,10 @@ msgstr "全て選択"
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "Select cells containing data to see chart suggestions. Note that the order "
-"of selected\n"
-"        columns can impact chart suggestions."
+"of selected columns can impact chart suggestions."
 msgstr ""
 
 #. module: spreadsheet
@@ -12562,6 +12561,14 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
+"The selected columns don't cover the same rows. Select the same rows in each "
+"column to see chart suggestions."
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
 "The settlement date (%(settlement)s) must at most one year after the "
 "maturity date (%(maturity)s)."
 msgstr ""
@@ -15566,6 +15573,18 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "yesterday"
 msgstr "昨日"
+
+#~ msgid "'${str}'"
+#~ msgstr "'${str}'"
+
+#~ msgid ""
+#~ "No chart suggestions available for the selected data. Note that the order "
+#~ "of selected\n"
+#~ "        columns can impact chart suggestions."
+#~ msgstr ""
+#~ "選択したデータに利用可能なグラフの提案はありません。なお、選択した列の順序"
+#~ "によって\n"
+#~ "        グラフの提案が変わる場合があります。"
 
 #~ msgid "By %(header)s"
 #~ msgstr "%(header)s別"

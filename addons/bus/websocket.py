@@ -13,7 +13,7 @@ import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import Buffer
-from contextlib import suppress
+from contextlib import nullcontext, suppress
 from enum import IntEnum
 from itertools import count
 from urllib.parse import urlparse
@@ -115,8 +115,10 @@ class PollablePriorityQueue(queue.PriorityQueue):
 
     def close(self):
         # Under `self.mutex` so that a concurrent `put` cannot be between reading the
-        # wakeup fd and writing to it while it gets closed.
-        with self.mutex:
+        # wakeup fd and writing to it while it gets closed. Once gevent has patched
+        # `queue`, this class derives from gevent's queue, which has no `mutex` and
+        # needs none: `_put` cannot yield there.
+        with getattr(self, "mutex", nullcontext()):
             self._closed = True
             self._putsocket.close()
             self._getsocket.close()
@@ -744,7 +746,7 @@ class WebsocketRequest:
             jsonrequest = orjson.loads(message)
             event_name = jsonrequest['event_name']  # mandatory
         except KeyError as exc:
-            e = "Key {exc.args[0]!r} is missing from request"
+            e = f"Key {exc.args[0]!r} is missing from request"
             raise InvalidWebsocketRequest(e) from exc
         except ValueError as exc:
             e = f"Invalid JSON data, {exc.args[0]}"

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:40+0000\n"
-"PO-Revision-Date: 2026-10-19 16:23+0000\n"
+"POT-Creation-Date: 2026-12-18 17:50+0000\n"
+"PO-Revision-Date: 2026-12-25 03:33+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.odoo.com/projects/odoo-20/"
 "website_crm_partner_assign/lo/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_crm_partner_assign
 #: model:ir.module.module,description:base.module_website_crm_partner_assign
@@ -246,6 +246,44 @@ msgid ""
 "</t>\n"
 "            </t>"
 msgstr ""
+"<t>\n"
+"ສະບາຍດີ,<br>\n"
+"ພວກເຮົາໄດ້ຮັບການຕິດຕໍ່ຈາກກຸ່ມລູກຄ້າຄາດຫວັງທີ່ຢູ່ໃນເຂດຂອງທ່ານ. ດັ່ງນັ້ນ, ລາຍການຕິດຕໍ່ຕໍ່ໄປນີ້ຈຶ່ງໄດ້ຖືກມອບໝາຍ"
+"ໃຫ້ແກ່ <t t-out=\"ctx['partner_id'].name if ctx.get('partner_id') else ''\"></"
+"t>:<br>\n"
+"<ol>\n"
+"    <li t-foreach=\"ctx.get('partner_leads', [])\" t-as=\"lead\"><a t-att-"
+"href=\"lead['lead_link']\" t-out=\"lead['lead_id'].name or 'ບໍ່ໄດ້ກຳນົດຫົວຂໍ້'\">ບໍ່ໄດ້"
+"ກຳນົດຫົວຂໍ້</a>, <t t-out=\"lead['lead_id'].partner_name or "
+"lead['lead_id'].contact_name or 'ບໍ່ໄດ້ກຳນົດຊື່ຜູ້ຕິດຕໍ່'\">ບໍ່ໄດ້ກຳນົດຊື່ຜູ້ຕິດຕໍ່</t>, <t t-"
+"out=\"lead['lead_id'].country_id and lead['lead_id'].country_id.name or 'ບໍ່ໄດ້ກ"
+"ຳນົດປະເທດ'\">ບໍ່ໄດ້ກຳນົດປະເທດ</t>, <t t-out=\"lead['lead_id'].email_from or 'ບໍ່ໄດ້ກຳ"
+"ນົດອີເມວ' or ''\">ບໍ່ໄດ້ກຳນົດອີເມວ</t>, <t t-out=\"lead['lead_id'].phone or ''\">+1 "
+"650-123-4567</t> </li><br>\n"
+"</ol>\n"
+"<t t-if=\"ctx.get('partner_in_portal')\">\n"
+"    ກະລຸນາເຂົ້າສູ່ລະບົບ <a t-att-href=\"'%s?db=%s' % (object.get_base_url(), "
+"object.env.cr.dbname)\">ປະຕູລະບົບຄູ່ຄ້າ</a> ຂອງທ່ານເພື່ອເບິ່ງລາຍລະອຽດ.\n"
+"    <t t-if=\"any(lead['lead_id'].type == 'lead' for lead in "
+"ctx['partner_leads'])\">ໃນແຕ່ລະລາຍການຕິດຕໍ່, ຈະມີສອງປຸ່ມທີ່ທ່ານຄວນກົດຫຼັງຈາກຕິດຕໍ່ຫາລູກຄ້າແລ້ວ: "
+"\"ຂ້ອຍສົນໃຈ\" &amp; \"ຂ້ອຍບໍ່ສົນໃຈ\".</t><br>\n"
+"</t>\n"
+"<t t-else=\"\">\n"
+"    ທ່ານຍັງບໍ່ທັນມີສິດເຂົ້າເຖິງປະຕູລະບົບຖານຂໍ້ມູນຂອງພວກເຮົາເທື່ອ. ກະລຸນາຕິດຕໍ່\n"
+"    <t t-out=\"ctx.get('partner_id') and ctx['partner_id'].user_id and "
+"ctx['partner_id'].user_id.email and 'ຜູ້ຈັດການບັນຊີຂອງທ່ານ %s (%s)' % "
+"(ctx['partner_id'].user_id.name,ctx['partner_id'].user_id.email) or 'ພວກເຮົ"
+"າ'\">ພວກເຮົາ</t>.<br>\n"
+"</t>\n"
+"ລາຍການຕິດຕໍ່ນີ້ຈະຖືກສົ່ງຕໍ່ໃຫ້ຄູ່ຄ້າອື່ນ ຖ້າຫາກທ່ານບໍ່ຕິດຕໍ່ຫາລູກຄ້າພາຍໃນ 20 ວັນ.<br><br>\n"
+"ຂອບໃຈ,<br>\n"
+"<t t-out=\"ctx.get('partner_id') and ctx['partner_id'].user_id and "
+"ctx['partner_id'].user_id.signature or ''\"></t>\n"
+"<br>\n"
+"<t t-if=\"not ctx.get('partner_id') or not ctx['partner_id'].user_id\">\n"
+"    ໝາຍເຫດ: ເບິ່ງຄືວ່າທ່ານຍັງບໍ່ທັນມີຜູ້ຈັດການບັນຊີທີ່ຖືກມອບໝາຍໃຫ້ທ່ານເທື່ອ, ກະລຸນາຕິດຕໍ່ພວກເຮົາ.\n"
+"</t>\n"
+"            </t>"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_partner_report_assign__activation
@@ -1286,18 +1324,6 @@ msgid "a single partner: manual selection of partner"
 msgstr "ຄູ່ຄ້າດຽວ: ເລືອກຄູ່ຄ້າດ້ວຍຕົນເອງ"
 
 #. module: website_crm_partner_assign
-#. odoo-python
-#: code:addons/website_crm_partner_assign/controllers/main.py:0
-msgid "activity_date_deadline"
-msgstr "activity_date_deadline"
-
-#. module: website_crm_partner_assign
-#. odoo-python
-#: code:addons/website_crm_partner_assign/controllers/main.py:0
-msgid "activity_ids"
-msgstr "activity_ids"
-
-#. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "at"
 msgstr "ທີ່"
@@ -1324,17 +1350,17 @@ msgid ""
 "grades"
 msgstr "ຫຼາຍຄູ່ຄ້າ: ມອບໝາຍແບບອັດຕະໂນມັດ ໂດຍໃຊ້ພິກັດ GPS ແລະ ລະດັບຂອງຄູ່ຄ້າ"
 
-#. module: website_crm_partner_assign
-#. odoo-python
-#: code:addons/website_crm_partner_assign/controllers/main.py:0
-msgid "user_id"
-msgstr "user_id"
+#~ msgid "activity_date_deadline"
+#~ msgstr "activity_date_deadline"
 
-#. module: website_crm_partner_assign
-#. odoo-python
-#: code:addons/website_crm_partner_assign/controllers/main.py:0
-msgid "won_status"
-msgstr "won_status"
+#~ msgid "activity_ids"
+#~ msgstr "activity_ids"
+
+#~ msgid "user_id"
+#~ msgstr "user_id"
+
+#~ msgid "won_status"
+#~ msgstr "won_status"
 
 #~ msgid ""
 #~ "<t>\n"

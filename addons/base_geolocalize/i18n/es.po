@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 15.5alpha1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-18 17:39+0000\n"
-"PO-Revision-Date: 2026-11-10 11:34+0000\n"
+"PO-Revision-Date: 2026-12-22 13:33+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-20/"
 "base_geolocalize/es/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_geolocalize
 #: model:ir.module.module,description:base.module_base_geolocalize
@@ -114,7 +114,7 @@ msgstr "Proveedor de geolocalización"
 #. module: base_geolocalize
 #: model:ir.actions.server,name:base_geolocalize.ir_cron_geolocalize_required_partners_ir_actions_server
 msgid "Geolocalize Partners"
-msgstr ""
+msgstr "Geolocalizar contactos"
 
 #. module: base_geolocalize
 #: model_terms:ir.ui.view,arch_db:base_geolocalize.view_crm_partner_geo_form
@@ -147,6 +147,8 @@ msgid ""
 "Indicates whether the partner's address has changed, so we should "
 "geolocalize them from their new address."
 msgstr ""
+"Indica si la dirección del contacto ha cambiado, para que podamos "
+"geolocalizarlo mediante su nueva dirección."
 
 #. module: base_geolocalize
 #: model_terms:ir.ui.view,arch_db:base_geolocalize.res_config_settings_view_form
@@ -178,8 +180,7 @@ msgstr "No se encontró coincidencia para las direcciones de %(partner_names)s."
 #. odoo-python
 #: code:addons/base_geolocalize/models/base_geocoder.py:0
 msgid "OpenStreetMap calls disabled in testing environment."
-msgstr ""
-"Llamadas de OpenStreetMap están deshabilitadas en el entorno de prueba."
+msgstr "Llamadas de OpenStreetMap están deshabilitadas en el entorno de prueba."
 
 #. module: base_geolocalize
 #: model_terms:ir.ui.view,arch_db:base_geolocalize.view_crm_partner_geo_form
@@ -194,7 +195,7 @@ msgstr "Geolocalización de los contactos"
 #. module: base_geolocalize
 #: model_terms:ir.ui.view,arch_db:base_geolocalize.res_config_settings_view_form
 msgid "Provider"
-msgstr ""
+msgstr "Proveedor"
 
 #. module: base_geolocalize
 #. odoo-python
@@ -212,7 +213,7 @@ msgstr "Actualizar"
 #: model:ir.model.fields,field_description:base_geolocalize.field_res_partner__should_be_geolocalized
 #: model:ir.model.fields,field_description:base_geolocalize.field_res_users__should_be_geolocalized
 msgid "Should Be Geolocalized"
-msgstr ""
+msgstr "Debe geolocalizarse"
 
 #. module: base_geolocalize
 #: model:ir.model.fields,field_description:base_geolocalize.field_base_geo_provider__tech_name
@@ -249,7 +250,7 @@ msgstr "Desconocido"
 #. module: base_geolocalize
 #: model_terms:ir.ui.view,arch_db:base_geolocalize.view_crm_partner_geo_form
 msgid "Updated on"
-msgstr ""
+msgstr "Actualizado el"
 
 #. module: base_geolocalize
 #: model:ir.model.fields,help:base_geolocalize.field_res_config_settings__geoloc_provider_googlemap_key

@@ -1,9 +1,10 @@
 import requests
 from base64 import b64decode, b64encode
 from cryptography.fernet import Fernet
+from lxml import etree
 from unittest.mock import patch
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.tests import tagged
 from odoo.tools.misc import file_open
 
@@ -15,6 +16,14 @@ from .common import FAKE_UUID, FILE_PATH, TestL10nFrPdpCommon
 class TestL10nFrPdpXml(TestL10nFrPdpCommon):
 
     _test_user_groups = None  # FIXME list needed groups
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.ubl_namespaces = {
+            'cbc': "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+            'cac': "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+        }
 
     @classmethod
     def subfolders(cls):
@@ -55,6 +64,30 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
         invoice.action_post()
         self._send_patched(invoice)
         self._assert_invoice_ubl_file(invoice, "ubl_21_fr_out_invoice_tax_unit")
+
+    def test_export_invoice_partner_fr_foreign_tax_units(self):
+        """ Tax units of other countries are not French Single Taxpayer Groups: they must be ignored. """
+        self.ensure_installed('account_reports')
+        other_company = self.env['res.company'].create({
+            'name': 'Company 2',
+            'country_id': self.env.ref('base.fr').id,
+            'currency_id': self.env.company.currency_id.id,
+        })
+        self.env['account.tax.unit'].create([  # noqa: OLS03001
+            {
+                'name': f'Unit {country_code}',
+                'country_id': self.env.ref(f'base.{country_code.lower()}').id,
+                'vat': vat,
+                'company_ids': [Command.set((self.env.company + other_company).ids)],
+                'main_company_id': self.env.company.id,
+            }
+            for country_code, vat in (('DE', 'DE123456788'), ('ES', 'ESA12345674'))
+        ])
+
+        invoice = self._create_french_invoice()
+        invoice.action_post()
+        self._send_patched(invoice)
+        self._assert_invoice_ubl_file(invoice, "ubl_21_fr_out_invoice")
 
     def test_export_invoice_partner_fr_without_pdp(self):
         """
@@ -297,7 +330,7 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
         self.assertRecordValues(self.partner_a, [{'routing_scheme': False, 'routing_endpoint': False}])
 
         self.partner_a.routing_scheme = '0225'
-        self.partner_a.routing_endpoint = '968515759_96851575905823'
+        self.partner_a.routing_endpoint = '334175221_33417522105821'
         partner_count = self.env['res.partner'].search_count([])
         invoice = self._import_invoice_from_pdp('ubl_21_fr_in_partial_invoice_retrieve_partner', FAKE_UUID[2])
         self.assertEqual(invoice.peppol_message_uuid, FAKE_UUID[2])
@@ -327,7 +360,7 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
         self.assertRecordValues(self.partner_a, [{'routing_scheme': '0225', 'routing_endpoint': '334175221_33417522105821'}])
         self.assertTrue(invoice.pdp_can_send_response)
 
-        self.partner_a.routing_endpoint = '968515759_96851575905823'
+        self.partner_a.routing_endpoint = '340577964_34057796400018'
         invoice = self._import_invoice_from_pdp(
             'ubl_21_fr_in_partial_invoice_retrieve_partner_siret', 'sender-uuid-mismatch', sender=sender,
         )
@@ -338,6 +371,70 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
             'routing_endpoint': '334175221_33417522105821',
         }])
         self.assertTrue(invoice.pdp_can_send_response)
+
+    def test_ubl_use_correct_vat(self):
+        """Test that UBL use the foreign VAT when available, else the company VAT."""
+        germany = self.env.ref("base.de")
+
+        tax_group = self.env['account.tax.group'].create({
+            'name': 'German Taxes',
+            'company_id': self.company.id,
+            'country_id': germany.id,
+        })
+        tax = self.env['account.tax'].create({
+            'name': 'DE VAT 19%',
+            'amount': 19,
+            'amount_type': 'percent',
+            'type_tax_use': 'sale',
+            'country_id': germany.id,
+            'tax_group_id': tax_group.id,
+        })
+
+        fiscal_position = self.env['account.fiscal.position'].create({
+            'name': 'German FP',
+            'vat_required': True,
+            'foreign_vat': 'DE123456788',
+            'country_id': germany.id,
+        })
+
+        invoice_with_fp = self.env['account.move'].create({
+            'partner_id': self.partner_a.id,
+            'move_type': 'out_invoice',
+            'fiscal_position_id': fiscal_position.id,
+            'invoice_date': fields.Date.from_string('2025-12-22'),
+            'invoice_line_ids': [Command.create({
+                'product_id': self.product_a.id,
+                'tax_ids': [Command.set(tax.ids)],
+            })],
+        })
+        local_invoice = self.env['account.move'].create({
+            'partner_id': self.partner_a.id,
+            'move_type': 'out_invoice',
+            'invoice_date': fields.Date.from_string('2025-12-22'),
+            'invoice_line_ids': [Command.create({
+                'product_id': self.product_a.id,
+            })],
+        })
+        invoice_with_fp.action_post()
+        local_invoice.action_post()
+
+        # Check XML for foreign VAT
+        xml_bytes = self.env["account.edi.xml.ubl_21_fr"]._export_invoice(invoice_with_fp)[0]
+        xml_tree = etree.fromstring(xml_bytes)
+        node = xml_tree.xpath(
+            "//cac:AccountingSupplierParty//cac:PartyTaxScheme/cbc:CompanyID",
+            namespaces=self.ubl_namespaces,
+        )
+        self.assertEqual(node[0].text, fiscal_position.foreign_vat, "Foreign Fiscal Position VAT")
+
+        # Check XML for company VAT fallback
+        xml_bytes = self.env["account.edi.xml.ubl_21_fr"]._export_invoice(local_invoice)[0]
+        xml_tree = etree.fromstring(xml_bytes)
+        node = xml_tree.xpath(
+            "//cac:AccountingSupplierParty//cac:PartyTaxScheme/cbc:CompanyID",
+            namespaces=self.ubl_namespaces,
+        )
+        self.assertEqual(node[0].text, self.company.vat, "Company VAT fallback")
 
 # Tests below tests unusuals invoice line.
 # Since ubl 2.1 doesn't include the peppol rule https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R120/

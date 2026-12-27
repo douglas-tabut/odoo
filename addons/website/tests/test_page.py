@@ -1,6 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
 from lxml import html
 
@@ -412,6 +412,21 @@ class WithContext(HttpCase):
                     noindex = html.fromstring(response.content).xpath('//meta[@name="robots"]/@content')
                     self.assertEqual(noindex, ['noindex'] if host == 'preview.example.com' else [], host)
 
+    def test_page_cache_geoip_country(self):
+        """Ensure that a page cached for a visitor from one country is not
+        served to a visitor from another country."""
+        self.authenticate(None, None)
+
+        with patch('odoo.http.geoip.GeoIP.country_code', new_callable=PropertyMock, return_value='BE'):
+            r = self.url_open(self.page.url)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('"geoip_country_code": "BE"', r.text, "The page should be rendered for a visitor from Belgium")
+
+        with patch('odoo.http.geoip.GeoIP.country_code', new_callable=PropertyMock, return_value='FR'):
+            r = self.url_open(self.page.url)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('"geoip_country_code": "FR"', r.text, "The page cached for Belgium should not be served to a visitor from France")
+
     @mute_logger('odoo.addons.rpc.controllers.xmlrpc')
     def test_search(self):
         dbname = common.get_db_name()
@@ -470,6 +485,12 @@ class WithContext(HttpCase):
         root_html = html.fromstring(r.content)
         canonical_url = root_html.xpath('//link[@rel="canonical"]')[0].attrib['href']
         self.assertIn(canonical_url, [f"{website.domain}/", f"{website.domain}/page_1"])
+        self.assertEqual(root_html.xpath('//head/meta[@property="og:url"]/@content'), [canonical_url])
+
+    def test_default_og_url_without_website(self):
+        with MockRequest(self.env, path=self.page.url, url_root='http://example.com/') as mock_request:
+            meta = self.page.view_id.with_env(mock_request.env)._default_website_meta()
+        self.assertEqual(meta['default_opengraph']['og:url'], f'http://example.com{self.page.url}')
 
     def test_opengraph_image_with_absolute_url(self):
         base_url = self.base_url()

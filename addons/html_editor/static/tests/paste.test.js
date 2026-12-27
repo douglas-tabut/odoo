@@ -333,6 +333,19 @@ describe("Simple text", () => {
             });
         });
 
+        test("should paste text and understand \\n newlines as P if config does not support DIV", async () => {
+            await testEditor({
+                contentBefore: "<p>[]<br></p>",
+                stepFunction: async (editor) => {
+                    pasteText(editor, "a\nb\nc\nd");
+                },
+                contentAfter: "<p>a</p><p>b</p><p>c</p><p>d[]</p>",
+                config: {
+                    baseContainers: ["P"],
+                },
+            });
+        });
+
         test("should paste text and understand \\n newlines within UNSPLITTABLE node", async () => {
             await testEditor({
                 contentBefore: `<div class="oe_unbreakable">[]<br></div>`,
@@ -1216,6 +1229,17 @@ describe("Unwrapping html element", () => {
                 '<h1>abc</h1><h1>def</h1><h1><font style="background-color: rgb(255, 0, 0);">ghi[]mn</font></h1>',
         });
     });
+
+    test("should unwrap a node when pasting at start of same node (4)", async () => {
+        await testEditor({
+            contentBefore: "<p>[]<br>mn</p>",
+            stepFunction: async (editor) => {
+                pasteHtml(editor, "<p>abc</p><p>def</p><p>ghi</p>");
+            },
+            contentAfter: "<p>abc</p><p>def</p><p>ghi[]<br>mn</p>",
+        });
+    });
+
     test("should not unwrap a node when pasting at end of different node (1)", async () => {
         await testEditor({
             contentBefore: "<p>mn[]</p>",

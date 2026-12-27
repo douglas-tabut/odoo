@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 17:43+0000\n"
-"PO-Revision-Date: 2026-11-10 13:33+0000\n"
+"POT-Creation-Date: 2026-12-04 17:41+0000\n"
+"PO-Revision-Date: 2026-12-22 13:33+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-20/"
 "snailmail/es/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: snailmail
 #: model:ir.module.module,description:base.module_snailmail
@@ -64,8 +64,7 @@ msgstr "Ocurrió un error al enviar la carta por correo postal."
 #. odoo-python
 #: code:addons/snailmail/models/snailmail_letter.py:0
 msgid "An error occurred when sending the document by post.<br>Error: %s"
-msgstr ""
-"Ocurrió un error al enviar el documento por correo postal.<br>Error: %s"
+msgstr "Ocurrió un error al enviar el documento por correo postal.<br>Error: %s"
 
 #. module: snailmail
 #. odoo-python
@@ -103,7 +102,7 @@ msgstr "Ambos lados"
 #. odoo-javascript
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 msgid "Bounced"
-msgstr ""
+msgstr "Rebotado"
 
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__credit_error
@@ -119,6 +118,7 @@ msgstr "Cancelar"
 #. odoo-javascript
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__canceled
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -176,6 +176,7 @@ msgstr "Creado por"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__create_date
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Created on"
 msgstr "Creado el"
 
@@ -183,7 +184,7 @@ msgstr "Creado el"
 #. odoo-javascript
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 msgid "Dispatched"
-msgstr ""
+msgstr "Enviado"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_ir_actions_report__display_name
@@ -218,6 +219,7 @@ msgstr "Hilo de correo electrónico"
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__error_code
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__error
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Error"
 msgstr "Error"
 
@@ -251,6 +253,7 @@ msgstr "ID"
 
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__pending
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "In Queue"
 msgstr "En cola"
 
@@ -274,7 +277,7 @@ msgstr "Nombre de destinatario no válido."
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__letter_undeliverable
 msgid "LETTER_UNDELIVERABLE"
-msgstr ""
+msgstr "CARTA_NOENTREGABLE"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__write_uid
@@ -296,13 +299,13 @@ msgstr "Carta"
 #. odoo-javascript
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 msgid "Letter Undeliverable"
-msgstr ""
+msgstr "Carta no entregable"
 
 #. module: snailmail
 #. odoo-python
 #: code:addons/snailmail/controller/snailmail_webhook.py:0
 msgid "Letter is delivered successfully"
-msgstr ""
+msgstr "La carta se ha enviado correctamente"
 
 #. module: snailmail
 #. odoo-python
@@ -314,10 +317,11 @@ msgstr "Carta enviada por correo postal"
 #. odoo-python
 #: code:addons/snailmail/controller/snailmail_webhook.py:0
 msgid "Letter was unable to be delivered"
-msgstr ""
+msgstr "No se ha podido entregar la carta"
 
 #. module: snailmail
 #: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_list
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Letters"
 msgstr "Cartas"
 
@@ -403,8 +407,9 @@ msgstr "Imprimir en color"
 
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__process
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Processing"
-msgstr ""
+msgstr "Procesando"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__partner_id
@@ -437,6 +442,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/snailmail/static/src/core/notification_model_patch.js:0
 #: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__sent
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Sent"
 msgstr "Enviado"
 
@@ -525,7 +531,7 @@ msgstr "Error en la prueba de correo postal"
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_undeliverable
 msgid "Snailmail Undeliverable"
-msgstr ""
+msgstr "Correo postal no entregable"
 
 #. module: snailmail
 #: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_error
@@ -535,7 +541,7 @@ msgstr "Error desconocido del correo postal"
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__letter_uid
 msgid "Snailmail letter ID"
-msgstr ""
+msgstr "ID de carta de correo postal"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_mail_mail__snailmail_error
@@ -560,6 +566,7 @@ msgstr "Provincia"
 
 #. module: snailmail
 #: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__state
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_view_search
 msgid "Status"
 msgstr "Estado"
 
@@ -582,7 +589,7 @@ msgstr "ERROR_DE_PRUEBA"
 #. odoo-python
 #: code:addons/snailmail/models/snailmail_letter.py:0
 msgid "The address of the recipient is not complete"
-msgstr "La dirección del destinatario no está completa."
+msgstr "La dirección del destinatario no está completa"
 
 #. module: snailmail
 #. odoo-python
@@ -607,6 +614,8 @@ msgid ""
 "The document has been accepted by postal service provider and is being "
 "processed.<br>The tracking id is %s"
 msgstr ""
+"El proveedor de servicios postales ha aceptado el documento y se está "
+"procesando.<br>El ID de seguimiento es %s"
 
 #. module: snailmail
 #. odoo-python
@@ -668,6 +677,13 @@ msgid ""
 "If not sent or delivered, it will got in state 'Error' and the error message "
 "will be displayed in the field 'Error Message'."
 msgstr ""
+"Cuando se crea una carta, el estado es «Pendiente».\n"
+"Si la carta se envía correctamente al proveedor, el estado pasa a «En curso"
+"»,\n"
+"Si el proveedor confirma que la carta se ha entregado, el estado pasa a «"
+"Enviado».\n"
+"Si no se envía ni se entrega, pasará al estado «Error» y el mensaje de error "
+"se mostrará en el campo «Mensaje de error»."
 
 #. module: snailmail
 #. odoo-python

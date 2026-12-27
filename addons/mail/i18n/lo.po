@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-09 03:35+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-18 12:30+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.odoo.com/projects/odoo-20/mail/lo/>\n"
 "Language: lo\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #: model:ir.module.module,description:base.module_mail
@@ -301,7 +301,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
 msgid "%(count)s followers"
-msgstr ""
+msgstr "ຜູ້ຕິດຕາມ %(count)s ຄົນ"
 
 #. module: mail
 #. odoo-python
@@ -746,7 +746,7 @@ msgstr "1 ຂໍ້ຄວາມ"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
 msgid "1 follower"
-msgstr ""
+msgstr "ຜູ້ຕິດຕາມ 1 ຄົນ"
 
 #. module: mail
 #. odoo-javascript
@@ -2023,6 +2023,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_message_input.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu.xml:0
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "All"
 msgstr "ທັງໝົດ"
 
@@ -2038,12 +2039,6 @@ msgstr "ກິດຈະກຳທັງໝົດ"
 #: model:ir.model.fields.selection,name:mail.selection__res_users_settings__channel_notifications__all
 msgid "All Messages"
 msgstr "ຂໍ້ຄວາມທັງໝົດ"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/web/follower_subtype_dialog.xml:0
-msgid "All Notifications"
-msgstr "ການແຈ້ງເຕືອນທັງໝົດ"
 
 #. module: mail
 #. odoo-javascript
@@ -2180,16 +2175,6 @@ msgstr "ຖືກຈັດເກັບຍ້ອນວ່າ %(user_name)s (#%(us
 #: code:addons/mail/static/src/chatter/web/scheduled_message.js:0
 msgid "Are you sure you want to cancel the scheduled message?"
 msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຍົກເລີກຂໍ້ຄວາມທີ່ກຳນົດເວລາໄວ້?"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid ""
-"Are you sure you want to delete \"%(name)s\"?\n"
-"This action cannot be undone."
-msgstr ""
-"ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບ \"%(name)s\"?\n"
-"ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກຄືນໄດ້."
 
 #. module: mail
 #. odoo-javascript
@@ -2425,6 +2410,12 @@ msgstr "ລິ້ງໄຟລ໌ຄັດຕິດ"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/common/store_service.js:0
+msgid "Attachment not found"
+msgstr "ບໍ່ພົບໄຟລ໌ແນບ"
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/attachment_panel.xml:0
 #: code:addons/mail/static/src/discuss/core/common/thread_actions.js:0
 #: model:ir.model.fields,field_description:mail.field_mail_activity__attachment_ids
@@ -2643,7 +2634,7 @@ msgstr "ຄຳເຕືອນກ່ຽວກັບປະສິດທິພາບ
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/blur_manager.js:0
 msgid "Background blur could not be loaded"
-msgstr ""
+msgstr "ບໍ່ສາມາດໂຫຼດພື້ນຫຼັງແບບມົວໄດ້"
 
 #. module: mail
 #. odoo-javascript
@@ -2928,6 +2919,12 @@ msgstr "ຕາມອີເມວ"
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "By order of server priority"
 msgstr "ຕາມລຳດັບຄວາມສຳຄັນຂອງເຊີບເວີ"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "Bye-bye, attachment!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -3483,6 +3480,18 @@ msgstr "ຊ່ອງທາງຕ້ອງມີຊື່."
 #: code:addons/mail/static/src/discuss/core/public_web/discuss_command_palette.xml:0
 msgid "Channel name"
 msgstr "ຊື່ຊ່ອງທາງ"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types (filters active)"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -4594,6 +4603,11 @@ msgid "Default User"
 msgstr "ຜູ້ໃຊ້ເລີ່ມຕົ້ນ"
 
 #. module: mail
+#: model:ir.model,name:mail.model_ir_default
+msgid "Default Value"
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_alias__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin_optional__alias_defaults
@@ -4661,6 +4675,7 @@ msgstr "ຊັກຊ້າ:"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
 #: code:addons/mail/static/src/core/common/link_preview_confirm_delete.xml:0
 #: code:addons/mail/static/src/core/common/message_actions.js:0
 #: code:addons/mail/static/src/core/common/message_delete_dialog.xml:0
@@ -4692,12 +4707,6 @@ msgstr "ລຶບກິດຈະກຳ"
 #: code:addons/mail/static/src/core/common/attachment_delete_dialog.js:0
 msgid "Delete All"
 msgstr "ລຶບທັງໝົດ"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid "Delete Attachment"
-msgstr "ລຶບໄຟລ໌ແນບ"
 
 #. module: mail
 #. odoo-javascript
@@ -4817,6 +4826,12 @@ msgstr "ກຳນົດວ່າຂໍ້ຄວາມຕອບກັບດ່ວ
 #: model:ir.model.fields,field_description:mail.field_mail_canned_response__is_shared
 msgid "Determines if the canned_response is currently shared with other users"
 msgstr "ກຳນົດວ່າຂໍ້ຄວາມຕອບກັບດ່ວນກຳລັງຖືກແບ່ງປັນກັບຜູ້ໃຊ້ອື່ນຫຼືບໍ່"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
+msgid "Direct messages"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -4944,6 +4959,7 @@ msgstr "ປິດການແຈ້ງເຕືອນ"
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_cron__display_name
+#: model:ir.model.fields,field_description:mail.field_ir_default__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_http__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_model__display_name
@@ -6443,6 +6459,8 @@ msgid "Group related channels together to make them easier to find."
 msgstr "ຈັດກຸ່ມຊ່ອງທີ່ກ່ຽວຂ້ອງເຂົ້າກັນເພື່ອໃຫ້ຊອກຫາໄດ້ງ່າຍຂຶ້ນ."
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 #: model_terms:ir.ui.view,arch_db:mail.discuss_channel_view_tree
 msgid "Groups"
 msgstr "ກຸ່ມ"
@@ -6767,6 +6785,7 @@ msgstr "ICE:"
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__id
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__id
 #: model:ir.model.fields,field_description:mail.field_ir_cron__id
+#: model:ir.model.fields,field_description:mail.field_ir_default__id
 #: model:ir.model.fields,field_description:mail.field_ir_http__id
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__id
 #: model:ir.model.fields,field_description:mail.field_ir_model__id
@@ -8539,6 +8558,12 @@ msgstr "ໝາຍວ່າສຳເລັດ"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Mark as read"
+msgstr "ໝາຍວ່າອ່ານແລ້ວ"
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Marked as unread"
 msgstr "ໝາຍວ່າຍັງບໍ່ໄດ້ອ່ານແລ້ວ"
@@ -8732,6 +8757,7 @@ msgstr "ຂໍ້ຄວາມ %(thread name)s…"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "Message Actions"
 msgstr "ການດຳເນີນການຂໍ້ຄວາມ"
@@ -9542,6 +9568,12 @@ msgid "No, go back"
 msgstr "ບໍ່, ກັບຄືນ"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "No, keep it"
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity__technical_usage__none
 msgid "Non Technical"
 msgstr "ບໍ່ແມ່ນດ້ານເຕັກນິກ"
@@ -9985,8 +10017,10 @@ msgstr "ສະເພາະຜູ້ເບິ່ງແຍງລະບົບເທ
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "ສະເພາະຜູ້ເບິ່ງແຍງລະບົບເທົ່ານັ້ນທີ່ສາມາດແກ້ໄຂຟິວ 'model' ແລະ 'res_id' ໄດ້."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
+"ສະເພາະຜູ້ດູແລລະບົບເທົ່ານັ້ນທີ່ສາມາດແກ້ໄຂຊ່ອງຂໍ້ມູນ 'model', 'res_id' ແລະ 'message_type' ໄດ້."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__is_readonly
@@ -10176,6 +10210,12 @@ msgstr "ເປີດເຈົ້າຂອງ"
 #: code:addons/mail/static/src/core/web/message_patch.js:0
 msgid "Open card"
 msgstr "ເປີດບັດ"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Open document"
+msgstr "ເປີດເອກະສານ"
 
 #. module: mail
 #. odoo-javascript
@@ -11291,6 +11331,14 @@ msgstr "ອ່ານໄດ້ຢ່າງດຽວ"
 #: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_status__ready
 msgid "Ready to Send"
 msgstr "ພ້ອມທີ່ຈະສົ່ງ"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid ""
+"Ready to say goodbye to \"%(name)s\"?\n"
+"It will be gone forever!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -12787,6 +12835,12 @@ msgstr "ປຸ່ມລັດ"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Show %(count)s more"
+msgstr "ສະແດງເພີ່ມອີກ %(count)s"
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/web/command_palette.js:0
 msgid "Show All Activities"
 msgstr "ສະແດງກິດຈະກຳທັງໝົດ"
@@ -12868,6 +12922,7 @@ msgid ""
 "Showing the first %(count)s messages found. Narrow your search or scroll to "
 "see more."
 msgstr ""
+"ກຳລັງສະແດງ %(count)s ຂໍ້ຄວາມທຳອິດທີ່ພົບ. ຈຳກັດຂອບເຂດການຄົ້ນຫາຂອງທ່ານ ຫຼື ເລື່ອນເພື່ອເບິ່ງເພີ່ມເຕີມ."
 
 #. module: mail
 #. odoo-javascript
@@ -13566,6 +13621,12 @@ msgstr ""
 "ເນື່ອງຈາກຖືກຈຳກັດໄວ້ສະເພາະແບບຈຳລອງ \"%(activity_type_model)s\"."
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr "ຄຳເຊີນການໂທຕ້ອງເປັນຂອງຊ່ອງສະມາຊິກ."
+
+#. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_category_name_unique
 msgid "The category name must be unique"
 msgstr "ຊື່ໝວດໝູ່ຕ້ອງບໍ່ຊ້ຳກັນ"
@@ -13981,7 +14042,7 @@ msgstr "ນີ້ແມ່ນຈຸດເລີ່ມຕົ້ນຂອງຊ່
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/chat_bubble.js:0
+#: code:addons/mail/static/src/core/common/thread_preview.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "This is the start of your conversation"
 msgstr "ນີ້ແມ່ນຈຸດເລີ່ມຕົ້ນຂອງການສົນທະນາຂອງທ່ານ"
@@ -14436,7 +14497,7 @@ msgstr "ການແປພາສາຫຼົ້ມເຫຼວ"
 #. odoo-python
 #: code:addons/mail/controllers/google_translate.py:0
 msgid "Translation service unavailable"
-msgstr ""
+msgstr "ບໍລິການແປພາສາບໍ່ພ້ອມໃຊ້ງານ"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
@@ -15857,9 +15918,21 @@ msgstr "ທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສ
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/controllers/attachment.py:0
+msgid "You are not allowed to delete this attachment."
+msgstr "ທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ລຶບໄຟລ໌ແນບນີ້."
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/mail_scheduled_message.py:0
 msgid "You are not allowed to send this scheduled message"
 msgstr "ທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງຂໍ້ຄວາມທີ່ມີກຳນົດເວລານີ້"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/ir_default.py:0
+msgid "You are not allowed to set default values on this model."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -15997,6 +16070,12 @@ msgstr ""
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "You cannot pin messages in a read-only channel."
 msgstr "ທ່ານບໍ່ສາມາດປັກໝຸດຂໍ້ຄວາມໃນຊ່ອງທີ່ອ່ານໄດ້ຢ່າງດຽວ."
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "You cannot post on this record."
+msgstr "ທ່ານບໍ່ສາມາດໂພສໃນບັນທຶກນີ້ໄດ້."
 
 #. module: mail
 #. odoo-python
@@ -16589,12 +16668,6 @@ msgid "has just assigned you the following activity on document"
 msgstr "ຫາກໍ່ມອບໝາຍກິດຈະກຳດັ່ງຕໍ່ໄປນີ້ໃຫ້ທ່ານໃນເອກະສານ"
 
 #. module: mail
-#. odoo-python
-#: code:addons/mail/wizard/mail_activity_schedule.py:0
-msgid "id"
-msgstr "id"
-
-#. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/relative_time.js:0
 msgid "in a few seconds"
@@ -16948,6 +17021,25 @@ msgstr ""
 #: code:addons/mail/models/mail_canned_response.py:0
 msgid "🔒 Private"
 msgstr "🔒 ສ່ວນຕົວ"
+
+#~ msgid "All Notifications"
+#~ msgstr "ການແຈ້ງເຕືອນທັງໝົດ"
+
+#~ msgid ""
+#~ "Are you sure you want to delete \"%(name)s\"?\n"
+#~ "This action cannot be undone."
+#~ msgstr ""
+#~ "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບ \"%(name)s\"?\n"
+#~ "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກຄືນໄດ້."
+
+#~ msgid "Delete Attachment"
+#~ msgstr "ລຶບໄຟລ໌ແນບ"
+
+#~ msgid "id"
+#~ msgstr "id"
+
+#~ msgid "Only administrators can modify 'model' and 'res_id' fields."
+#~ msgstr "ສະເພາະຜູ້ເບິ່ງແຍງລະບົບເທົ່ານັ້ນທີ່ສາມາດແກ້ໄຂຟິວ 'model' ແລະ 'res_id' ໄດ້."
 
 #~ msgid "followers"
 #~ msgstr "ຜູ້ຕິດຕາມ"

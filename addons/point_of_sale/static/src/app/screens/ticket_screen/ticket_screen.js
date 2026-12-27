@@ -336,7 +336,7 @@ export class TicketScreen extends Component {
     }
     _setToRefundDetail(toRefundDetail, buffer) {
         // When already linked to an order, do not modify the to refund quantity.
-        if (toRefundDetail.destionation_order_id) {
+        if (toRefundDetail.destination_order_uuid) {
             return this.numberBuffer.reset();
         }
 
@@ -498,8 +498,10 @@ export class TicketScreen extends Component {
     }
 
     async onDeleteOrder(order) {
-        await this.pos.onDeleteOrder(order);
-        this.setSelectedOrder(this.pos.getOrder());
+        const isDeleted = await this.pos.onDeleteOrder(order);
+        if (isDeleted && !this.getSelectedOrder()) {
+            this.setSelectedOrder(this.pos.getOrder());
+        }
     }
 
     postRefund(destinationOrder) {}

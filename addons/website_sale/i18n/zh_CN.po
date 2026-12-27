@@ -19,9 +19,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:38+0000\n"
-"PO-Revision-Date: 2026-10-28 08:03+0000\n"
-"Last-Translator: \"Chloe Wang (chwa)\" <chwa@odoo.com>\n"
+"POT-Creation-Date: 2026-12-18 17:48+0000\n"
+"PO-Revision-Date: 2026-12-21 10:33+0000\n"
+"Last-Translator: 张飞虎 <feihu.zhang@live.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-20/website_sale/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -29,7 +29,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -984,7 +984,7 @@ msgstr "<span><b>干得好！</b> 您完成了所有步骤！</span>"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.documents
 msgid "<span>Documents</span>"
-msgstr "<span>文件</span>"
+msgstr "<span>文档</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.confirmation
@@ -1547,7 +1547,7 @@ msgstr "访问令牌"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_document__attached_on_sale
 msgid "Accessible"
-msgstr "可访问"
+msgstr "客户可访问"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -1814,13 +1814,13 @@ msgid ""
 "page.\n"
 "e.g. this option can be useful to share Product description files."
 msgstr ""
-"允许您在销售过程中与客户共享该文档。\n"
-"从报价单：文档将发送给客户，客户可随时访问。\n"
-"例如，此选项可用于共享产品描述文件。\n"
-"在订单确认时：文档将发送给客户，客户可访问。\n"
-"例如，此选项可用于共享用户手册或在电子商务网站上购买的数字内容。 \n"
-"在产品页面上：客户可在产品页面上访问该文档。\n"
-"例如，此选项可用于共享产品描述文件。"
+"允许您在销售过程中与客户共享此文档。\n"
+"从报价单起：此文档会发送给客户，客户可随时访问。\n"
+"例如，此选项可用于共享产品说明文件。\n"
+"订单确认时：此文档会发送给客户，客户可访问。\n"
+"例如，此选项可用于共享用户手册或在电子商务中购买的数字内容。\n"
+"在产品页面：客户可在产品页面访问此文档。\n"
+"例如，此选项可用于共享产品说明文件。"
 
 #. module: website_sale
 #: model:ir.actions.server,name:website_sale.dynamic_snippet_alternative_products
@@ -5198,7 +5198,7 @@ msgstr "在产品卡"
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_document__attached_on_sale__shown_on_product_page
 msgid "On Product Page"
-msgstr "在产品页面上"
+msgstr "在产品页面"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_ribbon__assign__sale
@@ -5455,7 +5455,7 @@ msgstr "页面宽度"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.total
 msgid "Paid"
-msgstr "已付款"
+msgstr "已支付"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__parent_id
@@ -5778,7 +5778,7 @@ msgstr "产品详情"
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_document
 msgid "Product Document"
-msgstr "产品文件"
+msgstr "产品文档"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_feed
@@ -5947,7 +5947,7 @@ msgstr "产品视图"
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.website_sale_visitor_product_action
 msgid "Product Views History"
-msgstr "产品查看历史"
+msgstr "产品浏览历史"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_wishlist
@@ -6032,7 +6032,7 @@ msgstr "最近与产品一起销售的产品"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_visitor__product_count
 msgid "Products Views"
-msgstr "产品查看"
+msgstr "产品浏览量"
 
 #. module: website_sale
 #: model:product.pricelist,name:website_sale.list_b2b
@@ -6308,8 +6308,6 @@ msgid "Remove image"
 msgstr "移除图片"
 
 #. module: website_sale
-#. odoo-javascript
-#: code:addons/website_sale/static/src/interactions/product_page.js:0
 #: model_terms:ir.ui.view,arch_db:website_sale.cart_lines_quantity
 #: model_terms:ir.ui.view,arch_db:website_sale.product_quantity
 msgid "Remove one"
@@ -7449,12 +7447,6 @@ msgid "The minimum quantity to purchase for this product is %(min_qty)s."
 msgstr "该产品的最小购买数量为 %(min_qty)s。"
 
 #. module: website_sale
-#. odoo-python
-#: code:addons/website_sale/models/product_template.py:0
-msgid "The minimum quantity to purchase this product is %(min_qty)s."
-msgstr "购买该产品的最小数量为 %(min_qty)s。"
-
-#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid ""
 "The mode selected here applies as invoicing policy of any new "
@@ -7822,7 +7814,7 @@ msgstr "很抱歉，库存已不足以履行您的订单。"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce
 msgid "Unpaid"
-msgstr "未付"
+msgstr "未支付"
 
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.action_unpaid_orders_ecommerce
@@ -7996,7 +7988,7 @@ msgstr "访问过的产品"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_graph
 msgid "Visitor Product Views"
-msgstr "访客产品查看"
+msgstr "访客产品浏览量"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_tree
@@ -8613,12 +8605,6 @@ msgid "in your cart)"
 msgstr "在您的购物车中）"
 
 #. module: website_sale
-#. odoo-python
-#: code:addons/website_sale/models/crm_team.py:0
-msgid "is_abandoned_cart"
-msgstr "is_abandoned_cart"
-
-#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
 msgid ""
 "items - Scroll for more\n"
@@ -8639,12 +8625,6 @@ msgstr ""
 "件 - 滚动查看更多\n"
 "                        <i class=\"oi ms-1\" data-icon=\"south\" aria-"
 "hidden=\"true\"/>"
-
-#. module: website_sale
-#. odoo-python
-#: code:addons/website_sale/models/res_config_settings.py:0
-msgid "model"
-msgstr "模型"
 
 #. module: website_sale
 #. odoo-javascript
@@ -8733,12 +8713,6 @@ msgid "slide"
 msgstr "幻灯片"
 
 #. module: website_sale
-#. odoo-python
-#: code:addons/website_sale/models/withdrawal_request.py:0
-msgid "string"
-msgstr "字符串"
-
-#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.accept_terms_and_conditions
 msgid "terms &amp; conditions"
 msgstr "条款和条件"
@@ -8762,6 +8736,18 @@ msgstr "youremail@gmail.com"
 #: model:mail.template,subject:website_sale.email_template_back_in_stock
 msgid "{{ object.name or 'Product' }} is back in stock"
 msgstr "{{ object.name or 'Product' }} 已补货"
+
+#~ msgid "is_abandoned_cart"
+#~ msgstr "is_abandoned_cart"
+
+#~ msgid "model"
+#~ msgstr "模型"
+
+#~ msgid "string"
+#~ msgstr "字符串"
+
+#~ msgid "The minimum quantity to purchase this product is %(min_qty)s."
+#~ msgstr "购买该产品的最小数量为 %(min_qty)s。"
 
 #~ msgid "Page"
 #~ msgstr "页"

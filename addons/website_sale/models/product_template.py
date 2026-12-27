@@ -1893,7 +1893,7 @@ class ProductTemplate(models.Model):
         if query_params:
             url = url._replace(query=urlencode(query_params, doseq=True))
 
-        return url.geturl()
+        return self.env["ir.http"]._url_for(url.geturl()) if request else url.geturl()
 
     def _can_be_added_to_comparison(self):
         self.ensure_one()
@@ -2015,7 +2015,7 @@ class ProductTemplate(models.Model):
         :return: A dict containing additional data about the specified product.
         """
         data = super()._get_additional_configurator_data(
-            product_or_template, date, currency, pricelist, **kwargs
+            product_or_template, date, currency, pricelist, uom=uom, **kwargs
         )
 
         if (website := self.env.website) and product_or_template.is_product_variant:

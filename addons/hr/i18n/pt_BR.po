@@ -17,8 +17,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-16 18:33+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-07 00:08+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.odoo.com/projects/"
 "odoo-20/hr/pt_BR/>\n"
@@ -1307,7 +1307,6 @@ msgstr "Exibição booleana como campo de rádio com rótulos traduzíveis"
 
 #. module: hr
 #: model:hr.employee.type,name:hr.contract_type_company_executive
-#, fuzzy
 msgid "Business Leader"
 msgstr "Líder de negócios"
 
@@ -1436,6 +1435,12 @@ msgstr "Cidadania"
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "City"
 msgstr "Cidade"
+
+#. module: hr
+#. odoo-javascript
+#: code:addons/hr/static/src/components/reminder/reminder_popover.xml:0
+msgid "Close"
+msgstr ""
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__coach_id
@@ -5653,13 +5658,12 @@ msgstr ""
 #. module: hr
 #. odoo-python
 #: code:addons/hr/models/hr_employee.py:0
-#, fuzzy
 msgid ""
 "The Badge ID must contain only printable ASCII characters, without spaces, "
 "and be no longer than 18 characters."
 msgstr ""
 "O ID do crachá deve conter apenas caracteres ASCII imprimíveis, sem espaços, "
-"e não ter mais de 18 caracteres."
+"e ter no máximo 18 caracteres."
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_departure_reason__country_code
@@ -5952,13 +5956,12 @@ msgstr "Este cronograma de trabalho é compartilhado entre"
 #. odoo-javascript
 #: code:addons/hr/static/src/components/resource_calendar_form/form_controller.js:0
 #: code:addons/hr/static/src/components/resource_calendar_form/resource_calendar_plugin_patch.js:0
-#, fuzzy
 msgid ""
 "This working schedule is used by %s employee(s), are you sure you want "
 "change it for all employees?"
 msgstr ""
-"Este horário de trabalho é utilizado pelo(s) funcionário(s). Tem certeza de "
-"que quer alterá-lo para todos os funcionários?"
+"Este horário de trabalho é usado por %s funcionário(s). Tem certeza de que "
+"deseja alterá-lo para todos os funcionários?"
 
 #. module: hr
 #. odoo-python
@@ -6022,6 +6025,12 @@ msgstr "Atividades de hoje"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__today_location_name
 msgid "Today Location Name"
 msgstr "Nome do local de hoje"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
+msgid "Today's Work Location"
+msgstr ""
 
 #. module: hr
 #. odoo-javascript
@@ -6506,7 +6515,6 @@ msgstr "E-mail profissional"
 #: model:ir.model.fields,field_description:hr.field_resource_resource__work_location_id
 #: model_terms:ir.ui.view,arch_db:hr.hr_work_location_form_view
 #: model_terms:ir.ui.view,arch_db:hr.hr_work_location_tree_view
-#: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
 msgid "Work Location"
 msgstr "Local de trabalho"
 
@@ -6597,11 +6605,6 @@ msgstr "Formato do telefone comercial"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_phone_sanitized
 msgid "Work Phone Sanitized"
 msgstr "Telefone comercial ocultado"
-
-#. module: hr
-#: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
-msgid "Work location"
-msgstr "Local de trabalho"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__resource_calendar_id
@@ -6848,33 +6851,9 @@ msgid "addresses linked to registered employees"
 msgstr "endereços vinculados a funcionários registrados"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "bachelor"
-msgstr "graduado"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "cohabitant"
-msgstr "cohabitante"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_department_form
 msgid "department"
 msgstr "departamento"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "divorced"
-msgstr "divorciado(a)"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "doctor"
-msgstr "doctor"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -6957,18 +6936,6 @@ msgid "km"
 msgstr "km"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "married"
-msgstr "casado(a)"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "master"
-msgstr "mestre"
-
-#. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_version__distance_home_work_unit__miles
 msgid "mi"
 msgstr "mi"
@@ -6986,22 +6953,10 @@ msgid "or"
 msgstr "ou"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "other"
-msgstr "outros"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_hierarchy_view
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_hierarchy_view
 msgid "people"
 msgstr "pessoas"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/resource_calendar.py:0
-msgid "resource_calendar_id"
-msgstr "resource_calendar_id"
 
 #. module: hr
 #. odoo-python
@@ -7016,18 +6971,6 @@ msgid "to see those employees."
 msgstr "para ver esses funcionários."
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/resource_calendar.py:0
-msgid "version_ids"
-msgstr "version_ids"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "widower"
-msgstr "viúvo(a)"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "work"
@@ -7037,6 +6980,39 @@ msgstr "trabalho"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_permit_name
 msgid "work_permit_name"
 msgstr "work_permit_name"
+
+#~ msgid "Work location"
+#~ msgstr "Local de trabalho"
+
+#~ msgid "bachelor"
+#~ msgstr "graduado"
+
+#~ msgid "cohabitant"
+#~ msgstr "cohabitante"
+
+#~ msgid "divorced"
+#~ msgstr "divorciado(a)"
+
+#~ msgid "doctor"
+#~ msgstr "doctor"
+
+#~ msgid "married"
+#~ msgstr "casado(a)"
+
+#~ msgid "master"
+#~ msgstr "mestre"
+
+#~ msgid "other"
+#~ msgstr "outros"
+
+#~ msgid "resource_calendar_id"
+#~ msgstr "resource_calendar_id"
+
+#~ msgid "version_ids"
+#~ msgstr "version_ids"
+
+#~ msgid "widower"
+#~ msgstr "viúvo(a)"
 
 #~ msgid ""
 #~ "<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "

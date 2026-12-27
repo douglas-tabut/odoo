@@ -450,6 +450,9 @@ class Many2one(_Relational):
         if value is None:
             return
         corecord = self.convert_to_record(value, records)
+        if corecord.id and not all(records._ids):
+            # the inverse of a real record only contains real records
+            records = records.filtered('id').with_prefetch(records._prefetch_ids)
         for invf in records.pool.field_inverses[self]:
             valid_records = records.filtered_domain(invf.get_comodel_domain(corecord))
             if not valid_records:
@@ -515,9 +518,8 @@ class Many2one(_Relational):
             assert bypass_access
             cotable = self.join(table._sudo())
             cotable = cotable._with_model(comodel)  # reset env
-            if not positive:
-                value = (~value).optimize_full(comodel)
-            sql = value._to_sql(cotable)
+            codomain = value if positive else (~value).optimize_full(comodel)
+            sql = codomain._to_sql(cotable)
             if self.company_dependent:
                 sql = self._condition_to_sql_company(table, sql, field_expr, operator, value)
             if can_be_null:
@@ -556,7 +558,7 @@ class Many2one(_Relational):
         model = table._model
         comodel = model.env[self.comodel_name]
         can_be_null = self not in model.env.registry.not_null_fields
-        if self.compute_sudo or self.delegate or model.env.su:
+        if self.delegate or model.env.su:
             coquery = None
         else:
             coquery = comodel.with_context(_generating_sql_for_fields=True)._search(Domain.TRUE, active_test=False)

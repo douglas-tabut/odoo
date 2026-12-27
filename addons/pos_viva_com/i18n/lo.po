@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server saas~19.3\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-30 17:38+0000\n"
-"PO-Revision-Date: 2026-10-25 12:33+0000\n"
+"PO-Revision-Date: 2026-12-23 00:33+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.odoo.com/projects/odoo-20/pos_viva_com/"
 "lo/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_viva_com
 #: model:ir.model.fields,field_description:pos_viva_com.field_pos_payment_method__viva_com_api_key
@@ -69,6 +69,7 @@ msgid ""
 "Could not sync the order before starting the Viva.com payment. Please try "
 "again."
 msgstr ""
+"ບໍ່ສາມາດຊິ້ງຂໍ້ມູນລາຍການສັ່ງຊື້ກ່ອນເລີ່ມການຊຳລະເງິນ Viva.com ໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ."
 
 #. module: pos_viva_com
 #: model:ir.model.fields,field_description:pos_viva_com.field_pos_payment__display_name
@@ -94,8 +95,8 @@ msgid ""
 "Is the vivawallet application installed on your device? If so, the payment "
 "will initialize directly from it."
 msgstr ""
-"ແອັບພລິເຄຊັນ vivawallet ໄດ້ຖືກຕິດຕັ້ງຢູ່ໃນອຸປະກອນຂອງທ່ານແລ້ວບໍ? ຖ້າມີ, "
-"ການຊຳລະເງິນຈະເລີ່ມຕົ້ນຜ່ານແອັບດັ່ງກ່າວໂດຍກົງ."
+"ແອັບພລິເຄຊັນ vivawallet ໄດ້ຖືກຕິດຕັ້ງຢູ່ໃນອຸປະກອນຂອງທ່ານແລ້ວບໍ? ຖ້າມີ, ການຊຳລະເງິນຈະເລີ່ມຕົ້ນຜ່ານແອັ"
+"ບດັ່ງກ່າວໂດຍກົງ."
 
 #. module: pos_viva_com
 #. odoo-python
@@ -108,7 +109,8 @@ msgstr "ຈຳເປັນຕ້ອງລະບຸລະຫັດ API ເພື�
 #: model:ir.model.fields,help:pos_viva_com.field_pos_payment_method__viva_com_merchant_id
 msgid ""
 "Log into Viva.com then navigate to Settings > API Access > Access credentials"
-msgstr "ເຂົ້າສູ່ລະບົບ Viva.com ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ > ການເຂົ້າເຖິງ API > ຂໍ້ມູນປະຈຳຕົວການເຂົ້າເຖິງ"
+msgstr ""
+"ເຂົ້າສູ່ລະບົບ Viva.com ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ > ການເຂົ້າເຖິງ API > ຂໍ້ມູນປະຈຳຕົວການເຂົ້າເຖິງ"
 
 #. module: pos_viva_com
 #: model:ir.model.fields,help:pos_viva_com.field_pos_payment_method__viva_com_client_id
@@ -116,7 +118,8 @@ msgstr "ເຂົ້າສູ່ລະບົບ Viva.com ແລ້ວໄປທ�
 msgid ""
 "Log into Viva.com then navigate to Settings > API Access > POS APIs "
 "Credentials"
-msgstr "ເຂົ້າສູ່ລະບົບ Viva.com ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ > ການເຂົ້າເຖິງ API > ຂໍ້ມູນປະຈຳຕົວ POS APIs"
+msgstr ""
+"ເຂົ້າສູ່ລະບົບ Viva.com ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ > ການເຂົ້າເຖິງ API > ຂໍ້ມູນປະຈຳຕົວ POS APIs"
 
 #. module: pos_viva_com
 #: model:ir.model.fields,field_description:pos_viva_com.field_pos_payment_method__viva_com_merchant_id
@@ -139,7 +142,8 @@ msgstr "ບໍ່"
 #. odoo-javascript
 #: code:addons/pos_viva_com/static/src/app/payment_viva_com.js:0
 msgid "No internet connection. Waiting for recovery to confirm the payment..."
-msgstr "ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ. ກຳລັງລໍຖ້າການເຊື່ອມຕໍ່ຄືນໃໝ່ເພື່ອຢືນຢັນການຊຳລະເງິນ..."
+msgstr ""
+"ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ. ກຳລັງລໍຖ້າການເຊື່ອມຕໍ່ຄືນໃໝ່ເພື່ອຢືນຢັນການຊຳລະເງິນ..."
 
 #. module: pos_viva_com
 #. odoo-javascript
@@ -151,7 +155,8 @@ msgstr "ເກີດຂໍ້ຜິດພາດ!"
 #. odoo-python
 #: code:addons/pos_viva_com/models/pos_payment_method.py:0
 msgid "Only 'group_pos_user' are allowed to cancel a Viva.com payment"
-msgstr "ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ຍົກເລີກການຊຳລະເງິນ Viva.com"
+msgstr ""
+"ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ຍົກເລີກການຊຳລະເງິນ Viva.com"
 
 #. module: pos_viva_com
 #. odoo-python
@@ -165,13 +170,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/pos_viva_com/models/pos_payment_method.py:0
 msgid "Only 'group_pos_user' are allowed to send a Viva.com payment request"
-msgstr "ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງຄຳຮ້ອງຂໍຊຳລະເງິນ Viva.com"
+msgstr ""
+"ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງຄຳຮ້ອງຂໍຊຳລະເງິນ Viva.com"
 
 #. module: pos_viva_com
 #. odoo-python
 #: code:addons/pos_viva_com/models/pos_payment_method.py:0
 msgid "Only 'group_pos_user' are allowed to send a Viva.com refund request"
-msgstr "ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງຄຳຮ້ອງຂໍເງິນຄືນ Viva.com"
+msgstr ""
+"ສະເພາະ 'group_pos_user' ເທົ່ານັ້ນທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງຄຳຮ້ອງຂໍເງິນຄືນ Viva.com"
 
 #. module: pos_viva_com
 #. odoo-javascript
@@ -235,7 +242,8 @@ msgstr "ດຳເນີນການທຸລະກຳໃນສະພາບແວ
 msgid ""
 "Session ID of the transaction, stored so that it can be used to refund the "
 "payment."
-msgstr "ລະຫັດເຊດຊັນ (Session ID) ຂອງທຸລະກຳ, ຖືກບັນທຶກໄວ້ເພື່ອໃຊ້ໃນການສົ່ງເງິນຄືນ."
+msgstr ""
+"ລະຫັດເຊດຊັນ (Session ID) ຂອງທຸລະກຳ, ຖືກບັນທຶກໄວ້ເພື່ອໃຊ້ໃນການສົ່ງເງິນຄືນ."
 
 #. module: pos_viva_com
 #: model:ir.model.fields,field_description:pos_viva_com.field_pos_payment_method__viva_com_terminal_id
@@ -329,7 +337,7 @@ msgstr "ຂໍ້ຜິດພາດ Viva.com"
 #: code:addons/pos_viva_com/static/src/app/hooks/use_viva_app.js:0
 #: code:addons/pos_viva_com/static/src/app/payment_viva_com.js:0
 msgid "Viva.com Payment Error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດໃນການຊຳລະເງິນ Viva.com"
 
 #. module: pos_viva_com
 #. odoo-javascript
@@ -339,6 +347,8 @@ msgid ""
 "customer may have been charged; refund the transaction on the Viva terminal "
 "before retrying."
 msgstr ""
+"Viva.com ໄດ້ຮຽກເກັບເງິນ %s, ເຊິ່ງບໍ່ກົງກັບຍອດລວມຂອງລາຍການສັ່ງຊື້ນີ້ (%s). ລູກຄ້າອາດຈະຖືກຮຽກເກັບເ"
+"ງິນແລ້ວ; ໃຫ້ຄືນເງິນລາຍການທຸລະກຳຢູ່ເຄື່ອງ Viva terminal ກ່ອນລອງໃໝ່ອີກຄັ້ງ."
 
 #. module: pos_viva_com
 #. odoo-javascript
@@ -348,6 +358,9 @@ msgid ""
 "(%s). The customer may have been charged; refund the transaction on the Viva "
 "terminal before retrying."
 msgstr ""
+"Viva.com ໄດ້ຮຽກເກັບເງິນເປັນສະກຸນເງິນ %s, ເຊິ່ງບໍ່ກົງກັບສະກຸນເງິນທີ່ກຳນົດໄວ້ສຳລັບລາຍການສັ່ງຊື້ນີ້ (%s)"
+". ລູກຄ້າອາດຈະຖືກຮຽກເກັບເງິນແລ້ວ; ໃຫ້ຄືນເງິນລາຍການທຸລະກຳຢູ່ເຄື່ອງ Viva terminal ກ່ອນລອງໃໝ່ອີກຄັ້"
+"ງ."
 
 #. module: pos_viva_com
 #. odoo-javascript
@@ -356,6 +369,8 @@ msgid ""
 "Viva.com payment could not be validated. The customer may have been charged; "
 "refund the transaction on the Viva terminal before retrying."
 msgstr ""
+"ບໍ່ສາມາດຢັ້ງຢືນການຊຳລະເງິນ Viva.com ໄດ້. ລູກຄ້າອາດຈະຖືກຮຽກເກັບເງິນແລ້ວ; ໃຫ້ຄືນເງິນລາຍການທຸລະກຳ"
+"ຢູ່ເຄື່ອງ Viva terminal ກ່ອນລອງໃໝ່ອີກຄັ້ງ."
 
 #. module: pos_viva_com
 #. odoo-javascript

@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-25 17:39+0000\n"
-"PO-Revision-Date: 2026-11-24 12:55+0000\n"
+"POT-Creation-Date: 2026-12-25 17:39+0000\n"
+"PO-Revision-Date: 2026-12-10 11:00+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-20/"
 "payment_xendit/sv/>\n"
@@ -20,6 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_7eleven_cliqq
+msgid "7-Eleven CLiQQ"
+msgstr ""
 
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_7eleven
@@ -49,6 +54,11 @@ msgstr ""
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_bank_bca
 msgid "BCA"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_bpi
+msgid "BPI"
 msgstr ""
 
 #. module: payment_xendit
@@ -98,7 +108,7 @@ msgstr ""
 
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_cebuana
-msgid "Cebuana"
+msgid "Cebuana Lhuillier"
 msgstr ""
 
 #. module: payment_xendit
@@ -118,6 +128,11 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_ecpay
+msgid "ECPay"
+msgstr ""
+
+#. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_fpx
 msgid "FPX"
 msgstr ""
@@ -130,7 +145,7 @@ msgstr ""
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_grabpay
 msgid "GrabPay"
-msgstr ""
+msgstr "GrabPay"
 
 #. module: payment_xendit
 #: model:ir.model.fields,field_description:payment_xendit.field_payment_provider__id
@@ -146,7 +161,7 @@ msgstr ""
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_jeniuspay
 msgid "JeniusPay"
-msgstr ""
+msgstr "JeniusPay"
 
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_kredivo
@@ -164,6 +179,11 @@ msgid "Kuwait Finance House"
 msgstr ""
 
 #. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_lbc
+msgid "LBC"
+msgstr ""
+
+#. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_linepay
 msgid "LINE Pay"
 msgstr ""
@@ -171,6 +191,11 @@ msgstr ""
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_linkaja
 msgid "LinkAja"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_mlhuillier
+msgid "M Lhuillier"
 msgstr ""
 
 #. module: payment_xendit
@@ -194,9 +219,14 @@ msgid "OVO"
 msgstr ""
 
 #. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_palawan
+msgid "Palawan Express"
+msgstr ""
+
+#. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_paynow
 msgid "PayNow"
-msgstr ""
+msgstr "PayNow"
 
 #. module: payment_xendit
 #: model:ir.model,name:payment_xendit.model_payment_provider
@@ -219,14 +249,34 @@ msgid "Prompt Pay"
 msgstr ""
 
 #. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_qrph
+msgid "QR Ph"
+msgstr ""
+
+#. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_qris
 msgid "QRIS"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_rcbc
+msgid "RCBC"
 msgstr ""
 
 #. module: payment_xendit
 #. odoo-python
 #: code:addons/payment_xendit/models/payment_transaction.py:0
 msgid "Reason: %s"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_robinsons_bills
+msgid "Robinsons Bills Payment"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_sm_bills
+msgid "SM Bills Payment"
 msgstr ""
 
 #. module: payment_xendit
@@ -237,7 +287,7 @@ msgstr "Hemlig nyckel"
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_shopeepay
 msgid "ShopeePay"
-msgstr ""
+msgstr "ShopeePay"
 
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_scb
@@ -274,9 +324,19 @@ msgid "TrueMoney"
 msgstr ""
 
 #. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_ussc
+msgid "USSC"
+msgstr ""
+
+#. module: payment_xendit
+#: model:payment.method,name:payment_xendit.payment_method_unionbank
+msgid "UnionBank"
+msgstr ""
+
+#. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_unionpay
 msgid "UnionPay"
-msgstr ""
+msgstr "UnionPay"
 
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_uob
@@ -346,7 +406,7 @@ msgstr "Webhook-token för Xendit"
 #. module: payment_xendit
 #: model:payment.method,name:payment_xendit.payment_method_zalopay
 msgid "Zalopay"
-msgstr ""
+msgstr "Zalopay"
 
 #~ msgid "Card Code"
 #~ msgstr "Kortkod"

@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:37+0000\n"
-"PO-Revision-Date: 2026-10-11 11:46+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-09 04:33+0000\n"
 "Last-Translator: 张飞虎 <feihu.zhang@live.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-20/stock_account/zh_Hans/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_account
 #: model:ir.module.module,description:base.module_stock_account
@@ -62,12 +62,6 @@ msgstr ""
 
 #. module: stock_account
 #. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid " [Accounted on %s]"
-msgstr " [负责人 %s]"
-
-#. module: stock_account
-#. odoo-python
 #: code:addons/stock_account/models/stock_lot.py:0
 msgid ""
 "%(lot)s cost update from %(old_value)s to %(new_value)s for %(quantity)s by %"
@@ -85,6 +79,12 @@ msgid ""
 msgstr ""
 "%(user)s 将 %(move)s 的成本从 %(old_value)s 更新为 %(new_value)s，数量为 %"
 "(quantity)s"
+
+#. module: stock_account
+#. odoo-python
+#: code:addons/stock_account/models/stock_quant.py:0
+msgid "%(name)s [Accounted on %(date)s]"
+msgstr ""
 
 #. module: stock_account
 #. odoo-python
@@ -669,7 +669,7 @@ msgstr "来源公司"
 #. odoo-python
 #: code:addons/stock_account/models/stock_move.py:0
 msgid "Others"
-msgstr ""
+msgstr "其它"
 
 #. module: stock_account
 #: model:ir.model,name:stock_account.model_stock_picking_type
@@ -698,18 +698,6 @@ msgstr "产品类别"
 #: model:ir.model,name:stock_account.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
 msgstr "产品移动(移库明细)"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Confirmed"
-msgstr "产品数量已确认"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Updated"
-msgstr "产品数量已更新"
 
 #. module: stock_account
 #. odoo-python
@@ -908,7 +896,7 @@ msgstr "追溯方法"
 #. module: stock_account
 #: model:ir.model,name:stock_account.model_stock_picking
 msgid "Transfer"
-msgstr "转账"
+msgstr "调拨"
 
 #. module: stock_account
 #: model:ir.model.fields,help:stock_account.field_stock_move__to_refund
@@ -974,7 +962,7 @@ msgstr "按批号/序列号估值"
 #. odoo-python
 #: code:addons/stock_account/models/stock_move.py:0
 msgid "Valuation correction following a cost change on: %s"
-msgstr ""
+msgstr "成本变更后的估值调整：%s"
 
 #. module: stock_account
 #: model:ir.model.fields,field_description:stock_account.field_product_value__value
@@ -1056,6 +1044,15 @@ msgstr "stock_move_id"
 #: model_terms:ir.ui.view,arch_db:stock_account.stock_account_report_invoice_document
 msgid "units"
 msgstr "单位"
+
+#~ msgid " [Accounted on %s]"
+#~ msgstr " [负责人 %s]"
+
+#~ msgid "Product Quantity Confirmed"
+#~ msgstr "产品数量已确认"
+
+#~ msgid "Product Quantity Updated"
+#~ msgstr "产品数量已更新"
 
 #~ msgid ""
 #~ "You cannot modify the scheduled date of operation %s because it falls "

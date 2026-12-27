@@ -1,18 +1,17 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-import re
-
-from markupsafe import Markup
 import ast
 import logging
-import werkzeug
-
-from odoo import api, fields, Command, models, _
-from odoo.exceptions import AccessError, RedirectWarning, UserError, ValidationError
-from odoo.tools import clean_context, email_normalize, float_repr, float_round, is_html_empty, format_amount, format_date
-from odoo.fields import Domain
+import re
 from datetime import timedelta
 
+import werkzeug
+from markupsafe import Markup
+
+from odoo import Command, _, api, fields, models
+from odoo.exceptions import AccessError, RedirectWarning, UserError, ValidationError
+from odoo.fields import Domain
+from odoo.tools import clean_context, email_normalize, float_repr, float_round, format_amount, format_date, is_html_empty
 
 _logger = logging.getLogger(__name__)
 
@@ -561,8 +560,12 @@ class HrExpense(models.Model):
     @api.depends('employee_id', 'employee_id.department_id')
     def _compute_from_employee_id(self):
         for expense in self:
-            expense.department_id = expense.employee_id.department_id
-            expense.manager_id = expense._get_default_responsible_for_approval()
+            if expense.state not in {'draft', 'submitted'}:
+                expense.department_id = expense.department_id
+                expense.manager_id = expense.manager_id
+            else:
+                expense.department_id = expense.employee_id.department_id
+                expense.manager_id = expense._get_default_responsible_for_approval()
 
     @api.depends('quantity', 'price_unit', 'tax_ids')
     def _compute_total_amount_currency(self):
@@ -617,6 +620,7 @@ class HrExpense(models.Model):
                         and expense.date == expense._origin.date
                         and expense.company_id == expense._origin.company_id
                 ):
+                    expense.total_amount = expense._origin.total_amount
                     continue
                 base_line = expense._prepare_base_line_for_taxes_computation(
                     price_unit=expense.total_amount_currency * expense._get_default_currency_rate(fields.Date.context_today(expense)),
@@ -1015,10 +1019,12 @@ class HrExpense(models.Model):
                 raise UserError(_('You cannot delete a posted or approved expense.'))
 
     def write(self, vals):
-
         changed_fields_set = set(vals)
         if {'is_editable', 'can_approve', 'can_refuse'} & changed_fields_set:
             raise UserError(self.env._("You cannot edit the security fields of an expense manually"))
+
+        if not self.env.su and 'account_move_id' in vals:
+            raise AccessError(self.env._("You cannot edit the security fields of an expense manually"))
 
         if not self.env.su and (readonly_expenses := self.filtered(lambda e: not e.is_editable)):
             is_unauthorised_edit = {'tax_ids', 'manager_id'} & changed_fields_set or (
@@ -1048,6 +1054,8 @@ class HrExpense(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         expenses = super().create(vals_list)
+        if not self.env.su and expenses.filtered('account_move_id'):
+            raise AccessError(_("You cannot edit the security fields of an expense manually"))
         expenses.update_activities_and_mails()
         return expenses
 
@@ -1411,6 +1419,8 @@ class HrExpense(models.Model):
         for expense in self:
             if user.employee_id != expense.employee_id and not expense.can_approve:
                 raise UserError(_("You do not have the required permission to submit this expense."))
+            if expense.state != 'draft':
+                raise UserError(self.env._("You can not submit an expense that's not in 'draft' state."))
             if not expense.manager_id:
                 expense.sudo().manager_id = expense._get_default_responsible_for_approval()
         expenses_autovalidated = self.filtered(lambda expense: expense._can_be_autovalidated())
@@ -1437,6 +1447,8 @@ class HrExpense(models.Model):
     def action_refuse(self):
         """ Refuse an expense with a reason """
         self._check_can_refuse()
+        if any(expense.state not in ['submitted', 'approved'] for expense in self):
+            raise UserError(self.env._("All expenses must be in Submitted or Approved state to perform this action."))
         refuse_wizard = self.env["ir.actions.act_window"]._for_xml_id('hr_expense.hr_expense_refuse_wizard_action')
         refuse_wizard['context'] = dict(ast.literal_eval(refuse_wizard['context']), default_expense_ids=self.ids)
         return refuse_wizard
@@ -1561,7 +1573,7 @@ class HrExpense(models.Model):
 
     @api.model
     def get_expense_dashboard(self, domain=None):
-        expense_state = {
+        expense_filters = {
             'draft': {
                 'description': _("To Submit"),
                 'amount': 0.0,
@@ -1572,18 +1584,18 @@ class HrExpense(models.Model):
                 'amount': 0.0,
                 'currency': self.env.company.currency_id.id,
             },
-            'approved': {
+            'to_pay': {
                 'description': _("Waiting Reimbursement"),
                 'amount': 0.0,
                 'currency': self.env.company.currency_id.id,
             }
         }
         if not self.env.user.employee_ids:
-            return expense_state
+            return expense_filters
         # Counting the expenses to display in the dashboard:
         # - To Submit: contains the expenses paid either by the employee or by the company, and that are draft or reported
         # - Waiting approval: contains expenses paid by the employee or paid by the company, and that have been submitted but still need to be approved/refused
-        # - To be reimbursed: contains ONLY expenses paid by the employee that are approved or posted, the payment has not yet been made
+        # - Waiting Reimbursement: contains ONLY expenses paid by the employee that are approved or posted, the payment has not yet been made
         base_domain = [
             ('employee_id', 'child_of', self.env.user.employee_ids.ids),
             '|', ('state', 'in', ('draft', 'submitted')),
@@ -1594,8 +1606,11 @@ class HrExpense(models.Model):
 
         fetched_expenses = self._read_group(base_domain, ['state'], ['total_amount:sum'])
         for state, total_amount_sum in fetched_expenses:
-            expense_state['approved' if state == 'posted' else state]['amount'] += total_amount_sum
-        return expense_state
+            if state in ('approved', 'posted'):
+                expense_filters['to_pay']['amount'] += total_amount_sum
+            else:
+                expense_filters[state]['amount'] += total_amount_sum
+        return expense_filters
 
     def action_approve_duplicates(self):
         root = self.env['ir.model.data']._xmlid_to_res_id("base.partner_root")
@@ -1794,6 +1809,7 @@ class HrExpense(models.Model):
                     # that voids the company_currency_id of the lines
                     'journal_id': move.journal_id.id,
                 })
+                move._message_set_main_attachment_id(move.attachment_ids, force=True, filter_xml=False)
 
                 expense = move.expense_ids
                 if expense.existing_bill_id:
@@ -2088,7 +2104,7 @@ class HrExpense(models.Model):
             # reconcile payment move with debt transfer entry move
             payment_move_payable_lines = payment_move_sudo.line_ids.filtered(lambda l: l.account_type == 'liability_payable')
             transfer_move_payable_lines = debt_transfer_move_sudo.line_ids.filtered(
-                lambda l: l.account_type == 'liability_payable' and l.partner_id == expense.employee_id.user_id.partner_id
+                lambda l: l.account_type == 'liability_payable' and l.partner_id == expense.employee_id.work_contact_id
             )
             if payment_move_payable_lines and transfer_move_payable_lines:
                 (payment_move_payable_lines + transfer_move_payable_lines).reconcile()
@@ -2109,7 +2125,7 @@ class HrExpense(models.Model):
         - 1 move for the debt transfer -> MISC (Debt transfer entry)
         """
         self.ensure_one()
-        employee_partner = self.employee_id.user_id.partner_id
+        employee_partner = self.employee_id.work_contact_id
 
         # DEBT TRANSFER ENTRY LINES
         move_lines = [

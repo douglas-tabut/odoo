@@ -524,6 +524,9 @@ class AccountChartTemplate(models.AbstractModel):
         e.g. the account codes' width must be standardized to the code_digits applied.
         The fiscal country code must be put in place before taxes are generated.
         """
+        if company.parent_id:
+            # Branches follow the fiscal country of their parent, not the one of the template
+            data.get('res.company', {}).get(company.id, {}).pop('account_fiscal_country_id', None)
         if 'account_fiscal_country_id' in data.get('res.company', {}).get(company.id, {}):
             fiscal_country = self.ref(data['res.company'][company.id]['account_fiscal_country_id'])
         else:
@@ -1400,7 +1403,12 @@ class AccountChartTemplate(models.AbstractModel):
         return res
 
     def _load_pre_defined_data(self, spec):
-        for company in self.env['res.company'].search([('chart_template', '!=', False)], order="parent_path"):
+        available_template_codes = list(self._get_chart_template_mapping())
+        companies = self.env['res.company'].search(
+            [('chart_template', 'in', available_template_codes)],
+            order="parent_path",
+        )
+        for company in companies:
             ChartTemplate = self.with_company(company)
             pre_defined_data = {
                 model: {

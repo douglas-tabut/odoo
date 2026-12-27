@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-10-28 14:33+0000\n"
+"POT-Creation-Date: 2026-12-18 17:48+0000\n"
+"PO-Revision-Date: 2026-12-24 12:46+0000\n"
 "Last-Translator: \"Anastasiia Koroleva (koan)\" <koan@odoo.com>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-20/calendar/"
 "ru/>\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: calendar
 #: model:ir.module.module,description:base.module_calendar
@@ -1797,7 +1797,7 @@ msgstr "Создать клиента"
 #: model:ir.model.fields,field_description:calendar.field_calendar_recurrence__create_uid
 #: model:ir.model.fields,field_description:calendar.field_calendar_user__create_uid
 msgid "Created by"
-msgstr "Создано:"
+msgstr "Создано"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_alarm__create_date
@@ -1811,7 +1811,7 @@ msgstr "Создано:"
 #: model:ir.model.fields,field_description:calendar.field_calendar_recurrence__create_date
 #: model:ir.model.fields,field_description:calendar.field_calendar_user__create_date
 msgid "Created on"
-msgstr "Дата создания:"
+msgstr "Дата создания"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_event__current_attendee
@@ -2543,7 +2543,7 @@ msgstr "Последний"
 #: model:ir.model.fields,field_description:calendar.field_calendar_recurrence__write_uid
 #: model:ir.model.fields,field_description:calendar.field_calendar_user__write_uid
 msgid "Last Updated by"
-msgstr "Последнее обновление:"
+msgstr "Последнее обновление"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_alarm__write_date
@@ -2557,7 +2557,7 @@ msgstr "Последнее обновление:"
 #: model:ir.model.fields,field_description:calendar.field_calendar_recurrence__write_date
 #: model:ir.model.fields,field_description:calendar.field_calendar_user__write_date
 msgid "Last Updated on"
-msgstr "Дата последнего обновления:"
+msgstr "Дата последнего обновления"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_res_partner__calendar_last_notif_ack
@@ -3500,6 +3500,12 @@ msgstr "Сбой синхронизации"
 #: code:addons/calendar/static/src/views/attendee_calendar/attendee_calendar_controller.xml:0
 msgid "Sync with"
 msgstr ""
+
+#. module: calendar
+#. odoo-javascript
+#: code:addons/calendar/static/src/views/attendee_calendar/attendee_calendar_controller.xml:0
+msgid "Synchro is paused"
+msgstr "Синхронизация приостановлена"
 
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.res_config_settings_view_form
@@ -6396,9 +6402,6 @@ msgstr "{{object.name}}: Обновление события"
 
 #~ msgid "Stop synchro"
 #~ msgstr "Остановить синхронизацию"
-
-#~ msgid "Synchro is paused"
-#~ msgstr "Синхронизация приостановлена"
 
 #~ msgid "Today's Meetings"
 #~ msgstr "Встречи сегодня"

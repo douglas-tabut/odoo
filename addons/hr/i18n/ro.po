@@ -17,9 +17,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-21 22:33+0000\n"
-"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-07 00:08+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/hr/ro/"
 ">\n"
 "Language: ro\n"
@@ -40,7 +40,7 @@ msgstr " Înregistrări"
 #: model:ir.model.fields,field_description:hr.field_res_company__hr_presence_control_email_amount
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__hr_presence_control_email_amount
 msgid "# emails to send"
-msgstr "# email-uri de trimis"
+msgstr "# e-mailuri de trimis"
 
 #. module: hr
 #. odoo-python
@@ -629,7 +629,7 @@ msgstr "O poziție full-time <br>Un pachet salarial atractiv."
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_cto
 msgid "A good company embraces technological innovation"
-msgstr "O companie bună îmbrățișează inovația tehnologică"
+msgstr "O companie bună adoptă inovația tehnologică"
 
 #. module: hr
 #. odoo-python
@@ -638,8 +638,8 @@ msgid ""
 "A portal user already exist with the following login: %(login)s. User Name: %"
 "(user_name)s. You should set another email address on the employee."
 msgstr ""
-"Există deja un utilizator portal cu următorul login: %(login)s. Nume "
-"utilizator: %(user_name)s. Setați o altă adresă de email pentru angajat."
+"Există deja un utilizator de portal cu numele de conectare %(login)s. Numele "
+"acestuia este %(user_name)s. Setați o altă adresă de e-mail pentru angajat."
 
 #. module: hr
 #. odoo-python
@@ -805,7 +805,7 @@ msgstr "Activitate de"
 #. module: hr
 #: model:ir.model,name:hr.model_mail_activity_plan_template
 msgid "Activity plan template"
-msgstr "Șablon plan de activitate"
+msgstr "Șablon pentru planul de activitate"
 
 #. module: hr
 #: model_terms:ir.actions.act_window,help:hr.mail_activity_plan_action
@@ -895,7 +895,7 @@ msgstr "Vârstă"
 #: model:ir.model.fields,field_description:hr.field_mail_group__alias_contact
 #: model:ir.model.fields,field_description:hr.field_maintenance_team__alias_contact
 msgid "Alias Contact Security"
-msgstr "Alias Contact Security"
+msgstr "Permisiuni de contactare a aliasului"
 
 #. module: hr
 #: model:ir.actions.act_window,name:hr.action_hr_employee_all_activities
@@ -1258,7 +1258,7 @@ msgstr "Bazat pe audiență"
 #: model:ir.model.fields,field_description:hr.field_res_company__hr_presence_control_email
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__hr_presence_control_email
 msgid "Based on number of emails sent"
-msgstr "Bazat pe numărul de email-uri trimise"
+msgstr "În funcție de numărul de e-mailuri trimise"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_company__hr_presence_control_login
@@ -1338,8 +1338,8 @@ msgid ""
 "Cannot create light user for an employee without login (email address or "
 "related contact)."
 msgstr ""
-"Nu se poate crea un utilizator light pentru un angajat fără login (adresă de "
-"email sau contact asociat)."
+"Nu se poate crea un utilizator limitat pentru un angajat fără date de "
+"conectare (adresă de e-mail sau contact asociat)."
 
 #. module: hr
 #. odoo-python
@@ -1432,6 +1432,12 @@ msgid "City"
 msgstr "Localitate"
 
 #. module: hr
+#. odoo-javascript
+#: code:addons/hr/static/src/components/reminder/reminder_popover.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__coach_id
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__coach_id
 msgid "Coach"
@@ -1457,7 +1463,7 @@ msgstr "Colaborarea între echipe este încurajată"
 #: model_terms:ir.ui.view,arch_db:hr.view_department_form
 #: model_terms:ir.ui.view,arch_db:hr.view_department_tree
 msgid "Color"
-msgstr "Color"
+msgstr "Culoare"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__color
@@ -1493,7 +1499,7 @@ msgstr "Țara companiei"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__company_country_code
 msgid "Company Country Code"
-msgstr "Cod Țara Companie"
+msgstr "Codul țării companiei"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.print_employee_badge
@@ -1503,12 +1509,12 @@ msgstr "Siglă comanie"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__company_tz
 msgid "Company Timezone"
-msgstr "Fus orar companie"
+msgstr "Fusul orar al companiei"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__resource_calendar_id
 msgid "Company Working Hours"
-msgstr "Ore Lucru Companie"
+msgstr "Programul de lucru al companiei"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_version__company_country_id
@@ -1518,7 +1524,7 @@ msgstr "Țara companiei"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__employee_id
 msgid "Company employee"
-msgstr "Angajat Companie"
+msgstr "Angajat al companiei"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__complete_name
@@ -1664,7 +1670,7 @@ msgstr "Data de început a contractului"
 #: model:ir.model.fields,field_description:hr.field_hr_version__contract_template_id
 #: model_terms:ir.ui.view,arch_db:hr.hr_contract_template_form_view
 msgid "Contract Template"
-msgstr "Sablon de Contract"
+msgstr "Șablon de contract"
 
 #. module: hr
 #: model:ir.actions.act_window,name:hr.action_hr_contract_templates
@@ -1727,7 +1733,7 @@ msgstr "Țară"
 #: model:ir.model.fields,field_description:hr.field_hr_version__country_code
 #: model:ir.model.fields,field_description:hr.field_hr_work_location__country_code
 msgid "Country Code"
-msgstr "Codul tarii"
+msgstr "Codul țării"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__country_of_birth
@@ -1747,7 +1753,7 @@ msgstr "Data creării"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_users_simple_form_inherit_hr
 msgid "Create Employee"
-msgstr "Creati Angajatul"
+msgstr "Creează un angajat"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_create_version_wizard_view_form
@@ -1886,7 +1892,7 @@ msgstr "Fișa curentă a angajatului"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_job__no_of_employee
 msgid "Current Number of Employees"
-msgstr "Numărul Actual de Angajati"
+msgstr "Numărul actual de angajați"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_trainee
@@ -2011,7 +2017,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
 msgid "Define the minimum number of sent emails to be displayed as Present."
 msgstr ""
-"Definește numărul minim de email-uri trimise pentru a fi afișat ca Prezent."
+"Stabiliți numărul minim de e-mailuri trimise pentru ca prezența să fie "
+"afișată ca „Prezent”."
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_resource_resource__calendar_id
@@ -2050,7 +2057,7 @@ msgstr "Departament"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_mail_activity_plan__department_assignable
 msgid "Department Assignable"
-msgstr "Departament asignabil"
+msgstr "Se poate aloca unui departament"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__department_color
@@ -2365,7 +2372,7 @@ msgstr "Element de observat"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__email
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "Email"
-msgstr "Email"
+msgstr "E-mail"
 
 #. module: hr
 #: model:ir.model,name:hr.model_mail_alias
@@ -2651,13 +2658,14 @@ msgstr "Motiv încetare"
 #: model:ir.model.fields,help:hr.field_hr_version__contract_date_end
 msgid "End date of the contract (if it's a fixed-term contract)."
 msgstr ""
-"Data de sfarsit a contractului (dacă este contract pe perioadă determinată)"
+"Data de sfârșit a contractului (dacă este un contract pe perioadă "
+"determinată)."
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_employee__trial_date_end
 #: model:ir.model.fields,help:hr.field_hr_version__trial_date_end
 msgid "End date of the trial period (if there is one)."
-msgstr "Data de sfârșit a perioadei de probă (dacă există)"
+msgstr "Data de sfârșit a perioadei de probă (dacă există)."
 
 #. module: hr
 #. odoo-javascript
@@ -2743,7 +2751,8 @@ msgstr "Extindeți-vă cunoștințele despre diverse industrii de afaceri"
 #: model:ir.model.fields,help:hr.field_hr_job__expected_employees
 msgid ""
 "Expected number of employees for this job position after new recruitment."
-msgstr "Numărul prevazut de angajati pentru acest post dupa noua recrutare."
+msgstr ""
+"Numărul preconizat de angajați pentru acest post după o nouă recrutare."
 
 #. module: hr
 #. odoo-javascript
@@ -2982,7 +2991,7 @@ msgstr "Vineri"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__friday_location_id
 msgid "Fridays"
-msgstr "Vinerea"
+msgstr "Vineri"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_consultant
@@ -3516,7 +3525,7 @@ msgstr "Funcție"
 #: model:ir.actions.act_window,name:hr.action_hr_job
 #: model:ir.ui.menu,name:hr.menu_view_hr_job
 msgid "Job Positions"
-msgstr "Pozitii functie"
+msgstr "Posturi"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__job_title
@@ -3765,7 +3774,7 @@ msgstr "Mențineți și actualizați sistemele existente"
 #. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_version__sex__male
 msgid "Male"
-msgstr "Barbat"
+msgstr "Bărbat"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_hrm
@@ -4044,7 +4053,7 @@ msgstr "Sumarul următoarei activități"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__activity_type_id
 #: model:ir.model.fields,field_description:hr.field_hr_version__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul activității următoare"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_consultant
@@ -4171,7 +4180,7 @@ msgstr ""
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_job__no_of_employee
 msgid "Number of employees currently occupying this job position."
-msgstr "Numărul de angajati care ocupa in prezent aceasta functie."
+msgstr "Numărul de angajați care ocupă în prezent acest post."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__message_has_error_counter
@@ -4200,7 +4209,7 @@ msgstr "Numărul de mesaje cu eroare de livrare"
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_job__no_of_recruitment
 msgid "Number of new employees you expect to recruit."
-msgstr "Numărul angajatilor noi pe care planuiti sa ii recrutati."
+msgstr "Numărul de angajați noi pe care estimați că îi veți recruta."
 
 #. module: hr
 #: model:hr.employee.type,name:hr.contract_type_seasonal
@@ -4608,7 +4617,7 @@ msgstr "Data expirării pașaportului"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__passport_id
 #: model:ir.model.fields,field_description:hr.field_hr_version__passport_id
 msgid "Passport No"
-msgstr "Nr pasaport"
+msgstr "Nr. pașaport"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_contract_template_form_view
@@ -4657,7 +4666,7 @@ msgstr "Contract pe durată nedeterminată"
 #: model:ir.model.fields,help:hr.field_hr_employee__hr_responsible_id
 #: model:ir.model.fields,help:hr.field_hr_version__hr_responsible_id
 msgid "Person responsible for validating the employee's contracts."
-msgstr "Persoana responsabilă pentru validare contracte angajați."
+msgstr "Persoana responsabilă de validarea contractelor angajaților."
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -5034,7 +5043,8 @@ msgstr "Recrutare"
 #. odoo-javascript
 #: code:addons/hr/static/src/js/DynamicMinDateTimeField.js:0
 msgid "Reference another date/datetime field to use as minimum date"
-msgstr "Referință la alt câmp de tip dată/dată și oră, folosit ca dată minimă"
+msgstr ""
+"Referință la un alt câmp de tip dată sau dată și oră, utilizat ca dată minimă"
 
 #. module: hr
 #. odoo-javascript
@@ -5125,7 +5135,7 @@ msgstr "Retrimitere Invitație"
 #. odoo-javascript
 #: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
 msgid "Reset Password"
-msgstr "Resetează Parola"
+msgstr "Resetează parola"
 
 #. module: hr
 #: model:hr.departure.reason,name:hr.departure_resigned
@@ -5241,7 +5251,7 @@ msgstr "Sâmbătă"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__saturday_location_id
 msgid "Saturdays"
-msgstr "Sâmbăta"
+msgstr "Sâmbătă"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_bank_account_allocation_wizard
@@ -5438,7 +5448,7 @@ msgstr "Numele legal al soțului/soției"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_version_list_view
 msgid "Start"
-msgstr "Start"
+msgstr "Început"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee_create_version_wizard__date_version
@@ -5545,7 +5555,7 @@ msgstr "Duminică"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__sunday_location_id
 msgid "Sundays"
-msgstr "Duminica"
+msgstr "Duminică"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_account_setup_bank_manual_config__currency_symbol
@@ -5630,7 +5640,7 @@ msgid ""
 "The Badge ID must be unique, this one is already assigned to another "
 "employee."
 msgstr ""
-"ID-ul de Ecuson trebuie să fie unic, acesta este deja atribuit unui alt "
+"ID-ul ecusonului trebuie să fie unic. Acesta este deja atribuit altui "
 "angajat."
 
 #. module: hr
@@ -5743,8 +5753,8 @@ msgid ""
 "The employee is already in contract on %s. Please select a date outside "
 "existing contracts"
 msgstr ""
-"The employee is already in contract on %s. Please select a date outside "
-"existing contracts"
+"Angajatul are deja un contract activ la data de %s. Selectați o dată din "
+"afara perioadelor contractuale existente"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_employee__legal_name
@@ -5809,8 +5819,8 @@ msgid ""
 "The user will have access to the human resources configuration as well as "
 "statistic reports."
 msgstr ""
-"Utilizatorul va avea acces la configurația resurselor umane, precum și la "
-"rapoarte statistice"
+"Utilizatorul va avea acces la configurarea resurselor umane, precum și la "
+"rapoartele statistice."
 
 #. module: hr
 #: model:ir.model.constraint,message:hr.constraint_hr_version_check_wage_positive
@@ -5962,7 +5972,7 @@ msgstr "Joi"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__thursday_location_id
 msgid "Thursdays"
-msgstr "joia"
+msgstr "Joi"
 
 #. module: hr
 #: model:ir.ui.menu,name:hr.menu_config_working_times
@@ -6012,6 +6022,12 @@ msgid "Today Location Name"
 msgstr "Nume locație astăzi"
 
 #. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
+msgid "Today's Work Location"
+msgstr ""
+
+#. module: hr
 #. odoo-javascript
 #: code:addons/hr/static/src/fields/hr_org_chart.xml:0
 msgid "Total"
@@ -6020,7 +6036,7 @@ msgstr "Total"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_job__expected_employees
 msgid "Total Forecasted Employees"
-msgstr "Total Angajati Estimati"
+msgstr "Numărul total estimat de angajați"
 
 #. module: hr
 #. odoo-python
@@ -6284,7 +6300,7 @@ msgstr "Locuri vacante:"
 #: model:ir.model.fields,field_description:hr.field_res_company__hr_presence_control_ip_list
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__hr_presence_control_ip_list
 msgid "Valid IP addresses"
-msgstr "IP-uri adrese valabile"
+msgstr "Adrese IP valide"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_consultant
@@ -6399,7 +6415,7 @@ msgstr "Miercuri"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__wednesday_location_id
 msgid "Wednesdays"
-msgstr "Miercurea"
+msgstr "Miercuri"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_consultant
@@ -6426,8 +6442,8 @@ msgid ""
 "Whether the employee is a member of the active user's department or one of "
 "it's child department."
 msgstr ""
-"Indica daca angajatul este membru al departamentului activ al utilizatorului "
-"sau al unui departament copil."
+"Indică dacă angajatul aparține departamentului utilizatorului activ sau "
+"unuia dintre departamentele subordonate acestuia."
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_res_partner__employee
@@ -6493,7 +6509,6 @@ msgstr "Email serviciu"
 #: model:ir.model.fields,field_description:hr.field_resource_resource__work_location_id
 #: model_terms:ir.ui.view,arch_db:hr.hr_work_location_form_view
 #: model_terms:ir.ui.view,arch_db:hr.hr_work_location_tree_view
-#: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
 msgid "Work Location"
 msgstr "Loc muncă"
 
@@ -6584,11 +6599,6 @@ msgstr "Telefon de serviciu formatat"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_phone_sanitized
 msgid "Work Phone Sanitized"
 msgstr "Telefon de serviciu normalizat"
-
-#. module: hr
-#: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
-msgid "Work location"
-msgstr "Locație muncă"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__resource_calendar_id
@@ -6827,33 +6837,9 @@ msgid "addresses linked to registered employees"
 msgstr "adresele asociate angajaților înregistrați"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "bachelor"
-msgstr "licență"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "cohabitant"
-msgstr "coabitant(ă)"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_department_form
 msgid "department"
 msgstr "departament"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "divorced"
-msgstr "divorțat(ă)"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "doctor"
-msgstr "doctor"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -6936,18 +6922,6 @@ msgid "km"
 msgstr "km"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "married"
-msgstr "căsătorit(ă)"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "master"
-msgstr "principal"
-
-#. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_version__distance_home_work_unit__miles
 msgid "mi"
 msgstr "mi"
@@ -6965,22 +6939,10 @@ msgid "or"
 msgstr "sau"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid "other"
-msgstr "altul"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_hierarchy_view
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_hierarchy_view
 msgid "people"
 msgstr "oameni"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/resource_calendar.py:0
-msgid "resource_calendar_id"
-msgstr "resource_calendar_id"
 
 #. module: hr
 #. odoo-python
@@ -6995,18 +6957,6 @@ msgid "to see those employees."
 msgstr "pentru a vedea acești angajați."
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/resource_calendar.py:0
-msgid "version_ids"
-msgstr "version_ids"
-
-#. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_version.py:0
-msgid "widower"
-msgstr "văduv(ă)"
-
-#. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "work"
@@ -7016,6 +6966,39 @@ msgstr "serviciu"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_permit_name
 msgid "work_permit_name"
 msgstr "nume_permis_muncă"
+
+#~ msgid "Work location"
+#~ msgstr "Locație muncă"
+
+#~ msgid "bachelor"
+#~ msgstr "licență"
+
+#~ msgid "cohabitant"
+#~ msgstr "coabitant(ă)"
+
+#~ msgid "divorced"
+#~ msgstr "divorțat(ă)"
+
+#~ msgid "doctor"
+#~ msgstr "doctor"
+
+#~ msgid "married"
+#~ msgstr "căsătorit(ă)"
+
+#~ msgid "master"
+#~ msgstr "principal"
+
+#~ msgid "other"
+#~ msgstr "altul"
+
+#~ msgid "resource_calendar_id"
+#~ msgstr "resource_calendar_id"
+
+#~ msgid "version_ids"
+#~ msgstr "version_ids"
+
+#~ msgid "widower"
+#~ msgstr "văduv(ă)"
 
 #~ msgid ""
 #~ "<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "

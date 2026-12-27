@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~18.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:23+0000\n"
-"PO-Revision-Date: 2026-11-24 22:15+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-22 15:10+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-20/hr_holidays/es_419/>\n"
@@ -286,7 +286,7 @@ msgstr "%(start_date)s → %(end_date)s (%(duration)s)"
 #. odoo-python
 #: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
 msgid "%(success_count)s time off request(s) created successfully."
-msgstr ""
+msgstr "%(success_count)s solicitud(es) de permiso creada(s) con éxito."
 
 #. module: hr_holidays
 #. odoo-python
@@ -555,6 +555,7 @@ msgstr ""
 msgid ""
 "<i class=\"oi\" data-icon=\"arrow_forward\" aria-label=\"to\" title=\"To\"/>"
 msgstr ""
+"<i class=\"oi\" data-icon=\"arrow_forward\" aria-label=\"to\" title=\"A\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_kanban
@@ -2426,7 +2427,7 @@ msgstr "Excluir rechazados"
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/views/hr_leave_export.js:0
 msgid "External ID"
-msgstr ""
+msgstr "ID externo"
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_work_entry_type__employee_requests
@@ -2798,15 +2799,6 @@ msgstr ""
 "de este tipo."
 
 #. module: hr_holidays
-#: model:ir.model.fields,help:hr_holidays.field_hr_work_entry_type__allows_negative
-msgid ""
-"If checked, users request can exceed the allocated days and balance can go "
-"in negative."
-msgstr ""
-"Si está seleccionado, las solicitudes de los usuarios pueden exceder los "
-"días acumulados y el balance puede cambiar a negativo."
-
-#. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave__active_employee
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_allocation__active_employee
 msgid ""
@@ -3136,6 +3128,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_accrual_level_view_form
 msgid "Maximum gain for the year :"
 msgstr "Ganancia máxima del año:"
+
+#. module: hr_holidays
+#: model:ir.model.fields,help:hr_holidays.field_hr_work_entry_type__allows_negative
+msgid "Maximum negative balance allowed, in the unit of this time-off type."
+msgstr ""
 
 #. module: hr_holidays
 #: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_accrual_level__first_month__5
@@ -4800,7 +4797,7 @@ msgstr "Descripción del tiempo personal"
 #. odoo-python
 #: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
 msgid "Time Off Generated"
-msgstr ""
+msgstr "Permisos generados"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__leave_notif_subtype_id
@@ -5583,29 +5580,26 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_time_rule_view_form_inherit_hr_holidays
 msgid ""
 "You can define a time type that will be created to count the amount of time "
-"in excess. It cannot be a time type requiring an allocation. The output unit "
-"may be finer than the condition unit (e.g. hour output on a day leave trims "
-"the source to sub-day)."
+"in excess. The output unit may be finer than the condition unit (e.g. hour "
+"output on a day leave trims the source to sub-day)."
 msgstr ""
 "Puedes definir el tipo de tiempo que se creará para contabilizar el tiempo "
-"excedente. No puede ser un tipo de tiempo que requiera una asignación. La "
-"unidad de salida puede ser más precisa que la unidad de la condición (por "
-"ejemplo, una salida en horas para un permiso de un día divide el tiempo de "
-"origen en unidades inferiores a un día)."
+"excedente. La unidad de salida puede ser más precisa que la unidad de la "
+"condición (por ejemplo, una salida en horas para un permiso de un día divide "
+"el tiempo de origen en unidades inferiores a un día)."
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_time_rule_view_form_inherit_hr_holidays
 msgid ""
 "You can define a time type that will be created to count the amount of time "
-"missing to fulfill the condition. It cannot be a time type requiring an "
-"allocation. The output unit may be finer than the condition unit (e.g. hour "
-"output on a day leave trims the source to sub-day)."
+"missing to fulfill the condition. The output unit may be finer than the "
+"condition unit (e.g. hour output on a day leave trims the source to sub-day)."
 msgstr ""
 "Puedes definir el tipo de tiempo que se creará para contabilizar el tiempo "
-"que falta para cumplir la condición. No puede ser un tipo de tiempo que "
-"requiera una asignación. La unidad de salida puede ser más precisa que la "
-"unidad de la condición (por ejemplo, una salida en horas para un permiso de "
-"un día divide el tiempo de origen en unidades inferiores a un día)."
+"que falta para cumplir la condición. La unidad de salida puede ser más "
+"precisa que la unidad de la condición (por ejemplo, una salida en horas para "
+"un permiso de un día divide el tiempo de origen en unidades inferiores a un "
+"día)."
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_accrual_level__carryover_options
@@ -5732,16 +5726,6 @@ msgstr ""
 #: code:addons/hr_holidays/models/hr_leave.py:0
 msgid "You cannot approve this leave."
 msgstr "No puede aprobar este permiso."
-
-#. module: hr_holidays
-#. odoo-python
-#: code:addons/hr_holidays/models/hr_leave.py:0
-msgid ""
-"You cannot create a time off request for an employee of type company "
-"executive."
-msgstr ""
-"No puedes crear una solicitud de permiso para un empleado de tipo directivo "
-"de la empresa."
 
 #. module: hr_holidays
 #. odoo-python
@@ -6091,12 +6075,6 @@ msgstr "horas"
 
 #. module: hr_holidays
 #. odoo-python
-#: code:addons/hr_holidays/models/hr_leave_accrual_plan.py:0
-msgid "id"
-msgstr "ID"
-
-#. module: hr_holidays
-#. odoo-python
 #: code:addons/hr_holidays/models/hr_work_entry_type.py:0
 msgid ""
 "leaves of type 'Worked Time' should be always eligible for accrual rate."
@@ -6235,6 +6213,48 @@ msgstr "validar"
 #: code:addons/hr_holidays/static/src/components/accrual_level/accrual_levels.js:0
 msgid "year(s)"
 msgstr "año(s)"
+
+#~ msgid ""
+#~ "If checked, users request can exceed the allocated days and balance can "
+#~ "go in negative."
+#~ msgstr ""
+#~ "Si está seleccionado, las solicitudes de los usuarios pueden exceder los "
+#~ "días acumulados y el balance puede cambiar a negativo."
+
+#~ msgid ""
+#~ "You cannot create a time off request for an employee of type company "
+#~ "executive."
+#~ msgstr ""
+#~ "No puedes crear una solicitud de permiso para un empleado de tipo "
+#~ "directivo de la empresa."
+
+#~ msgid "id"
+#~ msgstr "ID"
+
+#~ msgid ""
+#~ "You can define a time type that will be created to count the amount of "
+#~ "time in excess. It cannot be a time type requiring an allocation. The "
+#~ "output unit may be finer than the condition unit (e.g. hour output on a "
+#~ "day leave trims the source to sub-day)."
+#~ msgstr ""
+#~ "Puedes definir el tipo de tiempo que se creará para contabilizar el "
+#~ "tiempo excedente. No puede ser un tipo de tiempo que requiera una "
+#~ "asignación. La unidad de salida puede ser más precisa que la unidad de la "
+#~ "condición (por ejemplo, una salida en horas para un permiso de un día "
+#~ "divide el tiempo de origen en unidades inferiores a un día)."
+
+#~ msgid ""
+#~ "You can define a time type that will be created to count the amount of "
+#~ "time missing to fulfill the condition. It cannot be a time type requiring "
+#~ "an allocation. The output unit may be finer than the condition unit (e.g. "
+#~ "hour output on a day leave trims the source to sub-day)."
+#~ msgstr ""
+#~ "Puedes definir el tipo de tiempo que se creará para contabilizar el "
+#~ "tiempo que falta para cumplir la condición. No puede ser un tipo de "
+#~ "tiempo que requiera una asignación. La unidad de salida puede ser más "
+#~ "precisa que la unidad de la condición (por ejemplo, una salida en horas "
+#~ "para un permiso de un día divide el tiempo de origen en unidades "
+#~ "inferiores a un día)."
 
 #~ msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
 #~ msgstr ""

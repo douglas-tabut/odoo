@@ -17,9 +17,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-11-21 19:00+0000\n"
-"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"POT-Creation-Date: 2026-12-18 17:48+0000\n"
+"PO-Revision-Date: 2026-12-07 03:59+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/"
 "website_slides/ro/>\n"
 "Language: ro\n"
@@ -386,8 +386,8 @@ msgid ""
 "            "
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
-"                    <div style=\"margin: 0px; padding: 0px; font-size: "
-"13px;\">\n"
+"                    <div style=\"margin: 0px; padding: 0px; font-size: 13px;"
+"\">\n"
 "                        <p style=\"margin: 0px;\">Bună <t t-"
 "out=\"object.partner_id.name or ''\">Brandon Freeman</t>,</p><br>\n"
 "                        <p><b>Felicitări!</b></p>\n"
@@ -399,8 +399,8 @@ msgstr ""
 "center;\">\n"
 "                            <a href=\"/slides\" t-attf-style=\"background-"
 "color: {{object.channel_id.user_id.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {"
-"{object.channel_id.user_id.company_id.email_primary_color or '#FFFFFF'}}; "
+"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"{{object.channel_id.user_id.company_id.email_primary_color or '#FFFFFF'}}; "
 "border-radius: 5px;\">\n"
 "                                Descoperă cursurile\n"
 "                            </a>\n"
@@ -453,17 +453,17 @@ msgid ""
 "            "
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
-"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">"
-"\n"
+"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;"
+"\">\n"
 "                        Bună<br><br>\n"
 "                        <t t-out=\"user.name or ''\">Mitchell Admin</t> ți-a "
 "partajat <strong t-out=\"object.name or ''\">document</strong> cu tine!\n"
 "                        </p><div style=\"margin: 16px 8px 16px 8px; text-"
 "align: center;\">\n"
 "                            <a t-att-href=\"object.website_absolute_url\">\n"
-"                                <img t-att-alt=\"object.name\" t-attf-src=\"{"
-"{ ctx.get('base_url') }}/web/image/slide.channel/{{ object.id }}/image_256\" "
-"style=\"height:auto; width:150px; margin: 16px;\">\n"
+"                                <img t-att-alt=\"object.name\" t-attf-"
+"src=\"{{ ctx.get('base_url') }}/web/image/slide.channel/{{ object.id }}/"
+"image_256\" style=\"height:auto; width:150px; margin: 16px;\">\n"
 "                            </a>\n"
 "                        </div>\n"
 "                        <div style=\"padding: 16px 8px 16px 8px; text-align: "
@@ -473,8 +473,8 @@ msgstr ""
 "'#875A7B'}}; padding: 8px 16px 8px 16px;                                 "
 "text-decoration: none; color: {{user.company_id.email_primary_color or "
 "'#FFFFFF'}}; border-radius: 5px;\">\n"
-"                                Vezi <strong t-out=\"object.name or ''\">"
-"Document</strong></a>\n"
+"                                Vezi <strong t-out=\"object.name or "
+"''\">Document</strong></a>\n"
 "                        </div>\n"
 "                        <t t-if=\"user.signature\">\n"
 "                            <br>\n"
@@ -523,16 +523,16 @@ msgid ""
 "            "
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
-"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">"
-"\n"
+"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;"
+"\">\n"
 "                        Bună<br><br>\n"
 "                        <t t-out=\"user.name or ''\">Mitchell Admin</t> ți-a "
 "partajat <t t-out=\"object.slide_category or ''\">document</t> <strong t-"
 "out=\"object.name or ''\">Trees</strong> cu tine!\n"
 "                        </p><div style=\"margin: 16px 8px 16px 8px; text-"
 "align: center;\">\n"
-"                            <a t-att-href=\"(object.website_share_url + "
-"'?fullscreen=1') if ctx.get('fullscreen') else object.website_share_url\">\n"
+"                            <a t-att-href=\"(object.website_share_url + '?"
+"fullscreen=1') if ctx.get('fullscreen') else object.website_share_url\">\n"
 "                                <img t-att-alt=\"object.name\" t-att-"
 "src=\"object.get_image_1024_src()\" style=\"height:auto; width:150px; "
 "margin: 16px;\">\n"
@@ -540,12 +540,12 @@ msgstr ""
 "                        </div>\n"
 "                        <div style=\"padding: 16px 8px 16px 8px; text-align: "
 "center;\">\n"
-"                            <a t-att-href=\"(object.website_share_url + "
-"'?fullscreen=1') if ctx.get('fullscreen') else object.website_share_url\" t-"
+"                            <a t-att-href=\"(object.website_share_url + '?"
+"fullscreen=1') if ctx.get('fullscreen') else object.website_share_url\" t-"
 "attf-style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {"
-"{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;\">"
-"Vezi <strong t-out=\"object.name or ''\">Trees</strong></a>\n"
+"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;"
+"\">Vezi <strong t-out=\"object.name or ''\">Trees</strong></a>\n"
 "                        </div>\n"
 "                        <t t-if=\"user.signature\">\n"
 "                            <br>\n"
@@ -598,14 +598,14 @@ msgid ""
 "            "
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
-"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">"
-"\n"
+"                    <p style=\"margin: 0px; padding: 0px; font-size: 13px;"
+"\">\n"
 "                        Bună<br><br>\n"
 "                        A apărut conținut nou în cursul <strong t-"
 "out=\"object.channel_id.name or ''\">Trees, Wood and Gardens</strong> you "
 "are following:<br><br>\n"
-"                        </p><center><strong t-out=\"object.name or ''\">"
-"Trees</strong></center>\n"
+"                        </p><center><strong t-out=\"object.name or "
+"''\">Trees</strong></center>\n"
 "                        <t t-if=\"object.image_1024\">\n"
 "                            <div style=\"padding: 16px 8px 16px 8px; text-"
 "align: center;\">\n"
@@ -619,10 +619,10 @@ msgstr ""
 "                        <div style=\"padding: 16px 8px 16px 8px; text-align: "
 "center;\">\n"
 "                            <a t-att-href=\"object.website_share_url\" t-"
-"attf-style=\"background-color: {"
-"{object.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: "
-"8px 16px 8px 16px; text-decoration: none; color: {"
-"{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-"
+"attf-style=\"background-color: "
+"{{object.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: "
+"8px 16px 8px 16px; text-decoration: none; color: "
+"{{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-"
 "radius: 5px;\">Vezi content</a>\n"
 "                        </div>\n"
 "                        Bucură-te de acest conținut exclusiv!\n"
@@ -1086,8 +1086,8 @@ msgid ""
 "<span class=\"position-absolute top-0 badge bg-secondary mt-2 ms-2\">New "
 "Content</span>"
 msgstr ""
-"<span class=\"position-absolute top-0 badge bg-secondary mt-2 ms-2\">"
-"Conținut nou</span>"
+"<span class=\"position-absolute top-0 badge bg-secondary mt-2 "
+"ms-2\">Conținut nou</span>"
 
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
@@ -1769,7 +1769,7 @@ msgstr "Și de asemenea banane"
 #: model:ir.model.fields,field_description:website_slides.field_slide_answer__text_value
 #: model:ir.model.fields,field_description:website_slides.field_slide_question__answer_ids
 msgid "Answer"
-msgstr "Raspuns"
+msgstr "Răspuns"
 
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.view_slide_slide_form
@@ -2201,7 +2201,7 @@ msgstr "Click pe <b>Save</b> pentru a-l crea."
 #: model_terms:ir.ui.view,arch_db:website_slides.courses_search_results
 msgid "Click on \"New\" in the top-right corner to write your first course."
 msgstr ""
-"ClicK pe „Nou” în colțul din dreapta sus pentru a scrie primul tău curs."
+"Faceți clic pe „Nou” în colțul din dreapta sus pentru a crea primul curs."
 
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
@@ -2209,8 +2209,8 @@ msgid ""
 "Click on the \"Edit\" button in the top corner of the screen to edit your "
 "slide content."
 msgstr ""
-"ClicK pe butonul „Editare” în colțul din dreapta sus pentru a edita "
-"conținutul prezentării."
+"Faceți clic pe butonul „Editare” din colțul de sus al ecranului pentru a "
+"edita conținutul diapozitivului."
 
 #. module: website_slides
 #. odoo-javascript
@@ -2237,7 +2237,7 @@ msgstr "Închide"
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.slide_channel_tag_group_view_form
 msgid "Color"
-msgstr "Color"
+msgstr "Culoare"
 
 #. module: website_slides
 #: model:ir.model.fields,field_description:website_slides.field_slide_channel__color
@@ -2489,7 +2489,7 @@ msgstr "Titlul Conținut"
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.view_slide_slide_form
 msgid "Content Type"
-msgstr "Tip continut"
+msgstr "Tip conținut"
 
 #. module: website_slides
 #: model_terms:ir.actions.act_window,help:website_slides.slide_slide_action
@@ -2870,7 +2870,7 @@ msgstr "Creat în"
 #: model:ir.model.fields,help:website_slides.field_slide_slide__html_content
 msgid "Custom HTML content for slides of category 'Article'."
 msgstr ""
-"Conținut HTML personalizat pentru diapozitivele de categorie 'Articol'."
+"Conținut HTML personalizat pentru diapozitivele din categoria „Articol”."
 
 #. module: website_slides
 #: model:slide.channel,name:website_slides.slide_channel_demo_6_furn3
@@ -3093,7 +3093,7 @@ msgstr "Document"
 #. module: website_slides
 #: model:ir.model.fields.selection,name:website_slides.selection__slide_slide__slide_type__doc
 msgid "Document (Word, Google Doc, ...)"
-msgstr "Document (Word, Google Doc, ...)"
+msgstr "Document (Word, Google Docs etc.)"
 
 #. module: website_slides
 #. odoo-javascript
@@ -3230,7 +3230,7 @@ msgstr "Elearning: Invitație promoțională la curs"
 #: model:ir.model.fields,field_description:website_slides.field_slide_channel_partner__partner_email
 #: model_terms:ir.ui.view,arch_db:website_slides.slide_channel_partner_view_tree
 msgid "Email"
-msgstr "Email"
+msgstr "E-mail"
 
 #. module: website_slides
 #: model:ir.model.fields,help:website_slides.field_slide_channel__share_channel_template_id
@@ -3721,7 +3721,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_slides/static/src/js/public/components/slide_upload_dialog/slide_upload_dialog.xml:0
 msgid "How to create a Lesson as an Article?"
-msgstr "Cum să creezi o lecție ca un articol?"
+msgstr "Cum se creează o lecție de tip articol?"
 
 #. module: website_slides
 #: model:slide.slide,name:website_slides.slide_slide_demo_5_1
@@ -3883,8 +3883,8 @@ msgid ""
 "Impossible to send emails. Select a \"Channel Share Template\" for courses %"
 "(course_names)s first"
 msgstr ""
-"Imposibil să trimită e-mailuri. Selectați un \"Șablon de partajare a "
-"canalelor\" pentru cursurile %(course_names)sprima dată"
+"Nu se pot trimite e-mailuri. Selectați mai întâi un șablon de partajare a "
+"canalelor pentru cursurile %(course_names)s"
 
 #. module: website_slides
 #. odoo-python
@@ -4665,7 +4665,7 @@ msgstr "Sumarul următoarei activități"
 #. module: website_slides
 #: model:ir.model.fields,field_description:website_slides.field_slide_channel__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul activității următoare"
 
 #. module: website_slides
 #: model:ir.model.fields,field_description:website_slides.field_slide_channel_partner__next_slide_id
@@ -4991,8 +4991,9 @@ msgid ""
 "Please %(a_login_open)slogin%(a_login_close)s or %(a_signup_open)screate an "
 "account%(a_signup_close)s to vote for this lesson"
 msgstr ""
-"Te rugăm %(a_login_open)sautentifică-te%(a_login_close)s sau %(a_signup_open)"
-"screează un cont%(a_signup_close)s pentru a vota această lecție"
+"Te rugăm %(a_login_open)sautentifică-te%(a_login_close)s sau %"
+"(a_signup_open)screează un cont%(a_signup_close)s pentru a vota această "
+"lecție"
 
 #. module: website_slides
 #. odoo-javascript
@@ -5006,19 +5007,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_slides/models/slide_slide.py:0
 msgid "Please enter a valid Vimeo video link"
-msgstr "Vă rugăm să introduceți un link valid pentru video Vimeo"
+msgstr "Introduceți un link valid către un videoclip Vimeo"
 
 #. module: website_slides
 #. odoo-python
 #: code:addons/website_slides/controllers/main.py:0
 msgid "Please enter valid Google Drive Link"
-msgstr "Vă rugăm să introduceți un link valid pentru Google Drive"
+msgstr "Introduceți un link valid către Google Drive"
 
 #. module: website_slides
 #. odoo-javascript
 #: code:addons/website_slides/static/src/js/public/components/slide_share_dialog/email_sharing_input.js:0
 msgid "Please enter valid email(s)"
-msgstr "Vă rugăm să introduceți un email valid"
+msgstr "Introduceți adrese de e-mail valide"
 
 #. module: website_slides
 #. odoo-javascript
@@ -5570,7 +5571,7 @@ msgstr "Numele secțiunii"
 #. module: website_slides
 #: model:ir.model.fields,field_description:website_slides.field_slide_channel__access_token
 msgid "Security Token"
-msgstr "Security Token"
+msgstr "Token de securitate"
 
 #. module: website_slides
 #. odoo-python
@@ -5824,7 +5825,8 @@ msgstr "Înscrieți-vă!"
 #. odoo-javascript
 #: code:addons/website_slides/static/src/xml/slide_quiz.xml:0
 msgid "Sign in and join the course to verify your answers!"
-msgstr "Conectează-te și alătură-te cursului pentru a-ți verifica răspunsurile!"
+msgstr ""
+"Conectează-te și alătură-te cursului pentru a-ți verifica răspunsurile!"
 
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.course_main
@@ -6055,9 +6057,10 @@ msgid ""
 "kanban or front-end, to distinguish internal tags from public categorization "
 "tags"
 msgstr ""
-"Culoarea etichetei utilizată atât în backend cât și în website. Fără culoare "
-"înseamnă că nu se afișează în kanban sau în față, pentru a distinge "
-"etichetele interne de etichetele de publicare"
+"Culoarea etichetei este folosită atât în backend, cât și pe site. Dacă nu "
+"este selectată nicio culoare, eticheta nu se afișează în vizualizarea Kanban "
+"sau pe site, astfel încât etichetele interne să poată fi deosebite de cele "
+"destinate clasificării publice"
 
 #. module: website_slides
 #. odoo-javascript
@@ -6169,7 +6172,7 @@ msgstr ""
 msgid ""
 "The completion of a channel is a percentage and should be between 0% and 100."
 msgstr ""
-"Completarea unui canal este un procentaj și ar trebui să fie între 0% și "
+"Progresul unui canal se exprimă în procente și trebuie să fie între 0% și "
 "100%."
 
 #. module: website_slides
@@ -6244,8 +6247,8 @@ msgid ""
 "There are no comments for now. Earn more Karma to be the first to leave a "
 "comment."
 msgstr ""
-"Nu există comentarii pentru acum. Castigați mai mult Karma pentru a fi "
-"primul care lasă un comentariu."
+"Momentan nu există comentarii. Câștigați mai multe puncte Karma pentru a fi "
+"prima persoană care lasă un comentariu."
 
 #. module: website_slides
 #. odoo-javascript
@@ -6300,7 +6303,7 @@ msgstr "Această legătură de identificare nu pare să fie valabilă."
 #. odoo-python
 #: code:addons/website_slides/controllers/main.py:0
 msgid "This invitation link has an invalid hash."
-msgstr "Acest link de invitație are un hash invalid."
+msgstr "Acest link de invitație are un hash nevalid."
 
 #. module: website_slides
 #. odoo-python
@@ -7031,15 +7034,16 @@ msgstr ""
 msgid ""
 "You cannot mark a slide as uncompleted if you are not among its members."
 msgstr ""
-"Nu puteți marca un diapozitiv ca și ne-completat dacă nu sunteți printre"
+"Nu puteți marca diapozitivul ca nefinalizat dacă nu sunteți membru al "
+"cursului."
 
 #. module: website_slides
 #. odoo-python
 #: code:addons/website_slides/models/slide_slide.py:0
 msgid "You cannot mark a slide as viewed if you are not among its members."
 msgstr ""
-"Nu puteți marca un diapozitiv ca vizualizat dacă nu sunteți printre membrii "
-"acestuia"
+"Nu puteți marca diapozitivul ca vizualizat dacă nu sunteți membru al "
+"cursului."
 
 #. module: website_slides
 #. odoo-python
@@ -7280,7 +7284,7 @@ msgstr "aplicație."
 #. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.course_nav
 msgid "breadcrumb"
-msgstr "breadcrumb"
+msgstr "cale de navigare"
 
 #. module: website_slides
 #. odoo-javascript
@@ -7469,12 +7473,6 @@ msgid "sign in"
 msgstr "Autentificare"
 
 #. module: website_slides
-#. odoo-python
-#: code:addons/website_slides/models/gamification_karma_tracking.py:0
-msgid "slide.channel"
-msgstr "slide.channel"
-
-#. module: website_slides
 #: model_terms:ir.ui.view,arch_db:website_slides.course_join
 msgid "start"
 msgstr "start"
@@ -7554,3 +7552,6 @@ msgstr "{{ user.name }} a partajat un {{ object.slide_category }} cu tine!"
 #: model_terms:ir.ui.view,arch_db:website_slides.course_nav
 msgid "└<span class=\"ms-1\">Uncategorized</span>"
 msgstr "└<span class=\"ms-1\">Necategorizat</span>"
+
+#~ msgid "slide.channel"
+#~ msgstr "slide.channel"
