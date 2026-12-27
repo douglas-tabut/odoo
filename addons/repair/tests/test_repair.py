@@ -664,6 +664,18 @@ class TestRepair(TestRepairCommon):
         self.assertEqual(repair_order.name, "PT1/00002")
         self.assertEqual(move.reference, "PT1/00002")
 
+    def test_change_picking_type_and_remove_part(self):
+        """Check that a part can be removed from a repair order while changing its
+        operation type."""
+        picking_type_2 = self.stock_warehouse.repair_type_id.copy()
+
+        with Form(self.repair1) as ro_form:
+            ro_form.picking_type_id = picking_type_2
+            ro_form.move_ids.remove(0)
+
+        self.assertEqual(self.repair1.picking_type_id, picking_type_2)
+        self.assertFalse(self.repair1.move_ids)
+
     def test_repair_components_lots_show_in_invoice(self):
         """
         Test that the lots of the components of a repair order are shown in the invoice
@@ -970,6 +982,30 @@ class TestRepair(TestRepairCommon):
         repair.unlink()
         self.assertFalse(repair.exists())
         self.assertFalse(moves.exists())
+
+    def test_add_reference_and_remove_reference_for_repair_order(self):
+        self.repair1.action_validate()
+        picking_receipt = self.env['stock.picking'].create({
+            'picking_type_id': self.env.ref('stock.picking_type_in').id,
+            'partner_id': self.res_partner_1.id,
+            'move_ids': [Command.create({
+                'product_id': self.product_product_11.id,
+                'product_uom_qty': 1,
+            })],
+        })
+        picking_receipt.action_confirm()
+
+        self.env['report.stock.report_reception']._action_assign(
+            picking_receipt.move_ids,
+            self.repair1.move_ids,
+        )
+        self.assertEqual(picking_receipt.move_ids.reference_ids, self.repair1.move_ids.reference_ids)
+
+        self.env['report.stock.report_reception']._action_unassign(
+            picking_receipt.move_ids,
+            self.repair1.move_ids,
+        )
+        self.assertNotIn(picking_receipt.move_ids.reference_ids, self.repair1.move_ids.reference_ids)
 
 
 @tagged('post_install', '-at_install')

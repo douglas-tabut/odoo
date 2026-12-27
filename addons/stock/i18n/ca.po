@@ -28,21 +28,22 @@
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Noemi Pla Garcia (nopl)" <nopl@odoo.com>, 2026.
+# Josep Anton <jabelchi@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-24 17:38+0000\n"
-"PO-Revision-Date: 2026-08-04 02:51+0000\n"
-"Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
-"Language-Team: Catalan <https://translate.odoo.com/projects/odoo-19/stock/"
-"ca/>\n"
+"POT-Creation-Date: 2026-12-18 17:51+0000\n"
+"PO-Revision-Date: 2026-10-14 07:10+0000\n"
+"Last-Translator: Josep Anton <jabelchi@gmail.com>\n"
+"Language-Team: Catalan <https://translate.odoo.com/projects/odoo-19/stock/ca/"
+">\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: stock
 #. odoo-python
@@ -55,8 +56,8 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"Transferències  %(transfer_list)s: Heu de proporcionar un número de lot/"
-"sèrie per als productes %(product_list)s."
+"Transferències %(transfer_list)s: Heu de proporcionar un número de lot/sèrie "
+"per als productes %(product_list)s."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__serial_prefix_format
@@ -603,8 +604,8 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        Hola, <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>"
-":<br/><br/>\n"
+"        Hola, <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>:"
+"<br/><br/>\n"
 "        Ens complau informar-lo de què la seva comanda ha estat enviada.\n"
 "        <t t-if=\"hasattr(object, 'carrier_tracking_ref') and "
 "object.carrier_tracking_ref\">\n"
@@ -614,8 +615,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"/>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
-"\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
+"as=\"line\">\n"
 "                        <br/><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"/>\n"
 "                    </t>\n"
@@ -631,14 +632,14 @@ msgstr ""
 "            </strong>\n"
 "        </t>\n"
 "        <br/><br/>\n"
-"        Aquí té la comanda de lliurament adjunta per a més informació.<br/>"
-"<br/>\n"
+"        Aquí té la comanda de lliurament adjunta per a més informació.<br/"
+"><br/>\n"
 "        Gràcies,\n"
 "        <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
 "            <br/>\n"
 "            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/><t t-"
-"out=\"user.signature or ''\" data-o-mail-quote=\"1\">Mitchell Admin</t></div>"
-"\n"
+"out=\"user.signature or ''\" data-o-mail-quote=\"1\">Mitchell Admin</t></"
+"div>\n"
 "        </t>\n"
 "    </p>\n"
 "</div>\n"
@@ -1329,6 +1330,8 @@ msgid ""
 "Allow Make to Order, or automate PO, when a product is sold and get direct "
 "links between documents."
 msgstr ""
+"Permet automatitzar comandes de compra o ordres de fabricació quan un "
+"producte es ven i obtingues enllaços entre documents."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_storage_category__allow_new_product
@@ -1770,7 +1773,7 @@ msgstr "Basat en"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_stock_picking_batch
 msgid "Batch, Wave & Cluster Transfers"
-msgstr ""
+msgstr "Operacions per lots, onades i en grups"
 
 #. module: stock
 #. odoo-python
@@ -2937,7 +2940,8 @@ msgstr "Ruta de sortida a seguir per defecte"
 #: model:ir.model.fields,help:stock.field_stock_storage_category_capacity__product_uom_id
 #: model:ir.model.fields,help:stock.field_stock_warehouse_orderpoint__product_uom
 msgid "Default unit of measure used for all stock operations."
-msgstr "Unit de mesura per defecte utilitzada per totes les operacions d'estoc."
+msgstr ""
+"Unit de mesura per defecte utilitzada per totes les operacions d'estoc."
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_move__procure_method__make_to_stock
@@ -3091,7 +3095,7 @@ msgstr "Mètodes lliurament"
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "Delivery Note"
-msgstr ""
+msgstr "Albarà"
 
 #. module: stock
 #. odoo-python
@@ -3490,6 +3494,8 @@ msgstr "Mostrar número de sèrie i de lot en llistes de lliurament"
 msgid ""
 "Display instructions tailored to the customer or vendor on stock operations."
 msgstr ""
+"Mostra instruccions personalitzades del client o proveïdor a les operacions "
+"d'estoc."
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_package_type__package_use__disposable
@@ -4284,7 +4290,8 @@ msgstr "Si tots els productes són iguals."
 #: model:ir.model.fields,help:stock.field_stock_picking__message_needaction
 #: model:ir.model.fields,help:stock.field_stock_scrap__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Si està marcat, hi ha nous missatges que requereixen la vostra atenció."
+msgstr ""
+"Si està marcat, hi ha nous missatges que requereixen la vostra atenció."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_lot__message_has_error
@@ -6123,8 +6130,8 @@ msgid ""
 "No rule has been found to replenish \"%(product)s\" in \"%(location)s\".\n"
 "Verify the routes configuration on the product."
 msgstr ""
-"No s'ha trobat cap regla que es replenish \"%(product)s\" a \"%(location)"
-"s.\"\n"
+"No s'ha trobat cap regla que es replenish \"%(product)s\" a \"%(location)s."
+"\"\n"
 "Verifiqueu la configuració de les rutes en el producte."
 
 #. module: stock
@@ -6396,6 +6403,8 @@ msgid ""
 "Optimize your transfers by grouping operations together and assigning jobs "
 "to workers"
 msgstr ""
+"Optimitza les operacions d'estoc, agrupant operacions i assignant tasques "
+"als empleats"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__partner_id
@@ -6955,7 +6964,7 @@ msgstr "Adreça de l'empresa"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Partner-Specific Instructions"
-msgstr ""
+msgstr "Instruccions específiques del contacte"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__percent_factor
@@ -7317,12 +7326,14 @@ msgstr "Moviment del producte (línia de moviment d'estoc)"
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_move.py:0
+#: code:addons/stock/models/stock_quant.py:0
 msgid "Product Quantity Confirmed"
 msgstr "Quantitat de producte Confirmat"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_move.py:0
+#: code:addons/stock/models/stock_quant.py:0
 msgid "Product Quantity Updated"
 msgstr "S' ha actualitzat l'import del producte"
 
@@ -9616,8 +9627,8 @@ msgid ""
 "Technical field used to compute whether the button \"Check Availability\" "
 "should be displayed."
 msgstr ""
-"Camp tècnic usat per calcular si s' ha de mostrar el botó "
-"\"comprovabilitat.\""
+"Camp tècnic usat per calcular si s' ha de mostrar el botó \"comprovabilitat."
+"\""
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
@@ -11526,7 +11537,7 @@ msgstr ""
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot unreserve a stock move that has been set to 'Done'."
 msgstr ""
-"No pots cancel·lar la reserva d'un moviment d'estoc establert com  a 'Fet'."
+"No pots cancel·lar la reserva d'un moviment d'estoc establert com a 'Fet'."
 
 #. module: stock
 #. odoo-python
@@ -11932,13 +11943,6 @@ msgid "from location"
 msgstr "des de la ubicació"
 
 #. module: stock
-#. odoo-python
-#: code:addons/stock/models/stock_move_line.py:0
-#: code:addons/stock/models/stock_warehouse.py:0
-msgid "id"
-msgstr "id"
-
-#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_warn_insufficient_qty_form_view
 msgid "in"
 msgstr "en"
@@ -12041,6 +12045,9 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }} Comanda d'entrega (Ref {{ object.name or 'n/"
 "a' }})"
+
+#~ msgid "id"
+#~ msgstr "id"
 
 #~ msgid "12.0"
 #~ msgstr "12.0"

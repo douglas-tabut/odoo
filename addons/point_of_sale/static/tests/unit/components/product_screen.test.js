@@ -43,6 +43,60 @@ test("fastValidate", async () => {
     expect(order.amount_paid).toBe(3.45);
 });
 
+test("fastValidate does not validate an empty order", async () => {
+    const store = await setupPosEnv();
+    store.addNewOrder();
+    const order = store.getOrder();
+    const productScreen = await mountWithCleanup(ProductScreen, {
+        props: { orderUuid: order.uuid },
+    });
+
+    await productScreen.fastValidate(order.config.fast_payment_method_ids[0]);
+
+    expect(order.state).toBe("draft");
+    expect(order.payment_ids.length).toBe(0);
+});
+
+test("fastValidate does not add a negative payment when the order is overpaid", async () => {
+    const store = await setupPosEnv();
+    store.addNewOrder();
+    const order = store.getOrder();
+    const cash = store.models["pos.payment.method"].get(1);
+    const card = store.models["pos.payment.method"].get(2);
+    const productScreen = await mountWithCleanup(ProductScreen, {
+        props: { orderUuid: order.uuid },
+    });
+    await productScreen.addProductToOrder(store.models["product.template"].get(5));
+    order.addPaymentline(cash).data.setAmount(10);
+
+    await productScreen.fastValidate(card);
+
+    expect(order.state).toBe("draft");
+    expect(order.payment_ids.map((p) => [p.payment_method_id.id, p.amount])).toEqual([[1, 10]]);
+    expect(store.router.state.current).toBe("PaymentScreen");
+});
+
+test("fastValidate completes a partial payment with the fast payment method", async () => {
+    const store = await setupPosEnv();
+    store.addNewOrder();
+    const order = store.getOrder();
+    const cash = store.models["pos.payment.method"].get(1);
+    const card = store.models["pos.payment.method"].get(2);
+    const productScreen = await mountWithCleanup(ProductScreen, {
+        props: { orderUuid: order.uuid },
+    });
+    await productScreen.addProductToOrder(store.models["product.template"].get(5));
+    order.addPaymentline(cash).data.setAmount(1);
+
+    await productScreen.fastValidate(card);
+
+    expect(order.state).toBe("paid");
+    expect(order.payment_ids.map((p) => [p.payment_method_id.id, p.amount])).toEqual([
+        [1, 1],
+        [2, 2.45],
+    ]);
+});
+
 test("addProductToOrder presets the variant matched by default_code search", async () => {
     const store = await setupPosEnv();
     store.addNewOrder();

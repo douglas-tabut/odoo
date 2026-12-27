@@ -243,6 +243,9 @@ patch(PosStore.prototype, {
 
             orphanLine.delete();
         }
+        if (sourceOrder.pricelist_id?.id !== destOrder.pricelist_id?.id) {
+            destOrder.setPricelist(destOrder.pricelist_id);
+        }
         if (mergedCourses) {
             destOrder.uiState.unmergeCourses = {
                 ...destOrder.uiState.unmergeCourses,
@@ -573,6 +576,13 @@ patch(PosStore.prototype, {
             return order;
         }
         return super.createOrderIfNeeded(...arguments);
+    },
+    async setTipOnOrder(order, tip) {
+        const line = await super.setTipOnOrder(order, tip);
+        if (line && !line.course_id && order.hasCourses()) {
+            line.course_id = order.getSelectedCourse() ?? order.getLastCourse();
+        }
+        return line;
     },
     async addLineToCurrentOrder(vals, opts = {}, configure = true) {
         let currentCourse;

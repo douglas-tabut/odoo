@@ -97,10 +97,11 @@ class SaleOrderLine(models.Model):
         product_uom = self.product_uom_id
         if product_uom == self.env.ref('uom.product_uom_unit'):
             product_uom = self.env.ref('uom.product_uom_hour')
-        if product_uom != company_time_uom_id and product_uom._has_common_reference(company_time_uom_id):
-            allocated_hours = product_uom._compute_quantity(self.product_uom_qty, company_time_uom_id, rounding_method='HALF-UP')
-        else:
-            allocated_hours = self.product_uom_qty
+        if product_uom._has_common_reference(company_time_uom_id):
+            if product_uom != company_time_uom_id:
+                allocated_hours = product_uom._compute_quantity(self.product_uom_qty, company_time_uom_id, rounding_method='HALF-UP')
+            else:
+                allocated_hours = self.product_uom_qty
         return allocated_hours
 
     def _timesheet_create_project(self):
@@ -120,6 +121,7 @@ class SaleOrderLine(models.Model):
         factor_per_id = {
             uom.id: uom.factor
             for uom in self.order_id.order_line.product_uom_id
+            if uom._has_common_reference(project_uom)
         }
         # if sold as units, assume hours for time allocation
         factor_per_id[uom_unit.id] = uom_hour.factor
@@ -170,24 +172,40 @@ class SaleOrderLine(models.Model):
             credited_timesheet_domain = Domain('timesheet_invoice_id.state', '=', 'posted') & Domain('timesheet_invoice_id', 'in', refund_account_moves.ids)
             timesheet_domain |= credited_timesheet_domain
         domain &= timesheet_domain
+        period_domain = Domain.TRUE
         if start_date:
-            domain &= Domain('date', '>=', start_date)
+            period_domain &= Domain('date', '>=', start_date)
         if end_date:
-            domain &= Domain('date', '<=', end_date)
-        mapping = lines_by_timesheet.sudo()._get_delivered_quantity_by_analytic(domain)
+            period_domain &= Domain('date', '<=', end_date)
+        mapping = lines_by_timesheet.sudo()._get_delivered_quantity_by_analytic(domain & period_domain)
+        # Check the same eligible timesheets as the sudoed quantity computation.
+        lines_with_timesheets_outside_period = {
+            line.id
+            for line, __ in self.env['account.analytic.line'].sudo()._read_group(
+                domain & ~period_domain & Domain('so_line', 'in', lines_by_timesheet.ids),
+                ['so_line'],
+                ['__count'],
+            )
+        } if start_date or end_date else set()
 
         for line in lines_by_timesheet:
+            period_qty = mapping.get(line.id, 0.0)
+            remaining_qty = line.qty_delivered - line.qty_invoiced
             if line.invoice_lines.move_id & credit_notes:
                 # `qty_delivered - qty_invoiced` to prevent over-billing
                 # when credit notes complicate the invoiced state
-                qty_to_invoice = max(0.0, min(
-                    mapping.get(line.id, 0.0),
-                    line.qty_delivered - line.qty_invoiced,
-                ))
+                qty_to_invoice = max(0.0, min(period_qty, remaining_qty))
             else:
-                # No related credit note: invoice exactly what is
-                # calculated for this period
-                qty_to_invoice = max(0.0, mapping.get(line.id, 0.0))
+                qty_to_invoice = period_qty
+                uom = line.product_uom_id
+                # Reconcile rounding when the selection includes all eligible timesheets.
+                if (
+                    period_qty > 0.0
+                    and remaining_qty > 0.0
+                    and line.id not in lines_with_timesheets_outside_period
+                    and uom.compare(abs(period_qty - remaining_qty), uom.rounding) <= 0
+                ):
+                    qty_to_invoice = remaining_qty
             if qty_to_invoice:
                 line.qty_to_invoice = qty_to_invoice
             elif start_date or end_date:

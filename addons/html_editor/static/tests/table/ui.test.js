@@ -250,6 +250,29 @@ test("should show the table UI menus when hovering a list inside a table cell", 
     await expectElementCount(".o-we-table-menu", 2);
 });
 
+test.tags("desktop");
+test("should keep the table UI menus when hovering the move widget of a list item", async () => {
+    const { el } = await setupEditor(`
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <ul><li>1</li><li>2</li><li>3</li></ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    `);
+
+    await hover(el.querySelector("li"));
+    await expectElementCount(".o-we-table-menu", 2);
+    await expectElementCount(".oe-sidewidget-move", 1);
+
+    await hover(".oe-sidewidget-move");
+    await animationFrame();
+    await expectElementCount(".o-we-table-menu", 2);
+});
+
 test("list of table commands in first column", async () => {
     const { el } = await setupEditor(`
         <p><br></p>
@@ -1535,8 +1558,8 @@ test("reset table size to remove custom width", async () => {
     expect(getContent(el)).toBe(
         unformat(
             `<p data-selection-placeholder=""><br></p>
-            <table>
-            <tbody style="width: 150px;">
+            <table style="width: 150px;">
+            <tbody>
             <tr><td style="width: 100px;" class="a">1[]</td></tr>
             <tr><td style="width: 50px;" class="b">2</td></tr>
             </tbody>
@@ -1684,8 +1707,8 @@ test("should redistribute excess width from current column to smaller columns", 
     expect(getContent(el)).toBe(
         unformat(
             `<p data-selection-placeholder=""><br></p>
-            <table class="table table-bordered o_table">
-                <tbody style="width: 500px;">
+            <table class="table table-bordered o_table" style="width: 500px">
+                <tbody>
                     <tr>
                         <td style="" class="a">1</td>
                         <td style="" class="b">2</td>
@@ -1745,8 +1768,8 @@ test("should redistribute excess width from larger columns to current column", a
     expect(getContent(el)).toBe(
         unformat(
             `<p data-selection-placeholder=""><br></p>
-            <table class="table table-bordered o_table">
-                <tbody style="width: 700px;">
+            <table class="table table-bordered o_table" style="width: 700px">
+                <tbody>
                     <tr>
                         <td style="width: 120px;" class="a">1</td>
                         <td style="width: 80px;" class="b">2</td>

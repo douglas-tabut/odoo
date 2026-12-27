@@ -13,9 +13,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-03 17:35+0000\n"
-"PO-Revision-Date: 2026-08-06 22:54+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-12-11 17:35+0000\n"
+"PO-Revision-Date: 2026-12-18 16:31+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-19/hr_expense/"
 "nl/>\n"
 "Language: nl\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_expense
 #. odoo-python
@@ -213,6 +213,16 @@ msgstr "Goedkeuren voor iedereen"
 #: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_search
 msgid "All Paid"
 msgstr "Alles Betaald"
+
+#. module: hr_expense
+#. odoo-python
+#: code:addons/hr_expense/models/hr_expense.py:0
+#: code:addons/hr_expense/wizard/hr_expense_refuse_reason.py:0
+msgid ""
+"All expenses must be in Submitted or Approved state to perform this action."
+msgstr ""
+"Alle onkosten moeten de status Ingediend of Goedgekeurd hebben om deze actie "
+"uit te voeren."
 
 #. module: hr_expense
 #: model_terms:ir.ui.view,arch_db:hr_expense.res_config_settings_view_form
@@ -569,7 +579,7 @@ msgstr "Digitaliseer je bonnen met OCR en kunstmatige intelligentie"
 #: model:ir.model.fields,field_description:hr_expense.field_res_company__display_name
 #: model:ir.model.fields,field_description:hr_expense.field_res_config_settings__display_name
 msgid "Display Name"
-msgstr "Schermnaam"
+msgstr "Weergavenaam"
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__distribution_analytic_account_ids
@@ -957,6 +967,11 @@ msgstr "Heeft bericht"
 #: model_terms:product.template,description:hr_expense.expense_product_travel_accommodation_product_template
 msgid "Hotel, plane ticket, taxi, etc."
 msgstr "Hotel, vliegticket, taxi, etc."
+
+#. module: hr_expense
+#: model:ir.model.fields,field_description:hr_expense.field_account_tax__hr_expense_ids
+msgid "Hr Expense"
+msgstr "HR onkosten"
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_res_config_settings__hr_expense_alias_domain_id
@@ -1427,6 +1442,7 @@ msgstr "Alleen conceptonkosten kunnen een totaal van 0 hebben."
 #. module: hr_expense
 #. odoo-python
 #: code:addons/hr_expense/models/hr_expense.py:0
+#: code:addons/hr_expense/wizard/hr_expense_post_wizard.py:0
 msgid "Only expense paid by the employee can be posted with the wizard"
 msgstr ""
 "Alleen onkosten die door de werknemer zijn betaald, kunnen met de wizard "
@@ -1612,13 +1628,13 @@ msgstr "Productvarianten"
 #. module: hr_expense
 #: model:ir.model,name:hr_expense.model_hr_employee_public
 msgid "Public Employee"
-msgstr "Ambtenaar"
+msgstr "Openbare werknemer"
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__quantity
 #: model_terms:ir.ui.view,arch_db:hr_expense.report_expense
 msgid "Quantity"
-msgstr "Hoeveelheid"
+msgstr "Aantal"
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__rating_ids
@@ -1758,13 +1774,15 @@ msgstr "Scan deze QR-code om de Odoo-app te krijgen:"
 #: model:ir.model.fields,help:hr_expense.field_hr_employee__expense_manager_id
 msgid ""
 "Select the user responsible for approving \"Expenses\" of this employee.\n"
-"If empty, the approval is done by an Administrator or Approver (determined "
-"in settings/users)."
+"If empty, the approval is done by the department manager (if they are an "
+"expense approver), otherwise by the employee's manager. If there is none, "
+"the expense is auto-validated."
 msgstr ""
 "Selecteer de gebruiker die verantwoordelijk is voor het goedkeuren van "
-"\"onkosten\" van deze werknemer.\n"
-"Indien leeg, wordt de goedkeuring gedaan door een Beheerder of Goedkeurder "
-"(bepaald in instellingen / gebruikers)."
+"\"Onkosten\" van deze werknemer.\n"
+"Als dit leeg is, wordt de goedkeuring gedaan door de afdelingsmanager (als "
+"deze goedkeurder voor onkosten is), anders door de manager van de werknemer. "
+"Als er geen is, wordt de onkost automatisch gevalideerd."
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__selectable_payment_method_line_ids
@@ -1964,7 +1982,7 @@ msgid ""
 "the following error: '%(error)s'"
 msgstr ""
 "De bijlage (%(attachment_name)s) is niet aan het rapport toegevoegd vanwege "
-"de volgende foutmelding: '%(error)s'"
+"de volgende fout: '%(error)s'"
 
 #. module: hr_expense
 #: model:ir.model.fields,help:hr_expense.field_res_company__expense_journal_id
@@ -1977,9 +1995,13 @@ msgstr ""
 #. module: hr_expense
 #. odoo-python
 #: code:addons/hr_expense/models/hr_expense.py:0
-msgid "The current user has no related employee. Please, create one."
+msgid ""
+"The current user has no related employee. Please, create one in %(company)s, "
+"or switch to a company where they have one."
 msgstr ""
-"De huidige gebruiker heeft geen gekoppelde werknemer. Maak er eerst één aan."
+"De huidige gebruiker heeft geen gekoppelde werknemer. Maak er een aan in %"
+"(company)s, of schakel over naar een bedrijf waar de gebruiker er wel een "
+"heeft."
 
 #. module: hr_expense
 #: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_template_register
@@ -2132,7 +2154,8 @@ msgstr "Totaal onbelast bedrag in valuta"
 #. module: hr_expense
 #: model:ir.model.fields,help:hr_expense.field_hr_expense_split_wizard__total_amount_currency_original
 msgid "Total amount of the original Expense that we are splitting"
-msgstr "Totaal bedrag van de oorspronkelijke onkostendeclaratie die we splitsen"
+msgstr ""
+"Totaal bedrag van de oorspronkelijke onkostendeclaratie die we splitsen"
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense_split_wizard__total_amount_currency_original
@@ -2265,10 +2288,11 @@ msgstr ""
 "de gebruiker                                             dit product "
 "gebruikt het bedrag van de onkostendeclaratie niet "
 "wijzigen,                                             alleen het aantal. "
-"Gebruik een kostprijs anders dan 0 voor onkostencategorieën die door"
-"                                            het bedrijf worden gefinancierd "
-"tegen vaste kosten, zoals kilometervergoedingen, dagvergoedingen, huisvesting"
-"                                             of maaltijden."
+"Gebruik een kostprijs anders dan 0 voor onkostencategorieën die "
+"door                                            het bedrijf worden "
+"gefinancierd tegen vaste kosten, zoals kilometervergoedingen, "
+"dagvergoedingen, huisvesting                                             of "
+"maaltijden."
 
 #. module: hr_expense
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__product_has_tax
@@ -2280,6 +2304,12 @@ msgstr "Of er btw is gedefinieerd voor een geselecteerd product"
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense_split__wizard_id
 msgid "Wizard"
 msgstr "Wizard"
+
+#. module: hr_expense
+#. odoo-python
+#: code:addons/hr_expense/models/hr_expense.py:0
+msgid "You can not submit an expense that's not in 'draft' state."
+msgstr "Je kunt geen onkost indienen die niet in de status 'concept' staat."
 
 #. module: hr_expense
 #. odoo-python
@@ -2419,6 +2449,7 @@ msgstr "Je hebt de rechten niet om deze onkost te bewerken."
 #. module: hr_expense
 #. odoo-python
 #: code:addons/hr_expense/models/hr_expense.py:0
+#: code:addons/hr_expense/wizard/hr_expense_post_wizard.py:0
 msgid "You don't have the access rights to modify this expense."
 msgstr "Je hebt geen toegangsrechten om deze onkostendeclaratie te wijzigen."
 
@@ -2513,6 +2544,21 @@ msgstr "gebruik OCR om gegevens uit een foto van de rekening in te vullen"
 #: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
 msgid "with the same receipt already exists."
 msgstr "met hetzelfde bewijs bestaat al."
+
+#~ msgid ""
+#~ "Select the user responsible for approving \"Expenses\" of this employee.\n"
+#~ "If empty, the approval is done by an Administrator or Approver "
+#~ "(determined in settings/users)."
+#~ msgstr ""
+#~ "Selecteer de gebruiker die verantwoordelijk is voor het goedkeuren van "
+#~ "\"onkosten\" van deze werknemer.\n"
+#~ "Indien leeg, wordt de goedkeuring gedaan door een Beheerder of "
+#~ "Goedkeurder (bepaald in instellingen / gebruikers)."
+
+#~ msgid "The current user has no related employee. Please, create one."
+#~ msgstr ""
+#~ "De huidige gebruiker heeft geen gekoppelde werknemer. Maak er eerst één "
+#~ "aan."
 
 #~ msgid "$100.00"
 #~ msgstr "$ 100,00"

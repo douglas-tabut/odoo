@@ -15,6 +15,7 @@ import { UPDATE_METHODS } from "@web/core/orm_service";
 import { CallbackRecorder } from "@web/search/action_hook";
 import { ControlPanel } from "@web/search/control_panel/control_panel";
 import { PATH_KEYS, router as _router } from "@web/core/browser/router";
+import { ServerActionConfirmationDialog } from "./server_action_confirmation_dialog";
 
 import {
     Component,
@@ -114,6 +115,8 @@ export class ControllerNotFoundError extends Error {}
 
 export class InvalidButtonParamsError extends Error {}
 
+export class ServerActionFromUrlError extends Error {}
+
 // -----------------------------------------------------------------------------
 // ActionManager (Service)
 // -----------------------------------------------------------------------------
@@ -142,7 +145,7 @@ export function makeActionManager(env, router = _router) {
 
     router.hideKeyFromUrl("globalState");
 
-    rpcBus.addEventListener("RPC:RESPONSE", async (ev) => {
+    async function onRpcResponse(ev) {
         const { model, method } = ev.detail.data.params;
         if (model === "ir.actions.act_window" && UPDATE_METHODS.includes(method)) {
             rpcBus.trigger("CLEAR-CACHES", "/web/action/load");
@@ -155,7 +158,8 @@ export function makeActionManager(env, router = _router) {
             );
             controllerStack = nextStack;
         }
-    });
+    }
+    rpcBus.addEventListener("RPC:RESPONSE", onRpcResponse);
 
     // ---------------------------------------------------------------------------
     // misc
@@ -1418,6 +1422,34 @@ export function makeActionManager(env, router = _router) {
      * @returns {Promise<void>}
      */
     async function _executeServerAction(action, options) {
+        if (options.loadState) {
+            const storageKey = `web.server_actions_without_confirmation_${user.userId}`;
+            const allowedActionIds = JSON.parse(browser.localStorage.getItem(storageKey) || "[]");
+            if (!allowedActionIds.includes(action.id)) {
+                const confirmed = await new Promise((resolve) => {
+                    env.services.dialog.add(
+                        ServerActionConfirmationDialog,
+                        {
+                            actionName: action.name,
+                            confirm: (dontAskAgain) => {
+                                if (dontAskAgain) {
+                                    allowedActionIds.push(action.id);
+                                    browser.localStorage.setItem(
+                                        storageKey,
+                                        JSON.stringify(allowedActionIds)
+                                    );
+                                }
+                                resolve(true);
+                            },
+                        },
+                        { onClose: () => resolve(false) }
+                    );
+                });
+                if (!confirmed) {
+                    throw new ServerActionFromUrlError();
+                }
+            }
+        }
         const runProm = rpc("/web/action/run", {
             action_id: action.id,
             context: makeContext([user.context, action.context]),
@@ -1564,7 +1596,8 @@ export function makeActionManager(env, router = _router) {
             throw new InvalidButtonParamsError("Missing type for doActionButton request");
         }
         if (!isEmbeddedAction && action.embedded_action_ids?.length) {
-            const embeddedActionsKey = `${action.id}+${params.resId || ""}`;
+            const activeId = action.context?.active_id || params.resId;
+            const embeddedActionsKey = `${action.id}+${activeId || ""}`;
             const embeddedActionsOrder =
                 user.settings.embedded_actions_config_ids?.[embeddedActionsKey]
                     ?.embedded_actions_order;
@@ -1588,8 +1621,10 @@ export function makeActionManager(env, router = _router) {
                 const context = {
                     ...action.context,
                     ...(embeddedAction.context ? makeContext([embeddedAction.context]) : {}),
-                    active_id: params.resId,
-                    active_model: params.resModel,
+                    active_id: activeId,
+                    active_model: action.context?.active_id
+                        ? action.context.active_model || embeddedAction.parent_res_model
+                        : params.resModel,
                     current_embedded_action_id: embeddedActionId,
                     parent_action_embedded_actions: embeddedActions,
                     parent_action_id: action.id,
@@ -1600,7 +1635,7 @@ export function makeActionManager(env, router = _router) {
                             embeddedAction.python_method ||
                             embeddedAction.action_id[0] ||
                             embeddedAction.action_id,
-                        resId: params.resId,
+                        resId: activeId,
                         context,
                         type: embeddedAction.python_method ? "object" : "action",
                         resModel: embeddedAction.parent_res_model,
@@ -1784,9 +1819,13 @@ export function makeActionManager(env, router = _router) {
             } else {
                 options.newStack = newStack;
             }
+            options.loadState = true;
             try {
                 await doAction(actionRequest, options);
             } catch (error) {
+                if (error instanceof ServerActionFromUrlError) {
+                    return false;
+                }
                 if (
                     error.exceptionName === "odoo.addons.web.controllers.action.MissingActionError"
                 ) {
@@ -1878,6 +1917,10 @@ export function makeActionManager(env, router = _router) {
         },
         get currentAction() {
             return _getCurrentAction();
+        },
+        /** Stops listening to the rpc bus */
+        destroy() {
+            rpcBus.removeEventListener("RPC:RESPONSE", onRpcResponse);
         },
     };
 }

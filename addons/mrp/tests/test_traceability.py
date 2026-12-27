@@ -665,11 +665,12 @@ class TestTraceability(TestMrpCommon):
         mo.action_generate_serial()
         self.assertEqual(mo.lot_producing_ids[:1].name, "TEST/0000002")
 
-        p_final.lot_sequence_id.prefix = 'xx%(doy)sxx'
-        # generate serial lot_3 from the MO (next from sequence)
-        mo.lot_producing_ids = self.env['stock.lot']
-        mo.action_generate_serial()
-        self.assertIn(datetime.now().strftime('%j'), mo.lot_producing_ids.name)
+        with freeze_time(datetime.now()):
+            p_final.lot_sequence_id.prefix = 'xx%(doy)sxx'
+            # generate serial lot_3 from the MO (next from sequence)
+            mo.lot_producing_ids = self.env['stock.lot']
+            mo.action_generate_serial()
+            self.assertIn(datetime.now(self.env.tz).strftime('%j'), mo.lot_producing_ids.name)
 
     def test_use_customized_serial_sequence(self):
         """
@@ -757,6 +758,36 @@ class TestTraceability(TestMrpCommon):
         for smo in split_mos:
             self.assertIn(smo.lot_producing_ids.name, serials)
             self.assertNotEqual(smo.state, 'done')
+
+    def test_split_and_assign_serials_after_apply(self):
+        """
+        Verify that Prepare MO button resets SNs and quantities even if Apply
+        was clicked beforehand.
+        """
+        mo, _, _, _, _ = self.generate_mo(tracking_final='serial', qty_final=3, qty_base_1=2, qty_base_2=2)
+        mo.action_confirm()
+
+        wizard = self.env['mrp.production.serials'].with_context(active_id=mo.id).create({
+            'production_id': mo.id,
+            'serial_numbers': 'SN001\nSN002\nSN003',
+        })
+        wizard.action_apply()
+
+        wizard2 = self.env['mrp.production.serials'].with_context(active_id=mo.id).create({
+            'production_id': mo.id,
+        })
+        wizard2.action_split_and_assign_serials()
+
+        split_mos = self.env['mrp.production'].search([('production_group_id', '=', mo.production_group_id.id)])
+        self.assertEqual(len(split_mos), 3)
+
+        serials = ['SN001', 'SN002', 'SN003']
+        for smo in split_mos:
+            self.assertIn(smo.lot_producing_ids.name, serials)
+            self.assertNotEqual(smo.state, 'done')
+            self.assertEqual(smo.qty_producing, 0)
+            for move in smo.move_raw_ids:
+                self.assertEqual(move.quantity, 2)
 
     @freeze_time('2024-02-03')
     def test_interpolation_in_batch_serials(self):
@@ -860,6 +891,35 @@ class TestTraceability(TestMrpCommon):
         mo.move_raw_ids.move_line_ids.picked = True
         with self.assertRaises(UserError):
             mo.button_mark_done()
+
+    def test_use_manually_added_lot_already_consumed(self):
+        """
+        Check that a manufactured serial number added manually on the components
+        of a manufacturing order can not be consumed by another one.
+        """
+        component = self.bom_4.bom_line_ids.product_id
+        component.write({'is_storable': True, 'tracking': 'serial'})
+        sn = self.env['stock.lot'].create({'product_id': component.id})
+        mo_component, mo_1, mo_2 = mos = self.env['mrp.production'].create([
+            {'product_id': component.id, 'lot_producing_ids': sn.ids},
+            {'bom_id': self.bom_4.id},
+            {'bom_id': self.bom_4.id},
+        ])
+        mos.action_confirm()
+        # produce the SN by an MO: its production quant starts at -1, otherwise the quant check would block the second consumption
+        mo_component.button_mark_done()
+        # replace the reservation by a manually added line
+        mo_1.move_raw_ids.write({'move_line_ids': [
+            Command.clear(),
+            Command.create({'product_id': component.id, 'lot_id': sn.id, 'quantity': 1}),
+        ]})
+        mo_1.button_mark_done()
+        mo_2.move_raw_ids.write({'move_line_ids': [
+            Command.clear(),
+            Command.create({'product_id': component.id, 'lot_id': sn.id, 'quantity': 1}),
+        ]})
+        with self.assertRaisesRegex(UserError, 'has already been consumed'):
+            mo_2.button_mark_done()
 
     def test_produce_consume_unbuild_and_consume(self):
         """

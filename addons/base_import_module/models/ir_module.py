@@ -523,12 +523,6 @@ class IrModuleModule(models.Model):
         except requests.exceptions.ConnectionError:
             return []
 
-    def button_upgrade(self):
-        res = super().button_upgrade()
-        # revert states for imported modules since they cannot be upgraded
-        self.search([('imported', '=', True), ('state', '=', 'to upgrade')]).state = 'installed'
-        return res
-
     def button_immediate_install_app(self):
         if not self.env.is_admin():
             raise AccessDenied()
@@ -537,7 +531,7 @@ class IrModuleModule(models.Model):
         try:
             resp = requests.get(
                 f"{APPS_URL}/loempia/download/data_app/{module_name}/{major_version}",
-                timeout=5.0,
+                timeout=10.0,
             )
             resp.raise_for_status()
             missing_dependencies_description, unavailable_modules = self._get_missing_dependencies(resp.content)

@@ -12,7 +12,7 @@ from odoo.http import request
 from odoo.tools.misc import get_lang
 from odoo.tools import lazy
 from odoo.tools.translate import LazyTranslate
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import MissingError, UserError, ValidationError
 
 _lt = LazyTranslate(__name__)
 
@@ -193,9 +193,8 @@ class WebsiteEventController(http.Controller):
             page = view.key if view else page
             values['seo_object'] = request.website.get_template(page)
             values['main_object'] = event
-        except ValueError:
-            # page not found
-            page = 'website.page_404'
+        except MissingError:
+            raise NotFound()
 
         return request.render(page, values)
 
@@ -433,9 +432,9 @@ class WebsiteEventController(http.Controller):
         registrations_to_create = []
         for registration_values in registration_data:
             registration_values['event_id'] = event.id
-            if not registration_values.get('partner_id') and visitor_sudo.partner_id:
+            if visitor_sudo.partner_id:
                 registration_values['partner_id'] = visitor_sudo.partner_id.id
-            elif not registration_values.get('partner_id'):
+            else:
                 registration_values['partner_id'] = False if request.env.user._is_public() else request.env.user.partner_id.id
 
             # update registration based on visitor

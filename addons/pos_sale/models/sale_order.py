@@ -70,8 +70,11 @@ class SaleOrder(models.Model):
     def _compute_amount_unpaid(self):
         for sale_order in self:
             online_payments_invoices = sale_order.transaction_ids.filtered(lambda tx_move: tx_move.state in ('authorized', 'done')).mapped('invoice_ids')
-            invoice_lines = sale_order.order_line.invoice_lines.filtered(lambda l: l.parent_state in ('draft', 'posted') and l.move_id not in online_payments_invoices)
-            total_invoices_paid = sum(invoice_lines.mapped(lambda l: math.copysign(l.price_total, -l.balance)))
+            invoice_lines = sale_order.order_line.invoice_lines.filtered(lambda l: l.parent_state in ('draft', 'posted'))
+            online_invoice_lines = invoice_lines.filtered(lambda l: l.move_id in online_payments_invoices)
+            total_online_invoiced = sum(online_invoice_lines.mapped(lambda l: math.copysign(l.price_total, -l.balance)))
+            total_invoices_paid = sum((invoice_lines - online_invoice_lines).mapped(lambda l: math.copysign(l.price_total, -l.balance)))
+            total_invoices_paid += max(total_online_invoiced - sale_order.amount_paid, 0.0)
             pos_order_lines = sale_order.order_line.filtered(lambda l: not l.display_type).mapped('pos_order_line_ids')
             pos_order_lines = pos_order_lines | pos_order_lines.mapped('refund_orderline_ids')
             total_pos_paid = sum(
@@ -181,6 +184,13 @@ class SaleOrderLine(models.Model):
         invoiced_qties = super()._prepare_qty_invoiced()
         for sale_line in self:
             pos_lines = sale_line.sudo().pos_order_line_ids.filtered(lambda order_line: order_line.order_id.state not in ['cancel', 'draft'])
+            if sale_line.is_downpayment and pos_lines:
+                # 'sale' would flag the deduction alone as invoiced, the PoS line is the +1
+                invoiced_qties[sale_line] = sum((
+                    (1 if invoice_line.move_id.move_type == 'out_invoice' else -1) * invoice_line.quantity
+                    for invoice_line in sale_line._get_invoice_lines()
+                    if invoice_line.move_id.state != 'cancel'
+                ), 0)
             invoiced_qties[sale_line] += sum((
                 self._convert_qty(sale_line, pos_line.qty, 'p2s') for pos_line in pos_lines
             ), 0)
@@ -189,6 +199,15 @@ class SaleOrderLine(models.Model):
                 self._convert_qty(sale_line, pos_line.qty, 'p2s') for pos_line in refund_lines
             ), 0)
         return invoiced_qties
+
+    def _get_qty_procurement(self, previous_product_uom_qty=False):
+        # The quantities settled in PoS are delivered by the PoS pickings: they must not be procured again by the SO.
+        qty = super()._get_qty_procurement(previous_product_uom_qty)
+        if self.is_downpayment:
+            return qty
+        pos_lines = self.sudo().pos_order_line_ids.filtered(lambda order_line: order_line.order_id.state not in ['cancel', 'draft'])
+        refund_lines = pos_lines.refund_orderline_ids.filtered(lambda order_line: order_line.order_id.state not in ['cancel', 'draft'])
+        return qty + sum(self._convert_qty(self, pos_line.qty, 'p2s') for pos_line in pos_lines | refund_lines)
 
     def _get_sale_order_fields(self):
         return ["product_id", "display_name", "price_unit", "product_uom_qty", "tax_ids", "qty_delivered", "qty_invoiced", "discount", "qty_to_invoice", "price_total", "is_downpayment"]

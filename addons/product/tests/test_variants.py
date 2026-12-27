@@ -395,6 +395,18 @@ class TestVariants(ProductVariantsCommon):
         self.assertFalse(variant_2.active, 'Should not re-activate other variant')
         self.assertTrue(template.active, 'Should re-activate template')
 
+    def test_write_variant_field_on_templates_with_archived_variant(self):
+        """Writing a variant field on several templates at once must write it on the archived
+        variant of a template without active variant."""
+        template, template_archived_variant = self.env['product.template'].create([
+            {'name': 'template'},
+            {'name': 'template with archived variant'},
+        ])
+        archived_variant = template_archived_variant.product_variant_id
+        archived_variant.action_archive()
+        (template | template_archived_variant).write({'weight': 2.5})
+        self.assertEqual(archived_variant.weight, 2.5)
+
     def test_open_product_form_with_default_uom_id_is_false(self):
         """ Test default UoM is False when creating a product. """
         uom_unit = self.env.ref('uom.product_uom_unit')
@@ -404,6 +416,17 @@ class TestVariants(ProductVariantsCommon):
         product_form.name = 'Test Product'
         product = product_form.save()
         self.assertEqual(uom_unit, product.uom_id)
+
+    def test_open_product_form_with_default_uom_id_is_false_and_ir_default(self):
+        """ Test default UoM is used when a ir.default record defines a specific value,
+        and when default_uom_id is false. """
+        self.env['ir.default'].set("product.template", "uom_id", self.uom_dozen.id)
+        product_form = Form(self.env['product.product'].with_context(
+            default_uom_id=False,
+        ))
+        product_form.name = 'Test Product'
+        product = product_form.save()
+        self.assertEqual(self.uom_dozen.id, product.uom_id.id)
 
     def test_single_variant_template_computed_values_after_creation(self):
         """Check that variant-related fields on templates are correctly set."""
@@ -856,6 +879,27 @@ class TestVariantsImages(ProductVariantsCommon):
 
         # last update changed for the variant without image
         self.assertLess(old_last_update, new_last_update)
+
+    def test_batch_create_variants_with_image(self):
+        """Creating several variants with an image in one batch keeps the image."""
+        template = self.env['product.template'].create({'name': 'batch template'})
+        size = self.env['product.attribute'].create({
+            'name': 'Size', 'create_variant': 'dynamic',
+            'value_ids': [Command.create({'name': 'S'}), Command.create({'name': 'M'})],
+        })
+        ptal = self.env['product.template.attribute.line'].create({
+            'attribute_id': size.id,
+            'product_tmpl_id': template.id,
+            'value_ids': [Command.set(size.value_ids.ids)],
+        })
+        template.product_variant_ids.unlink()
+        variants = self.env['product.product'].create([{
+            'product_tmpl_id': template.id,
+            'product_template_attribute_value_ids': [Command.set(ptav.ids)],
+            'image_1920': self.images['red'],
+        } for ptav in ptal.product_template_value_ids])
+        self.assertEqual(template.image_1920, self.images['red'])
+        self.assertTrue(all(v.image_1920 for v in variants))
 
     def test_update_images_with_archived_variants(self):
         """Update images after variants have been archived"""

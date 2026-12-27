@@ -15,16 +15,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-10 17:38+0000\n"
-"PO-Revision-Date: 2026-08-07 04:29+0000\n"
-"Last-Translator: Erwin van der Ploeg <erwin@odooexperts.nl>\n"
+"POT-Creation-Date: 2026-12-18 17:52+0000\n"
+"PO-Revision-Date: 2026-12-18 16:32+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-19/web/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #. odoo-javascript
@@ -224,8 +224,8 @@ msgstr ""
 "                                    <span id=\"temporal_warning\" "
 "class=\"alert alert-warning\" style=\"display:none\"><b>Waarschuwing:</b> "
 "Tijdelijke modus voegt alle voorbeelden samen.<br/>Dit kan leiden tot "
-"gedeeltelijk ongeldige resultaten in het geval van paralelle profielen.<br/>"
-"Voorzichtig mee omgaan! </span>"
+"gedeeltelijk ongeldige resultaten in het geval van paralelle profielen.<br/"
+">Voorzichtig mee omgaan! </span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -275,8 +275,8 @@ msgid ""
 msgstr ""
 "<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
 "Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>"
-"United States</span>"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">United States</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -320,7 +320,7 @@ msgstr ""
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid "<span>Payment terms: 30 Days</span>"
-msgstr "<span>Betaalvoorwaarden: 30 Days</span>"
+msgstr "<span>Betalingsvoorwaarden: 30 Days</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -547,7 +547,7 @@ msgstr "Toegangsrechten"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Access to all Enterprise Apps"
-msgstr "Toegang tot alle Enterprise apps"
+msgstr "Toegang tot alle Enterprise-apps"
 
 #. module: web
 #. odoo-javascript
@@ -602,19 +602,19 @@ msgstr "Debugmodus activeren (met assets)"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode"
-msgstr "Activeer de ontwikkelaarsmodus"
+msgstr "Ontwikkelaarsmodus activeren"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode (with assets)"
-msgstr "Activeer de ontwikkelaarsmodus (met assets)"
+msgstr "Ontwikkelaarsmodus activeren (met assets)"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode (with tests assets)"
-msgstr "Activeer de ontwikkelaarsmodus (met test assets)"
+msgstr "Ontwikkelaarsmodus activeren (met test assets)"
 
 #. module: web
 #. odoo-javascript
@@ -897,7 +897,7 @@ msgstr "Ben je zeker dat je alle geselecteerde records wilt archiveren?"
 #: code:addons/web/static/src/views/form/form_controller.js:0
 #: code:addons/web/static/src/views/kanban/kanban_renderer.js:0
 msgid "Are you sure that you want to archive this record?"
-msgstr "Ben je zeker dat je dit record wilt archiveren?"
+msgstr "Weet je zeker dat je dit record wilt archiveren?"
 
 #. module: web
 #. odoo-javascript
@@ -944,6 +944,12 @@ msgstr "Weet je zeker dat je dit eigenschapsveld wil verwijderen?"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.js:0
 msgid "Are you sure you want to update %(count)s records?"
 msgstr "Weet je zeker dat je %(count)s records wilt bijwerken?"
@@ -966,7 +972,7 @@ msgstr "Pijl"
 #: code:addons/web/static/src/core/tree_editor/tree_editor_components.xml:0
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.xml:0
 msgid "Arrow icon"
-msgstr "Pijl-icoon"
+msgstr "Pijl icon"
 
 #. module: web
 #. odoo-javascript
@@ -1673,6 +1679,7 @@ msgstr "Configureer de lay-out van je document"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/model/relational_model/dynamic_list.js:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "Bevestigen"
@@ -1771,6 +1778,7 @@ msgstr "Omzetten naar webp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copied"
@@ -1781,6 +1789,12 @@ msgstr "Gekopieerd"
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copy"
 msgstr "Kopiëren"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
+msgid "Copy Arch"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2100,7 +2114,7 @@ msgstr "Debugmodus deactiveren"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Deactivate the developer mode"
-msgstr "Deactiveer de ontwikkelaarsmodus"
+msgstr "Ontwikkelaarsmodus deactiveren"
 
 #. module: web
 #. odoo-javascript
@@ -2303,6 +2317,7 @@ msgstr "Uitgeschakeld vanwege ongeldige configuratie"
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
 #: code:addons/web/static/src/views/view_components/multi_create_popover.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2336,7 +2351,7 @@ msgstr "Wijzigingen negeren"
 #: model:ir.model.fields,field_description:web.field_res_users_settings__display_name
 #: model:ir.model.fields,field_description:web.field_res_users_settings_embedded_action__display_name
 msgid "Display Name"
-msgstr "Schermnaam"
+msgstr "Weergavenaam"
 
 #. module: web
 #. odoo-javascript
@@ -2456,6 +2471,12 @@ msgstr "Domeinknooppunt"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "Domein:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -4069,7 +4090,7 @@ msgstr "Meer laden"
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_renderer.xml:0
 msgid "Load more... ("
-msgstr "Laad meer... ("
+msgstr "Meer laden... ("
 
 #. module: web
 #. odoo-javascript
@@ -4273,7 +4294,7 @@ msgstr "Afspraak onderwerp"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.config_speedscope_index
 msgid "Memory (heuristic)"
-msgstr ""
+msgstr "Geheugen (heuristisch)"
 
 #. module: web
 #. odoo-javascript
@@ -4695,6 +4716,7 @@ msgstr "Nee"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4729,6 +4751,12 @@ msgstr "Geen commando gevonden"
 #: code:addons/web/static/src/views/graph/graph_renderer.js:0
 msgid "No data"
 msgstr "Geen data"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/debug_items.js:0
+msgid "No data found for this record."
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5125,7 +5153,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/properties/properties_field.js:0
 msgid "Oops! You cannot edit the %(parentFieldLabel)s \"%(parentName)s\"."
-msgstr "Oeps! Je kunt de %(parentFieldLabel)s \"%(parentName)s\" niet bewerken."
+msgstr ""
+"Oeps! Je kunt de %(parentFieldLabel)s \"%(parentName)s\" niet bewerken."
 
 #. module: web
 #. odoo-javascript
@@ -6107,6 +6136,12 @@ msgstr "Zoek meer..."
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "Record zoeken..."
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.js:0
 msgid "Search emoji"
 msgstr "Zoek emoji"
@@ -6329,6 +6364,12 @@ msgstr "Scheidingsteken"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
@@ -6410,6 +6451,12 @@ msgstr "Shinkansen"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "Shinto"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "Snelkoppelingen"
 
 #. module: web
 #. odoo-javascript
@@ -6805,14 +6852,24 @@ msgid "The app seems to be installed on your device"
 msgstr "De app lijkt geïnstalleerd te zijn op je apparaat"
 
 #. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/search/search_arch_parser.js:0
+msgid ""
+"The autocomplete value for %(field)s has not been found: the record with id %"
+"(id)s doesn't seem to exist"
+msgstr ""
+"De waarde voor de automatische aanvulling voor %(field)s is niet gevonden: "
+"de record met id %(id)s lijkt niet te bestaan"
+
+#. module: web
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
 "The content of this cell is too long for an XLSX file (more than %s "
 "characters). Please use the CSV format for this export."
 msgstr ""
-"De inhoud van deze cel is te lang voor een XLSX-bestand (meer dan %s tekens)"
-". Gebruik de CSV-indeling voor deze export."
+"De inhoud van deze cel is te lang voor een XLSX-bestand (meer dan %s "
+"tekens). Gebruik de CSV-indeling voor deze export."
 
 #. module: web
 #. odoo-javascript
@@ -7900,6 +7957,7 @@ msgstr "Je kan die velddefinitie niet lezen."
 #: model:ir.model.fields,help:web.field_base_document_layout__vat
 msgid "You can use '/' to indicate that the customer has no Tax ID."
 msgstr ""
+"Je kunt '/' gebruiken om aan te geven dat de klant geen btw-nummer heeft."
 
 #. module: web
 #. odoo-javascript
@@ -27686,9 +27744,6 @@ msgstr "空"
 
 #~ msgid "Share with all users"
 #~ msgstr "Deel met alle gebruikers"
-
-#~ msgid "Shortcuts"
-#~ msgstr "Sneltoetsen"
 
 #~ msgid "Size:"
 #~ msgstr "Grootte:"

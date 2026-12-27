@@ -167,3 +167,110 @@ class TestWebsiteEventSale(HttpCaseWithUserPortal, TestWebsiteEventSaleCommon):
         last_so = self.env['sale.order'].search([], order='id desc', limit=1)
         self.assertEqual(len(self.event.registration_ids), event_registration_count + 2)
         self.assertTrue(last_so.state == 'draft', "The status of unpaid events should be draft")
+
+    def test_website_event_sale_mandatory_signup_single_partner(self):
+        """ Event registration must not pre-create a partner when signup is mandatory. """
+        self.env['website'].get_current_website().account_on_checkout = 'mandatory'
+        self.authenticate(None, None)
+        event_questions = self.event.question_ids
+        name_question = event_questions.filtered(lambda q: q.question_type == 'name')
+        email_question = event_questions.filtered(lambda q: q.question_type == 'email')
+        phone_question = event_questions.filtered(lambda q: q.question_type == 'phone')
+        attendee_email = 'new.attendee@test.lan'
+        Partner = self.env['res.partner'].with_context(active_test=False)
+        existing_matching_partners = Partner.search([('email', '=', attendee_email)])
+        self.assertFalse(existing_matching_partners, "The attendee is unknown before the registration.")
+        response = self.url_open(f'/event/{self.event.id}/registration/confirm', data={
+            f'1-name-{name_question.id}': 'New Attendee',
+            f'1-email-{email_question.id}': attendee_email,
+            f'1-phone-{phone_question.id}': '8989898989',
+            '1-event_ticket_id': self.ticket.id,
+            'csrf_token': http.Request.csrf_token(self),
+        })
+        self.assertTrue(
+            response.url.endswith('/web/login?redirect=/shop/checkout'),
+            f"Public user must be sent to the login/signup step before checkout, got {response.url} instead",
+        )
+
+        new_matching_partners = Partner.search([('email', '=', attendee_email)])
+        self.assertFalse(
+            new_matching_partners,
+            "No partner should be pre-created for the attendee when signup is mandatory, "
+            "the signup step is responsible for creating it.",
+        )
+        last_so = self.env['sale.order'].search(
+            [('order_line.event_ticket_id', '=', self.ticket.id)], order='id desc', limit=1,
+        )
+        self.assertTrue(last_so, "The paid event registration must create a sale order.")
+        self.assertTrue(
+            last_so.partner_id.is_public,
+            "The cart must remain anonymous so that signup can assign its own partner to it.",
+        )
+
+    def test_website_event_ticket_limit_cart(self):
+        """ Test that the ticket limit per order includes tickets already in the cart.
+
+        Adding tickets should preserve existing details. """
+        self.authenticate(None, None)
+
+        self.ticket.write({'limit_max_per_order': 1})
+
+        event_questions = self.event.question_ids
+        name_question = event_questions.filtered(lambda q: q.question_type == 'name')
+        email_question = event_questions.filtered(lambda q: q.question_type == 'email')
+        phone_question = event_questions.filtered(lambda q: q.question_type == 'phone')
+
+        def add_ticket_to_cart(name):
+            self.url_open(f'/event/{self.event.id}/registration/confirm', data={
+                f'1-name-{name_question.id}': name,
+                f'1-email-{email_question.id}': f'{name.lower()}@test.lan',
+                f'1-phone-{phone_question.id}': '8989898989',
+                '1-event_ticket_id': self.ticket.id,
+                'csrf_token': http.Request.csrf_token(self),
+            })
+
+        event_page = self.url_open(f'/event/{self.event.id}/register').text
+        self.assertIn('(Max. 1)', event_page)
+
+        # Add 1 ticket to the cart
+        add_ticket_to_cart('Bob')
+        cart = self.env['sale.order'].search(
+            [('order_line.event_ticket_id', '=', self.ticket.id)], order='id desc', limit=1,
+        )
+        self.assertEqual(sum(cart.order_line.mapped('product_uom_qty')), 1)
+
+        event_page = self.url_open(f'/event/{self.event.id}/register').text
+        self.assertIn('(Max. 0)', event_page, "The cart already holds the limit per order.")
+        # Even if the UI limit is outdated, the user should not be able to book more than what is
+        # allowed with this route
+        response_html = self.make_jsonrpc_request(f'/event/{self.event.id}/registration/new', {
+            f'nb_register-{self.ticket.id}': '1',
+        })
+        self.assertIn(
+            'You cannot order more than available seats',
+            response_html,
+            "The registration modal should be blocked because the cart already contains the max limit.",
+        )
+
+        # Raising the limit allows 1 more ticket, asking the details of the new attendee only
+        self.ticket.write({'limit_max_per_order': 2})
+        event_page = self.url_open(f'/event/{self.event.id}/register').text
+        self.assertIn('(Max. 1)', event_page, "Only 1 more ticket fits in the limit per order.")
+        response_html = self.make_jsonrpc_request(f'/event/{self.event.id}/registration/new', {
+            f'nb_register-{self.ticket.id}': '1',
+        })
+        self.assertNotIn('You cannot order more than available seats', response_html)
+        self.assertIn('name="1-event_ticket_id"', response_html)
+        self.assertNotIn(
+            'name="2-event_ticket_id"', response_html,
+            "Tickets already in the cart should not be asked again as new attendees.",
+        )
+
+        add_ticket_to_cart('Alice')
+        self.env.invalidate_all()
+        self.assertEqual(
+            sum(cart.order_line.mapped('product_uom_qty')), 2,
+            "The cart should only contain the ticket already in it and the new one.",
+        )
+        event_page = self.url_open(f'/event/{self.event.id}/register').text
+        self.assertIn('(Max. 0)', event_page, "The cart already holds the limit per order.")

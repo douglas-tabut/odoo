@@ -34,7 +34,7 @@ export function getSectionRecords(list, record, subSection) {
 
 function hasNextSection(list, record) {
     const { sectionIndex } = getRecordsUntilSection(list, record, true);
-    return sectionIndex < list.records.length && list.records[sectionIndex].data.display_type === record.data.display_type;
+    return sectionIndex >= 0 && sectionIndex < list.records.length && list.records[sectionIndex].data.display_type === record.data.display_type;
 }
 
 function hasPreviousSection(list, record) {
@@ -94,7 +94,9 @@ export class SectionAndNoteListRenderer extends ListRenderer {
         this.titleField = "name";
         this.priceColumns = [...this.props.aggregatedFields, "price_unit"];
         // invisible fields to force copy when duplicating a section
-        this.copyFields = ["display_type", "collapse_composition", "collapse_prices"];
+        this.copyFields = ["display_type", "collapse_composition", "collapse_prices", "account_id"];
+        // fields to never copy when duplicating a section
+        this.noCopyFields = [];
         this.parentSectionMap = new Map();
         useEffect(
             (editedRecord) => this.focusToName(editedRecord),
@@ -245,7 +247,7 @@ export class SectionAndNoteListRenderer extends ListRenderer {
     }
 
     async duplicateSection(record) {
-        const left = await this.props.list.leaveEditMode();
+        const left = await this.props.list.leaveEditMode({ canAbandon: false });
         if (!left) {
             return;
         }
@@ -257,6 +259,8 @@ export class SectionAndNoteListRenderer extends ListRenderer {
         await this.props.list.duplicateRecords(recordsToDuplicate, {
             targetIndex: sectionIndex,
             copyFields: this.copyFields,
+            noCopyFields: this.noCopyFields,
+            context: { first_onchange_call: true },  
         });
     }
 

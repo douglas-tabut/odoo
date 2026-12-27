@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:38+0000\n"
+"POT-Creation-Date: 2026-12-18 17:51+0000\n"
 "PO-Revision-Date: 2026-08-05 06:26+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
@@ -29,15 +29,15 @@ msgstr ""
 
 #. module: stock_account
 #. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid " [Accounted on %s]"
-msgstr " [负责人 %s]"
-
-#. module: stock_account
-#. odoo-python
 #: code:addons/stock_account/models/stock_lot.py:0
 msgid "%(lot)s price update from %(old_price)s to %(new_price)s by %(user)s"
 msgstr "由%(user)s将%(lot)s的价格从%(old_price)s更新为%(new_price)s"
+
+#. module: stock_account
+#. odoo-python
+#: code:addons/stock_account/models/stock_quant.py:0
+msgid "%(name)s [Accounted on %(date)s]"
+msgstr ""
 
 #. module: stock_account
 #. odoo-python
@@ -772,18 +772,6 @@ msgid "Product Moves (Stock Move Line)"
 msgstr "产品移动(移库明细)"
 
 #. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Confirmed"
-msgstr "产品数量已确认"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Updated"
-msgstr "产品数量已更新"
-
-#. module: stock_account
 #: model:ir.model,name:stock_account.model_product_value
 #: model:ir.model.fields.selection,name:stock_account.selection__stock_avco_report__res_model_name__product_value
 msgid "Product Value"
@@ -910,8 +898,6 @@ msgid "Stock Replenishment Report"
 msgstr "库存补货报表"
 
 #. module: stock_account
-#. odoo-javascript
-#: code:addons/stock_account/static/src/stock_account_forecasted/forecasted_header.js:0
 #: model:ir.model,name:stock_account.model_stock_account_stock_valuation_report
 msgid "Stock Valuation"
 msgstr "库存估值"
@@ -1112,7 +1098,8 @@ msgstr "在产品上启用自动库存估值后，此账户将保留产品的当
 msgid ""
 "When doing automated inventory valuation, this is the Accounting Journal in "
 "which entries will be automatically posted when stock moves are processed."
-msgstr "在进行自动库存估值时，这是会计日记账，其中处理库存凭证时将自动过账条目。"
+msgstr ""
+"在进行自动库存估值时，这是会计日记账，其中处理库存凭证时将自动过账条目。"
 
 #. module: stock_account
 #: model:ir.model.fields,help:stock_account.field_product_category__property_price_difference_account_id
@@ -1171,6 +1158,15 @@ msgstr "stock_move_id"
 #: model_terms:ir.ui.view,arch_db:stock_account.stock_account_report_invoice_document
 msgid "units"
 msgstr "单位"
+
+#~ msgid " [Accounted on %s]"
+#~ msgstr " [负责人 %s]"
+
+#~ msgid "Product Quantity Confirmed"
+#~ msgstr "产品数量已确认"
+
+#~ msgid "Product Quantity Updated"
+#~ msgstr "产品数量已更新"
 
 #~ msgid "6.00"
 #~ msgstr "6.00"

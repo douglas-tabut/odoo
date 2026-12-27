@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:38+0000\n"
+"POT-Creation-Date: 2026-12-18 17:51+0000\n"
 "PO-Revision-Date: 2026-08-06 06:53+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-19/"
@@ -26,17 +26,17 @@ msgstr ""
 
 #. module: stock_account
 #. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid " [Accounted on %s]"
-msgstr " [Учтено на %s]"
-
-#. module: stock_account
-#. odoo-python
 #: code:addons/stock_account/models/stock_lot.py:0
 msgid "%(lot)s price update from %(old_price)s to %(new_price)s by %(user)s"
 msgstr ""
-"%(lot)s: цена изменена с %(old_price)s на %(new_price)s пользователем %(user)"
-"s"
+"%(lot)s: цена изменена с %(old_price)s на %(new_price)s пользователем %"
+"(user)s"
+
+#. module: stock_account
+#. odoo-python
+#: code:addons/stock_account/models/stock_quant.py:0
+msgid "%(name)s [Accounted on %(date)s]"
+msgstr ""
 
 #. module: stock_account
 #. odoo-python
@@ -707,8 +707,8 @@ msgid ""
 "Only the value 'periodic' and 'real_time' are accepted to search on "
 "valuation field."
 msgstr ""
-"Для поиска по полю оценки допускаются только значения «periodic» и «real_time"
-"»."
+"Для поиска по полю оценки допускаются только значения «periodic» и "
+"«real_time»."
 
 #. module: stock_account
 #. odoo-javascript
@@ -798,18 +798,6 @@ msgstr "Категория товара"
 #: model:ir.model,name:stock_account.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
 msgstr "Перемещение продукта (Позиции движения запасов)"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Confirmed"
-msgstr "Кол-во товара подтверждено"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Updated"
-msgstr "Кол-во товара обновлено"
 
 #. module: stock_account
 #: model:ir.model,name:stock_account.model_product_value
@@ -942,8 +930,6 @@ msgid "Stock Replenishment Report"
 msgstr "Отчет о пополнении запасов"
 
 #. module: stock_account
-#. odoo-javascript
-#: code:addons/stock_account/static/src/stock_account_forecasted/forecasted_header.js:0
 #: model:ir.model,name:stock_account.model_stock_account_stock_valuation_report
 msgid "Stock Valuation"
 msgstr "Стоимость запасов на складе"
@@ -1130,8 +1116,8 @@ msgid ""
 "inventory adjustment).\n"
 "        Used to compute margins on sale orders."
 msgstr ""
-"Стоимость партии (автоматически рассчитывается при использовании метода AVCO)"
-".\n"
+"Стоимость партии (автоматически рассчитывается при использовании метода "
+"AVCO).\n"
 "        Используется для оценки товара, когда стоимость закупки неизвестна "
 "(например, при инвентаризации).\n"
 "        Также используется для расчета маржи по заказам на продажу."
@@ -1225,6 +1211,15 @@ msgstr "stock_move_id"
 #: model_terms:ir.ui.view,arch_db:stock_account.stock_account_report_invoice_document
 msgid "units"
 msgstr "единицы"
+
+#~ msgid " [Accounted on %s]"
+#~ msgstr " [Учтено на %s]"
+
+#~ msgid "Product Quantity Confirmed"
+#~ msgstr "Кол-во товара подтверждено"
+
+#~ msgid "Product Quantity Updated"
+#~ msgstr "Кол-во товара обновлено"
 
 #~ msgid "6.00"
 #~ msgstr "6.00"

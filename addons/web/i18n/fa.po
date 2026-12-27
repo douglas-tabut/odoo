@@ -23,21 +23,23 @@
 # Omid Ghaffarinia <omid.ghaffarinia@gmail.com>, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
 # Aliraza Habibitanha <alireza.habibitanha@gmail.com>, 2026.
+# Heshmatkhah <maheshmatkhah.soft@gmail.com>, 2026.
+# سید سعید محمودزاده حسینی <ssmhos@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-10 17:38+0000\n"
-"PO-Revision-Date: 2026-08-09 11:37+0000\n"
-"Last-Translator: Aliraza Habibitanha <alireza.habibitanha@gmail.com>\n"
-"Language-Team: Persian <https://translate.odoo.com/projects/odoo-19/web/fa/>"
-"\n"
+"POT-Creation-Date: 2026-12-18 17:52+0000\n"
+"PO-Revision-Date: 2026-11-02 08:27+0000\n"
+"Last-Translator: سید سعید محمودزاده حسینی <ssmhos@gmail.com>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-19/web/fa/"
+">\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: web
 #. odoo-javascript
@@ -461,8 +463,8 @@ msgid ""
 "A popup window has been blocked. You may need to change your browser "
 "settings to allow popup windows for this page."
 msgstr ""
-"پنجره‌ی پاپ‌آپ باز نشد. لازم است شما تغییراتی در تنظیمات مرورگرتان انجام دهید و "
-"به این وبسایت را مجاز به باز کردن پنجره‌ی پاپ‌آپ کنید."
+"پنجره‌ی پاپ‌آپ باز نشد. لازم است شما تغییراتی در تنظیمات مرورگرتان انجام دهید "
+"و به این وبسایت را مجاز به باز کردن پنجره‌ی پاپ‌آپ کنید."
 
 #. module: web
 #. odoo-javascript
@@ -926,6 +928,12 @@ msgstr "آیا از حذف این ستون مطمئن هستید؟"
 #: code:addons/web/static/src/views/fields/properties/properties_field.js:0
 msgid "Are you sure you want to delete this property field?"
 msgstr "آیا مطمئن هستید که می‌خواهید این فیلد ویژگی را حذف کنید؟"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1661,6 +1669,7 @@ msgstr "پیکربندی طرح بندی اسناد شرکت خود"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/model/relational_model/dynamic_list.js:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "تأیید"
@@ -1759,6 +1768,7 @@ msgstr "تبدیل به webp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copied"
@@ -1769,6 +1779,12 @@ msgstr "کپی شده"
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copy"
 msgstr "کپی"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
+msgid "Copy Arch"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2287,6 +2303,7 @@ msgstr ""
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
 #: code:addons/web/static/src/views/view_components/multi_create_popover.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2438,6 +2455,12 @@ msgstr "گره دامنه"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "دامنه:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2995,8 +3018,8 @@ msgid ""
 "Format the value according to your language setup - e.g. thousand "
 "separators, rounding, etc."
 msgstr ""
-"مقدار را بر اساس تنظیمات زبان خود قالب‌بندی کنید - برای مثال، جداکننده‌هزارگان"
-"، گرد کردن، و غیره."
+"مقدار را بر اساس تنظیمات زبان خود قالب‌بندی کنید - برای مثال، "
+"جداکننده‌هزارگان، گرد کردن، و غیره."
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.config_speedscope_index
@@ -4665,6 +4688,7 @@ msgstr "خیر"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4699,6 +4723,12 @@ msgstr "دستوری یافت نشد"
 #: code:addons/web/static/src/views/graph/graph_renderer.js:0
 msgid "No data"
 msgstr "بدون داده"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/debug_items.js:0
+msgid "No data found for this record."
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5007,7 +5037,7 @@ msgstr "آفلاین"
 #. odoo-javascript
 #: code:addons/web/static/src/views/form/form_error_dialog/form_error_dialog.xml:0
 msgid "Oh snap!"
-msgstr "اوه لعنتی!"
+msgstr "ای وای!"
 
 #. module: web
 #. odoo-javascript
@@ -6072,6 +6102,12 @@ msgstr "جستجوی بیشتر..."
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.js:0
 msgid "Search emoji"
 msgstr "جستجوی ایموجی"
@@ -6294,6 +6330,12 @@ msgstr "جداکننده"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
@@ -6375,6 +6417,12 @@ msgstr "شینکانسن"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "شینتو"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "میانبرها"
 
 #. module: web
 #. odoo-javascript
@@ -6777,14 +6825,22 @@ msgid "The app seems to be installed on your device"
 msgstr "به نظر می‌رسد این برنامه در دستگاه شما نصب شده است"
 
 #. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/search/search_arch_parser.js:0
+msgid ""
+"The autocomplete value for %(field)s has not been found: the record with id %"
+"(id)s doesn't seem to exist"
+msgstr ""
+
+#. module: web
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
 "The content of this cell is too long for an XLSX file (more than %s "
 "characters). Please use the CSV format for this export."
 msgstr ""
-"محتوای این سلول برای فایل XLSX خیلی طولانی است (بیش از %s کاراکتر). لطفاً برای "
-"این صادرات از فرمت CSV استفاده کنید."
+"محتوای این سلول برای فایل XLSX خیلی طولانی است (بیش از %s کاراکتر). لطفاً "
+"برای این صادرات از فرمت CSV استفاده کنید."
 
 #. module: web
 #. odoo-javascript
@@ -7180,8 +7236,8 @@ msgid ""
 "Try to add some records, or make sure that there is no\n"
 "                    active filter in the search bar."
 msgstr ""
-"تلاش کنید تا چند رکورد اضافه کنید، یا مطمئن شوید که فیلتری فعال در نوار جستجو "
-"وجود ندارد."
+"تلاش کنید تا چند رکورد اضافه کنید، یا مطمئن شوید که فیلتری فعال در نوار "
+"جستجو وجود ندارد."
 
 #. module: web
 #. odoo-javascript
@@ -7787,7 +7843,7 @@ msgstr "شماره تلفن، ایمیل، حساب بانکی، شناسه ما
 #. odoo-python
 #: code:addons/web/controllers/home.py:0
 msgid "Wrong login/password"
-msgstr "نام وردو/گذرواژه اشتباه"
+msgstr "نام ورود/گذرواژه اشتباه"
 
 #. module: web
 #. odoo-javascript
@@ -27497,9 +27553,6 @@ msgstr ""
 
 #~ msgid "Share with all users"
 #~ msgstr "اشتراک با همه کاربران"
-
-#~ msgid "Shortcuts"
-#~ msgstr "میانبرها"
 
 #~ msgid "Size:"
 #~ msgstr "اندازه:"

@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-10 17:38+0000\n"
+"POT-Creation-Date: 2026-12-18 17:52+0000\n"
 "PO-Revision-Date: 2026-08-07 05:14+0000\n"
 "Last-Translator: Alex Tran <tral@odoo.com>\n"
 "Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-19/web/"
@@ -945,6 +945,12 @@ msgstr ""
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.js:0
 msgid "Are you sure you want to update %(count)s records?"
 msgstr ""
@@ -1674,6 +1680,7 @@ msgstr "Cài đặt bố cục tài liệu của bạn"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/model/relational_model/dynamic_list.js:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "Xác nhận"
@@ -1772,6 +1779,7 @@ msgstr "Chuyển đổi thành webp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copied"
@@ -1782,6 +1790,12 @@ msgstr "Đã sao chép"
 #: code:addons/web/static/src/views/fields/copy_clipboard/copy_clipboard_field.js:0
 msgid "Copy"
 msgstr "Sao chép"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
+msgid "Copy Arch"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2305,6 +2319,7 @@ msgstr ""
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
 #: code:addons/web/static/src/views/view_components/multi_create_popover.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2454,6 +2469,12 @@ msgstr "Domain node"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "Miền:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -4677,6 +4698,7 @@ msgstr "Không"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4711,6 +4733,12 @@ msgstr "Không tìm thấy lệnh"
 #: code:addons/web/static/src/views/graph/graph_renderer.js:0
 msgid "No data"
 msgstr "Không có dữ liệu"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/debug_items.js:0
+msgid "No data found for this record."
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5049,7 +5077,8 @@ msgstr "Chỉ có thể tìm kiếm"
 msgid ""
 "Only the first %(count)s records have been deleted (out of %(total)s "
 "selected)"
-msgstr "Chỉ có %(count)s dữ liệu đầu tiền được xóa (trong số %(total)s đã chọn)"
+msgstr ""
+"Chỉ có %(count)s dữ liệu đầu tiền được xóa (trong số %(total)s đã chọn)"
 
 #. module: web
 #. odoo-python
@@ -5058,8 +5087,8 @@ msgid ""
 "Only types %(supported_types)s are supported for category (found type %"
 "(field_type)s)"
 msgstr ""
-"Chỉ có loại %(supported_types)s được dùng cho nhóm (found type %(field_type)"
-"s)"
+"Chỉ có loại %(supported_types)s được dùng cho nhóm (found type %"
+"(field_type)s)"
 
 #. module: web
 #. odoo-python
@@ -5359,8 +5388,8 @@ msgid ""
 "in red."
 msgstr ""
 "Xin lưu ý rằng chế độ xem của bạn bao gồm các bộ định vị không hợp lệ.<br/>\n"
-"Các nút này không thể được gắn vào chế độ xem chính và sẽ không có tác "
-"dụng.<br/>\n"
+"Các nút này không thể được gắn vào chế độ xem chính và sẽ không có tác dụng."
+"<br/>\n"
 "Vấn đề này có thể phát sinh do các chỉnh sửa thủ công hoặc trong quá trình "
 "nâng cấp.<br/>\n"
 "Để tiện tham khảo, các nút xpath không hợp lệ được tô đỏ nổi bật."
@@ -6080,6 +6109,12 @@ msgstr "Tìm kiếm thêm..."
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.js:0
 msgid "Search emoji"
 msgstr "Tìm kiếm biểu tượng cảm xúc"
@@ -6302,6 +6337,12 @@ msgstr "Phân cách"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
@@ -6383,6 +6424,12 @@ msgstr "Tàu Shinkansen"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "Cổng Shinto"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "Phím tắt"
 
 #. module: web
 #. odoo-javascript
@@ -6778,6 +6825,14 @@ msgid "The app seems to be installed on your device"
 msgstr "Có vẻ ứng dụng đã được cài đặt trên thiết bị của bạn"
 
 #. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/search/search_arch_parser.js:0
+msgid ""
+"The autocomplete value for %(field)s has not been found: the record with id %"
+"(id)s doesn't seem to exist"
+msgstr ""
+
+#. module: web
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
@@ -6855,8 +6910,8 @@ msgid ""
 "The selected file (%(size)sB) is larger than the maximum allowed file size (%"
 "(maxSize)sB)."
 msgstr ""
-"Tệp đã chọn (%(size)sB) vượt quá kích thước tệp tối đa cho phép (%(maxSize)"
-"sB)."
+"Tệp đã chọn (%(size)sB) vượt quá kích thước tệp tối đa cho phép (%"
+"(maxSize)sB)."
 
 #. module: web
 #. odoo-javascript
@@ -27633,9 +27688,6 @@ msgstr ""
 
 #~ msgid "Share with all users"
 #~ msgstr "Chia sẻ với tất cả người dùng"
-
-#~ msgid "Shortcuts"
-#~ msgstr "Phím tắt"
 
 #~ msgid "Size:"
 #~ msgstr "Kích thước:"

@@ -170,7 +170,7 @@
     .o_dragged {
         transition: transform 0.6s, box-shadow 0.3s;
 
-        &:not(.o_draggable_norotate) {
+        &:not(.o_draggable_norotate, .o_kanban_group) {
             transform: rotate(-3deg);
         }
 
@@ -205,6 +205,15 @@
 
         .o_kanban_group {
             background: var(--KanbanGroup-background);
+        }
+
+        .o_action_manager > .o_action > .o_component_with_search_panel > & > .o_kanban_group {
+            @include media-breakpoint-up(md) {
+                @include media-only(screen) {
+                    align-self: flex-start;
+                    min-height: 100%;
+                }
+            }
         }
 
         .o_kanban_group,

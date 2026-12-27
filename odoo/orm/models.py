@@ -870,7 +870,7 @@ class BaseModel(metaclass=MetaModel):
                 for record, xid in self.env[model].browse(ids).__ensure_xml_id():
                     for i, j in xidmap.pop((record._name, record.id)):
                         lines[i][j] = xid
-            assert not xidmap, "failed to export xids for %s" % ', '.join('{}:{}' % it for it in xidmap.items())
+            assert not xidmap, "failed to export xids for %s" % ', '.join('%s:%s' % it for it in xidmap.items())
 
         if _is_toplevel_call:
             self.env.cr.cache.pop('export_properties_cache', None)
@@ -985,48 +985,50 @@ class BaseModel(metaclass=MetaModel):
 
             errors = 0
             # try again, this time record by record
-            for i, rec_data in enumerate(data_list, 1):
-                try:
-                    rec = self._load_records([rec_data], mode == 'update')
-                    cr.flush()  # make sure flush exceptions are raised here
-                    ids.append(rec.id)
-                except psycopg2.Warning as e:
-                    savepoint.rollback()
-                    info = rec_data['info']
-                    messages.append(dict(info, type='warning', message=str(e)))
-                except psycopg2.Error as e:
-                    savepoint.rollback()
-                    info = rec_data['info']
-                    pg_error_info = {'message': self._sql_error_to_message(e)}
-                    if e.diag.table_name == self._table:
-                        e_fields = get_columns_from_sql_diagnostics(self.env.cr, e.diag, check_registry=True)
-                        if len(e_fields) == 1:
-                            pg_error_info['field'] = e_fields[0]
-                    messages.append(dict(info, type='error', **pg_error_info))
-                    # Failed to write, log to messages, rollback savepoint (to
-                    # avoid broken transaction) and keep going
-                    errors += 1
-                except UserError as e:
-                    savepoint.rollback()
-                    info = rec_data['info']
-                    messages.append(dict(info, type='error', message=str(e)))
-                    errors += 1
-                except Exception as e:  # noqa: BLE001
-                    savepoint.rollback()
-                    _logger.debug("Error while loading record", exc_info=True)
-                    info = rec_data['info']
-                    message = _('Unknown error during import: %(error_type)s: %(error_message)s', error_type=e.__class__, error_message=e)
-                    moreinfo = _('Resolve other errors first')
-                    messages.append(dict(info, type='error', message=message, moreinfo=moreinfo))
-                    # Failed for some reason, perhaps due to invalid data supplied,
-                    # rollback savepoint and keep going
-                    errors += 1
-                if errors >= 10 and (errors >= i / 10):
-                    messages.append({
-                        'type': 'warning',
-                        'message': _("Found more than 10 errors and more than one error per 10 records, interrupted to avoid showing too many errors.")
-                    })
-                    break
+            with cr.savepoint() as retry_savepoint:
+                for i, rec_data in enumerate(data_list, 1):
+                    try:
+                        rec = self._load_records([rec_data], mode == 'update')
+                        cr.flush()  # make sure flush exceptions are raised here
+                        ids.append(rec.id)
+                    except psycopg2.Warning as e:
+                        retry_savepoint.rollback()
+                        info = rec_data['info']
+                        messages.append(dict(info, type='error', message=str(e)))
+                        errors += 1
+                    except psycopg2.Error as e:
+                        retry_savepoint.rollback()
+                        info = rec_data['info']
+                        pg_error_info = {'message': self._sql_error_to_message(e)}
+                        if e.diag.table_name == self._table:
+                            e_fields = get_columns_from_sql_diagnostics(self.env.cr, e.diag, check_registry=True)
+                            if len(e_fields) == 1:
+                                pg_error_info['field'] = e_fields[0]
+                        messages.append(dict(info, type='error', **pg_error_info))
+                        # Failed to write, log to messages, rollback savepoint (to
+                        # avoid broken transaction) and keep going
+                        errors += 1
+                    except UserError as e:
+                        retry_savepoint.rollback()
+                        info = rec_data['info']
+                        messages.append(dict(info, type='error', message=str(e)))
+                        errors += 1
+                    except Exception as e:  # noqa: BLE001
+                        retry_savepoint.rollback()
+                        _logger.debug("Error while loading record", exc_info=True)
+                        info = rec_data['info']
+                        message = _('Unknown error during import: %(error_type)s: %(error_message)s', error_type=e.__class__, error_message=e)
+                        moreinfo = _('Resolve other errors first')
+                        messages.append(dict(info, type='error', message=message, moreinfo=moreinfo))
+                        # Failed for some reason, perhaps due to invalid data supplied,
+                        # rollback savepoint and keep going
+                        errors += 1
+                    if errors >= 10 and (errors >= i / 10):
+                        messages.append({
+                            'type': 'warning',
+                            'message': _("Found more than 10 errors and more than one error per 10 records, interrupted to avoid showing too many errors.")
+                        })
+                        break
             if errors > 0 and global_error_message and global_error_message not in messages:
                 # If we cannot create the records 1 by 1, we display the error raised when we created the records simultaneously
                 messages.insert(0, global_error_message)
@@ -1604,7 +1606,7 @@ class BaseModel(metaclass=MetaModel):
 
         # delegate the default properties to the properties field
         for field in self._fields.values():
-            if field.type == 'properties':
+            if field.type == 'properties' and not avoid(field):
                 defaults[field.name] = field._add_default_values(self.env, defaults)
 
         return defaults
@@ -2565,7 +2567,7 @@ class BaseModel(metaclass=MetaModel):
         adding the domain corresponding to its values, the groupbys in the
         context and by properly formatting the date/datetime values.
         """
-        for group in lazy_groupby:
+        for group in unique(lazy_groupby):
             field_name = group.split(':')[0].split('.')[0]
             field = self._fields[field_name]
 
@@ -2618,6 +2620,7 @@ class BaseModel(metaclass=MetaModel):
                             year, week = date_utils.weeknumber(
                                 babel.Locale.parse(locale),
                                 value,  # provide date or datetime without UTC conversion
+                                first_week_day=int(get_lang(self.env).week_start) - 1,
                             )
                             label = f"W{week} {year:04}"
 
@@ -2734,17 +2737,25 @@ class BaseModel(metaclass=MetaModel):
                     # the value is the first day of the week (based on local)
                     start = row[group].strftime(db_format)
                     end = (row[group] + datetime.timedelta(days=7)).strftime(db_format)
+                    lang = get_lang(self.env)
+                    year, week = date_utils.weeknumber(
+                        babel.Locale.parse(lang.code),
+                        row[group],
+                        first_week_day=int(lang.week_start) - 1,
+                    )
+                    label = f"W{week} {year:04}"
                 else:
                     start = (date_utils.start_of(row[group], func)).strftime(db_format)
                     end = (date_utils.end_of(row[group], func) + datetime.timedelta(minutes=1)).strftime(db_format)
+                    label = babel.dates.format_date(
+                        row[group],
+                        format=READ_GROUP_DISPLAY_FORMAT[func],
+                        locale=get_lang(self.env).code
+                    )
 
                 row['__domain'] &= Domain(fullname, '>=', start) & Domain(fullname, '<', end)
                 row['__range'] = {group: {'from': start, 'to': end}}
-                row[group] = babel.dates.format_date(
-                    row[group],
-                    format=READ_GROUP_DISPLAY_FORMAT[func],
-                    locale=get_lang(self.env).code
-                )
+                row[group] = label
         else:
             for row in rows_dict:
                 row['__domain'] &= Domain(fullname, '=', row[fullname])
@@ -3323,7 +3334,7 @@ class BaseModel(metaclass=MetaModel):
                 **info,
             )
 
-        if isinstance(exc, psycopg2.errors.ForeignKeyViolation):
+        if isinstance(exc, (psycopg2.errors.ForeignKeyViolation, psycopg2.errors.RestrictViolation)):
             if len(columns) != 1:
                 info['field_display'] = info['constraint_name']
             return self.env._(
@@ -5043,18 +5054,24 @@ class BaseModel(metaclass=MetaModel):
             # bounds and scans the table. The range below selects the same rows
             # from the index: parent_path ends with '/' and '0' is the next
             # character, so left(parent_path, -1) || '0' closes the range.
+            # The range only holds when the collation compares strings
+            # character by character: others, like glibc's en_US.UTF-8, ignore
+            # the '/' and sort '12/14/' after '120'. These need COLLATE "C",
+            # which only uses an index on parent_path built with COLLATE "C".
+            collate = SQL() if self.pool.has_bytewise_collation else SQL('COLLATE "C"')
             updated = dict(self.env.execute_query(SQL(
                 """ UPDATE %(table)s child
                     SET parent_path = concat(%(prefix)s, substr(child.parent_path,
                             length(node.parent_path) - length(node.id || '/') + 1))
                     FROM %(table)s node
                     WHERE node.id IN %(ids)s
-                    AND child.parent_path >= node.parent_path
-                    AND child.parent_path < left(node.parent_path, -1) || '0'
+                    AND child.parent_path >= node.parent_path %(collate)s
+                    AND child.parent_path < left(node.parent_path, -1) || '0' %(collate)s
                     RETURNING child.id, child.parent_path """,
                 table=SQL.identifier(self._table),
                 prefix=prefix,
                 ids=tuple(records.ids),
+                collate=collate,
             )))
 
             # update the cache of updated nodes, and determine what to recompute
@@ -6096,7 +6113,7 @@ class BaseModel(metaclass=MetaModel):
 
             # set inverse fields on new records in the comodel
             if field.relational:
-                inv_recs = self[field.name].filtered(lambda r: not r.id)
+                inv_recs = field.convert_to_record(value, self).filtered(lambda r: not r.id)
                 if not inv_recs:
                     continue
                 # we need to adapt the value of the inverse fields to integrate self into it:

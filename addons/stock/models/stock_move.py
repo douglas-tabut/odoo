@@ -234,8 +234,15 @@ class StockMove(models.Model):
             elif move.picking_type_id:
                 location_dest = move.picking_type_id.default_location_dest_id
             is_move_to_interco_transit = False
-            if location_dest:
-                is_move_to_interco_transit = location_dest._child_of(customer_loc) and move.location_final_id == inter_comp_location
+            if location_dest and move.location_final_id and inter_comp_location:
+                location_final = move.location_final_id
+                # The inter-company transit or a sublocation set up like it (transit, no company)
+                is_move_to_interco_transit = (
+                    location_dest._child_of(customer_loc)
+                    and location_final._child_of(inter_comp_location)
+                    and location_final.usage == 'transit'
+                    and not location_final.company_id
+                )
             if location_dest and move.location_final_id and (move.location_final_id._child_of(location_dest) or is_move_to_interco_transit):
                 # Force the location_final as dest in the following cases:
                 # - The location_final is a sublocation of destination -> Means we reached the end
@@ -287,8 +294,10 @@ class StockMove(models.Model):
                 move.picked = False
 
     def _inverse_picked(self):
-        for move in self:
-            move.move_line_ids.picked = move.picked
+        picked_moves = self.filtered('picked')
+        not_picked_moves = self - picked_moves
+        picked_moves.move_line_ids.picked = True
+        not_picked_moves.move_line_ids.picked = False
 
     @api.depends('picking_id.priority')
     def _compute_priority(self):
@@ -620,15 +629,19 @@ Please change the quantity done or the rounding precision in your settings.""",
         2. Additional lots should be handled sequentially assigning the macimum between the
            remaining demand and the available quantity of the lot if none is available.
         """
+        # Read the lots to set beforehand: writing the move lines of a move
+        # recomputes `lot_ids` of the other moves from their move lines
+        lots_by_move = {move: move.lot_ids for move in self}
         for move in self:
             if move.product_id.tracking == 'none':
                 continue
-            if move.state == 'assigned' and all(ml.lot_id in move.lot_ids for ml in move.move_line_ids) and move.move_line_ids.lot_id == move.lot_ids:
+            move_lots = lots_by_move[move]
+            if move.state == 'assigned' and all(ml.lot_id in move_lots for ml in move.move_line_ids) and move.move_line_ids.lot_id == move_lots:
                 continue
             product = move.product_id
             uom = move.product_id.uom_id if move.product_id.tracking == 'serial' else move.product_uom
             move_lines_commands = []
-            lot_id_by_name = {lot.name: lot.id for lot in move.lot_ids}
+            lot_id_by_name = {lot.name: lot.id for lot in move_lots}
             available_move_line_ids = []
             free_uom_qty = move.product_uom._compute_quantity(max(move.quantity, move.product_uom_qty), product.uom_id)
             assigned_lot_ids = set()
@@ -650,10 +663,10 @@ Please change the quantity done or the rounding precision in your settings.""",
             # Since each lot needs to be represented by a move line we will by default
             # reserve at least 1 unit (in the product.uom_id) for each lot the
             # exceeding free_uom_qty can then be assigned from available quantity
-            extra_uom_qty = free_uom_qty - len(set(move.lot_ids.ids) - assigned_lot_ids)
+            extra_uom_qty = free_uom_qty - len(set(move_lots.ids) - assigned_lot_ids)
             if not should_bypass_reservation:
                 quants_by_lot = self.env['stock.quant']._gather(move.product_id, move.location_id).grouped('lot_id')
-            for lot in move.lot_ids:
+            for lot in move_lots:
                 if lot.id in assigned_lot_ids:
                     continue
                 if should_bypass_reservation:
@@ -676,7 +689,7 @@ Please change the quantity done or the rounding precision in your settings.""",
                         if move.product_id.tracking == 'lot' and product.uom_id.compare(extra_uom_qty, 0.0) > 0:
                             quantity_to_reserve += extra_uom_qty
                             extra_uom_qty = 0
-                        move_line_vals = self._prepare_move_line_vals(quantity=quantity_to_reserve)
+                        move_line_vals = move._prepare_move_line_vals(quantity=quantity_to_reserve)
                         move_line_vals.update({'lot_id': lot.id, 'lot_name': lot.name})
                         if move.product_id.tracking == 'serial':
                             move_line_vals.update({'quantity': 1.0, 'product_uom_id': product.uom_id.id})
@@ -691,7 +704,7 @@ Please change the quantity done or the rounding precision in your settings.""",
                             continue
                         quantity_to_reserve = min(quant.available_quantity, max(extra_uom_qty if reserved else extra_uom_qty + 1, 1))
                         if product.uom_id.compare(quantity_to_reserve, 0.0) > 0:
-                            move_line_vals = self._prepare_move_line_vals(quantity=quantity_to_reserve, reserved_quant=quant)
+                            move_line_vals = move._prepare_move_line_vals(quantity=quantity_to_reserve, reserved_quant=quant)
                             move_line_vals.update({'lot_id': lot.id, 'lot_name': lot.name})
                             if move.product_id.tracking == 'serial':
                                 quantity_to_reserve = 1
@@ -701,7 +714,7 @@ Please change the quantity done or the rounding precision in your settings.""",
                             reserved = True
                     # If no reservation has been made from existing quant reserve a qty of 1 product.uom_id
                     if not reserved:
-                        move_line_vals = self._prepare_move_line_vals(quantity=1.0)
+                        move_line_vals = move._prepare_move_line_vals(quantity=1.0)
                         move_line_vals.update({'lot_id': lot.id, 'lot_name': lot.name})
                         if move.product_id.tracking == 'serial':
                             move_line_vals.update({'quantity': 1.0, 'product_uom_id': product.uom_id.id})
@@ -718,12 +731,14 @@ Please change the quantity done or the rounding precision in your settings.""",
                     new_ml_quantity = product.uom_id._compute_quantity(quantity_to_reserve, move_line.product_uom_id)
                     move_lines_commands.append(Command.create(move_line.copy_data({'quantity': new_ml_quantity, 'picked': move_line.picked})[0]))
                     extra_uom_qty -= quantity_to_reserve
+            existing_move_lines = move.move_line_ids
             move.write({'move_line_ids': move_lines_commands})
+            (move.move_line_ids - existing_move_lines)._apply_putaway_strategy()
         # When `quantity` is written in the same call as `lot_ids`, the
         # user-set value is kept and the recompute triggered by this
         # inverse rewriting `move_line_ids` does not override it. Force
         # the recompute to keep `quantity` in sync with the move lines
-        self.env.add_to_compute(move._fields['quantity'], move)
+        self.env.add_to_compute(self._fields['quantity'], self)
 
     @api.depends('picking_type_id', 'date', 'priority', 'state')
     def _compute_reservation_date(self):
@@ -759,7 +774,8 @@ Please change the quantity done or the rounding precision in your settings.""",
     def _compute_show_info(self):
         for move in self:
             move.show_quant = move.picking_code != 'incoming'\
-                           and move.product_id.is_storable
+                           and move.product_id.is_storable\
+                           and not (move.has_tracking != 'none' and move.picking_type_id.use_create_lots and not move.picking_type_id.use_existing_lots)
             move.show_lots_text = move.has_tracking != 'none'\
                 and move.picking_type_id.use_create_lots\
                 and not move.picking_type_id.use_existing_lots\
@@ -795,9 +811,11 @@ Please change the quantity done or the rounding precision in your settings.""",
                 move.location_id.name, move.location_dest_id.name)
 
     def _set_references(self):
-        for move in self:
-            if not move.reference_ids and move.picking_id:
-                move.reference_ids = move.picking_id.reference_ids
+        moves = self.filtered(lambda m: not m.reference_ids and m.picking_id)
+        for picking, group_moves in moves.grouped('picking_id').items():
+            if not picking.reference_ids:
+                continue
+            group_moves.reference_ids = picking.reference_ids
 
     @api.depends('product_id', 'picking_type_id', 'description_picking_manual')
     def _compute_description_picking(self):
@@ -917,6 +935,7 @@ Please change the quantity done or the rounding precision in your settings.""",
         orderpoints = self._get_orderpoints_to_update()
         orderpoints.invalidate_recordset(['qty_to_order', 'qty_forecast'])
         self.env.add_to_compute(self.env['stock.warehouse.orderpoint']._fields['qty_to_order_computed'], orderpoints)
+        self.env.add_to_compute(self.env['stock.warehouse.orderpoint']._fields['deadline_date'], orderpoints)
 
     def _get_orderpoints_to_update(self):
         domains = []
@@ -1138,13 +1157,13 @@ Please change the quantity done or the rounding precision in your settings.""",
         assert mode in ('generate', 'import')
         default_vals = {}
 
-        def generate_lot_qty(quantity, qty_per_lot):
+        def generate_lot_qty(quantity, qty_per_lot, rounding):
             if qty_per_lot <= 0:
                 raise UserError(_("The quantity per lot should always be a positive value."))
             line_count = int(quantity // qty_per_lot)
             leftover = quantity % qty_per_lot
             qty_array = [qty_per_lot] * line_count
-            if leftover:
+            if not float_is_zero(leftover, precision_rounding=rounding):
                 qty_array.append(leftover)
             return qty_array
 
@@ -1158,7 +1177,8 @@ Please change the quantity done or the rounding precision in your settings.""",
                 default_vals[remove_prefix(key, 'default_')] = context_data[key]
 
         if default_vals['tracking'] == 'lot' and mode == 'generate':
-            lot_qties = generate_lot_qty(default_vals['quantity'], count)
+            product = self.env['product.product'].browse(default_vals['product_id'])
+            lot_qties = generate_lot_qty(default_vals['quantity'], count, product.uom_id.rounding)
         else:
             lot_qties = [1] * count
 
@@ -1527,6 +1547,8 @@ Please change the quantity done or the rounding precision in your settings.""",
         keys = (self.reference_ids, self.location_id, self.location_dest_id, self.picking_type_id)
         if self.move_orig_ids.picking_id and not self.reference_ids:
             keys += (self.move_orig_ids.picking_id, )
+        if self.partner_id and not self.reference_ids:
+            keys += (self.partner_id,)
         return keys
 
     def _search_picking_for_assignation_domain(self):
@@ -1537,6 +1559,8 @@ Please change the quantity done or the rounding precision in your settings.""",
             ('picking_type_id', '=', self.picking_type_id.id),
             ('printed', '=', False),
             ('state', 'in', ['draft', 'confirmed', 'waiting', 'partially_available', 'assigned'])]
+        if self.partner_id:
+            domain += [('partner_id', '=', self.partner_id.id)]
         return domain
 
     def _search_picking_for_assignation(self):
@@ -2153,7 +2177,8 @@ Please change the quantity done or the rounding precision in your settings.""",
                     all_move_line_vals = []
                     for (location_id, lot_id, package_id, owner_id), quantity in available_move_lines.items():
                         need = move.product_qty - sum(move.move_line_ids.mapped('quantity_product_uom')) - sum(taken_quantities.values())
-                        move_line_vals, taken_quantity = move._update_reserved_quantity_vals(min(quantity, need), location_id, lot_id, package_id, owner_id, strict=True)
+                        effective_need = move._get_quantity_to_assign() - sum(move.move_line_ids.mapped('quantity_product_uom')) - sum(taken_quantities.values())
+                        move_line_vals, taken_quantity = move._update_reserved_quantity_vals(min(quantity, effective_need), location_id, lot_id, package_id, owner_id, strict=True)
                         all_move_line_vals += move_line_vals
                         if move_line_vals:  # Only subtract for new lines (updates are already reflected in sum(move_line_ids))
                             taken_quantities[need, location_id, lot_id, package_id, owner_id] = taken_quantity
@@ -2230,10 +2255,11 @@ Please change the quantity done or the rounding precision in your settings.""",
         return
 
     def _skip_push(self):
+        move_dest_ids = self.sudo().move_dest_ids
         return self.is_inventory or (
-            self.move_dest_ids and any(
+            move_dest_ids and any(
                 m.location_id._child_of(self.location_dest_id) or self.location_dest_id._child_of(m.location_id)
-                for m in self.move_dest_ids
+                for m in move_dest_ids
             )
         )
 
@@ -2346,6 +2372,7 @@ Please change the quantity done or the rounding precision in your settings.""",
         orderpoints = self._get_orderpoints_to_update()
         res = super().unlink()
         self.env.add_to_compute(self.env['stock.warehouse.orderpoint']._fields['qty_to_order_computed'], orderpoints)
+        self.env.add_to_compute(self.env['stock.warehouse.orderpoint']._fields['deadline_date'], orderpoints)
         return res
 
     def _prepare_move_split_vals(self, qty):
@@ -2441,6 +2468,10 @@ Please change the quantity done or the rounding precision in your settings.""",
         from_wh = self.location_id.warehouse_id
         to_wh = self.location_dest_id.warehouse_id
         return self.picking_type_id.code in ('internal', 'outgoing') or (from_wh and to_wh and from_wh != to_wh)
+
+    def _get_quantity_to_assign(self):
+        self.ensure_one()
+        return self.product_qty
 
     def _get_lang(self):
         """Determine language to use for translated description"""
@@ -2588,9 +2619,15 @@ Please change the quantity done or the rounding precision in your settings.""",
                     ('location_dest_id', '=', move.location_dest_id.id),
                     ('action', '!=', 'push')
                 ]
+                warehouse = move.warehouse_id or move.picking_type_id.warehouse_id
+                rule = self.env['stock.rule']
                 if picking_type_code:
                     domain.append(('picking_type_id.code', '=', picking_type_code))
-                rule = self.env['stock.rule']._search_rule(False, move.packaging_uom_id, product_id, move.warehouse_id or move.picking_type_id.warehouse_id, domain)
+                elif move.picking_type_id:
+                    # Several rules can match, prefer one of the same operation type as the move.
+                    rule = self.env['stock.rule']._search_rule(False, move.packaging_uom_id, product_id, warehouse, domain + [('picking_type_id.code', '=', move.picking_type_id.code)])
+                if not rule:
+                    rule = self.env['stock.rule']._search_rule(False, move.packaging_uom_id, product_id, warehouse, domain)
                 if rule:
                     break
                 location = location.location_id
@@ -2686,7 +2723,7 @@ Please change the quantity done or the rounding precision in your settings.""",
         target_field = "move_orig_ids" if origin else "move_dest_ids"
         if not seen:
             seen = OrderedSet()
-        unseen = OrderedSet(self.ids) - seen
+        unseen = OrderedSet(move_id for move_id in self.ids if move_id not in seen)
         if not unseen:
             return seen
         seen.update(unseen)
@@ -2701,7 +2738,12 @@ Please change the quantity done or the rounding precision in your settings.""",
         :rtype: defaultdict
         """
         wh_location_query = self.env['stock.location']._search([('id', 'child_of', warehouse.view_location_id.id)])
-        forecast_lines = self.env['stock.forecasted_product_product']._get_report_lines(False, self.product_id.ids, wh_location_query, location_id or warehouse.lot_stock_id, read=False)
+        # Only the lines of the moves in `self` are read back below, so let the
+        # report skip building the lines of the other outgoing moves.
+        report = self.env['stock.forecasted_product_product'].with_context(
+            forecast_availability_move_ids=frozenset(self._ids),
+        )
+        forecast_lines = report._get_report_lines(False, self.product_id.ids, wh_location_query, location_id or warehouse.lot_stock_id, read=False)
         result = defaultdict(lambda: (0.0, False))
         for line in forecast_lines:
             move_out = line.get('move_out')
@@ -2817,6 +2859,16 @@ Please change the quantity done or the rounding precision in your settings.""",
     def _visible_quantity(self):
         self.ensure_one()
         return self.quantity
+
+    def _is_return(self):
+        """ A return of a return is a new shipment, so only odd positions in a return chain are returns """
+        self.ensure_one()
+        seen = set()
+        move = self
+        while move.origin_returned_move_id and move.id not in seen:
+            seen.add(move.id)
+            move = move.origin_returned_move_id
+        return len(seen) % 2 == 1
 
     def _is_incoming(self):
         self.ensure_one()

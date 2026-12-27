@@ -12,7 +12,8 @@ import io
 
 from odoo.exceptions import UserError
 from odoo.tools import sql
-from odoo.tools.translate import _push, quote, unquote, xml_translate, html_translate, TranslationImporter, TranslationModuleReader, TranslationReader
+from odoo.tools.babel import extract_python
+from odoo.tools.translate import _push, get_text_alias, quote, unquote, xml_translate, html_translate, TranslationImporter, TranslationModuleReader, TranslationReader
 from odoo.tests.common import TransactionCase, BaseCase, new_test_user, tagged
 
 _stats_logger = logging.getLogger('odoo.tests.stats')
@@ -448,6 +449,32 @@ class TranslationToolsTestCase(BaseCase):
         terms = []
         _push(lambda term, line: terms.append(term), 'g', 1)
         self.assertEqual(terms, ['g'])
+
+    def test_gettext_local_user_not_a_user(self):
+        """A local variable named 'user' that is no user must not break _()."""
+        def get_label():
+            user = 'Mitchell Admin'  # noqa: F841
+            return get_text_alias("Settings")  # what _() calls
+
+        with self.assertLogs('odoo.tools.translate', 'WARNING'):
+            self.assertEqual(get_label(), "Settings")
+
+    def test_extract_python_bracket_after_term(self):
+        """Check that a bracket following a translated term is not extracted as a translation call."""
+        source = b"""\
+foo = {
+    'name': _("Foo"),
+    'domain': [('bar', '=', baz)],
+}
+foo = _lt("Foo") + (bar, baz)
+foo = [('bar', _("Bar")), ('baz', _("Baz"))]
+"""
+        terms = [
+            message
+            for _lineno, _funcname, message, _comments
+            in extract_python(io.BytesIO(source), {'_': None, '_lt': None}, [], {})
+        ]
+        self.assertEqual(terms, ['Foo', 'Foo', 'Bar', 'Baz'])
 
 
 class TestLanguageInstall(TransactionCase):

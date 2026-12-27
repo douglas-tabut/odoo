@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~18.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:38+0000\n"
+"POT-Creation-Date: 2026-12-18 17:51+0000\n"
 "PO-Revision-Date: 2026-08-02 12:18+0000\n"
 "Last-Translator: \"Dylan Kiss (dyki)\" <dyki@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
@@ -27,14 +27,14 @@ msgstr ""
 
 #. module: stock_account
 #. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid " [Accounted on %s]"
-msgstr " [記賬至 %s]"
+#: code:addons/stock_account/models/stock_lot.py:0
+msgid "%(lot)s price update from %(old_price)s to %(new_price)s by %(user)s"
+msgstr ""
 
 #. module: stock_account
 #. odoo-python
-#: code:addons/stock_account/models/stock_lot.py:0
-msgid "%(lot)s price update from %(old_price)s to %(new_price)s by %(user)s"
+#: code:addons/stock_account/models/stock_quant.py:0
+msgid "%(name)s [Accounted on %(date)s]"
 msgstr ""
 
 #. module: stock_account
@@ -704,8 +704,8 @@ msgid ""
 "        "
 msgstr ""
 "周期性：會計記項會以手動方式，在庫存估值報告中建議。\n"
-"        永續性：為產品開立賬單或發票時，系統會自動建立會計記項，進行庫存估值"
-"。\n"
+"        永續性：為產品開立賬單或發票時，系統會自動建立會計記項，進行庫存估"
+"值。\n"
 "        "
 
 #. module: stock_account
@@ -767,18 +767,6 @@ msgstr "產品分類"
 #: model:ir.model,name:stock_account.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
 msgstr "產品移動（庫存移動資料行）"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Confirmed"
-msgstr "產品數量已確認"
-
-#. module: stock_account
-#. odoo-python
-#: code:addons/stock_account/models/stock_quant.py:0
-msgid "Product Quantity Updated"
-msgstr "產品數量已更新"
 
 #. module: stock_account
 #: model:ir.model,name:stock_account.model_product_value
@@ -908,8 +896,6 @@ msgid "Stock Replenishment Report"
 msgstr "庫存補貨報告"
 
 #. module: stock_account
-#. odoo-javascript
-#: code:addons/stock_account/static/src/stock_account_forecasted/forecasted_header.js:0
 #: model:ir.model,name:stock_account.model_stock_account_stock_valuation_report
 msgid "Stock Valuation"
 msgstr "庫存估值"
@@ -940,7 +926,8 @@ msgstr ""
 msgid ""
 "Technical field to correctly show the currently selected company's currency "
 "that corresponds to the totaled value of the product's valuation layers"
-msgstr "技術欄位，用於正確顯示目前所選公司的貨幣，該貨幣對應產品估值層的總計價值"
+msgstr ""
+"技術欄位，用於正確顯示目前所選公司的貨幣，該貨幣對應產品估值層的總計價值"
 
 #. module: stock_account
 #: model:ir.model.fields,help:stock_account.field_stock_picking__country_code
@@ -1167,6 +1154,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stock_account.stock_account_report_invoice_document
 msgid "units"
 msgstr "單位"
+
+#~ msgid " [Accounted on %s]"
+#~ msgstr " [記賬至 %s]"
+
+#~ msgid "Product Quantity Confirmed"
+#~ msgstr "產品數量已確認"
+
+#~ msgid "Product Quantity Updated"
+#~ msgstr "產品數量已更新"
 
 #~ msgid "6.00"
 #~ msgstr "6.00"

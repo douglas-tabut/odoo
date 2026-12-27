@@ -10,7 +10,7 @@ from pytz import timezone
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command, Domain
-from odoo.tools import float_round, lazy, str2bool
+from odoo.tools import float_round, formatLang, lazy, str2bool
 
 
 def _generate_random_reward_code():
@@ -75,7 +75,7 @@ class SaleOrder(models.Model):
         for order in confirmed_so:
             if order.id not in loyalty_history_data_per_order:
                 continue
-            coupons = order.coupon_point_ids.coupon_id
+            coupons = order.sudo().coupon_point_ids.coupon_id
             coupon_point_name = (len(coupons) == 1 and coupons.point_name) or _("Points")
             order.loyalty_data = {
                 'point_name': coupon_point_name,
@@ -84,16 +84,18 @@ class SaleOrder(models.Model):
             }
 
     def _compute_gift_card_count(self):
-        gift_card_data = dict(
-            self.env['loyalty.card']._read_group(
-                domain=[
-                    ('order_id', 'in', self.ids),
-                    ('program_type', '=', 'gift_card'),
-                ],
-                groupby=['order_id'],
-                aggregates=['__count'],
+        gift_card_data = {}
+        if self.env['loyalty.card'].has_access('read'):
+            gift_card_data = dict(
+                self.env['loyalty.card']._read_group(
+                    domain=[
+                        ('order_id', 'in', self.ids),
+                        ('program_type', '=', 'gift_card'),
+                    ],
+                    groupby=['order_id'],
+                    aggregates=['__count'],
+                )
             )
-        )
         for order in self:
             order.gift_card_count = gift_card_data.get(order, 0)
 
@@ -1323,7 +1325,9 @@ class SaleOrder(models.Model):
                                 or line.product_uom_qty <= 0
                             ):
                                 continue
-                            line_price_total = self._get_order_line_price(line, 'price_total')
+                            line_price_total = self.currency_id._convert(
+                                self._get_order_line_price(line, 'price_total'), program.currency_id, self.company_id,
+                            )
                             points_per_unit = float_round(
                                 (rule.reward_point_amount * line_price_total / line.product_uom_qty),
                                 precision_digits=2, rounding_method='DOWN')
@@ -1351,6 +1355,8 @@ class SaleOrder(models.Model):
                                 else 0.0
                             )
 
+                        # Points are given per amount spent in the currency of the program
+                        amount_paid = self.currency_id._convert(amount_paid, program.currency_id, self.company_id)
                         points += float_round(rule.reward_point_amount * amount_paid, precision_digits=2, rounding_method='DOWN')
                     elif rule.reward_point_mode == 'unit':
                         points += rule.reward_point_amount * ordered_rule_products_qty
@@ -1361,9 +1367,12 @@ class SaleOrder(models.Model):
                     program_result['error'] = _("This program requires a code to be applied.")
                 elif not minimum_amount_matched:
                     program_result['error'] = _(
-                        "To take advantage of this offer, your order must include at least %(amount)s %(currency)s of the eligible products.",
-                        amount=min(program.rule_ids.mapped('minimum_amount')),
-                        currency=program.currency_id.name,
+                        "To take advantage of this offer, your order must include at least %(amount)s of the eligible products.",
+                        amount=formatLang(
+                            self.env,
+                            min(program.rule_ids.mapped('minimum_amount')),
+                            currency_obj=program.currency_id,
+                        ),
                     )
                 elif not product_qty_matched:
                     program_result['error'] = _("You don't have the required product quantities on your sales order.")
@@ -1549,7 +1558,6 @@ class SaleOrder(models.Model):
             invoice.action_post()
 
             if invoice._is_ready_to_be_sent():
-                invoice.is_move_sent = True  # Mark invoice as sent
                 send_context = {'allow_raising': False, 'allow_fallback_pdf': True}
 
                 default_template_param = (
@@ -1563,4 +1571,4 @@ class SaleOrder(models.Model):
                     if mail_template.exists():
                         send_context['mail_template'] = mail_template
 
-                self.env['account.move.send']._generate_and_send_invoices(invoice, **send_context)
+                self.env['account.move.send']._generate_and_send_invoices_post_commit(invoice, **send_context)

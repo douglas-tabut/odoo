@@ -1,4 +1,4 @@
-import { test, describe, expect, beforeEach } from "@odoo/hoot";
+import { test, describe, expect, afterEach, beforeEach } from "@odoo/hoot";
 import { setupSelfPosEnv, getFilledSelfOrder, addComboProduct } from "../utils";
 import { mockDate } from "@odoo/hoot-mock";
 import { definePosSelfModels } from "../data/generate_model_definitions";
@@ -141,6 +141,39 @@ test("verifyCart", async () => {
     }
 });
 
+test("verifyCart removes lines whose category hour window has closed", async () => {
+    const store = await setupSelfPosEnv();
+    const models = store.models;
+    await getFilledSelfOrder(store);
+
+    models["pos.category"].get(1).update({
+        hour_after: 10,
+        hour_until: 12,
+    });
+    mockDate("2025-11-29 18:00:00");
+
+    const result = store.verifyCart();
+    expect(result).toBe(false);
+    expect(store.currentOrder.lines).toHaveLength(1);
+    expect(store.currentOrder.lines[0].product_id.product_tmpl_id.id).toBe(6);
+});
+
+test("verifyCart keeps combo choices from unavailable categories", async () => {
+    const store = await setupSelfPosEnv();
+    const models = store.models;
+    const comboLine = await addComboProduct(store);
+    const categ1 = models["pos.category"].get(1);
+    const categ2 = models["pos.category"].get(2);
+
+    comboLine.combo_line_ids[0].product_id.product_tmpl_id.update({ pos_categ_ids: [categ1] });
+    store.config.limit_categories = true;
+    store.config.iface_available_categ_ids = [categ2];
+    store.initProducts();
+
+    expect(store.verifyCart()).toBe(true);
+    expect(store.currentOrder.lines).toHaveLength(3);
+});
+
 test("getProductPriceInfo", async () => {
     const store = await setupSelfPosEnv();
     const order = await getFilledSelfOrder(store);
@@ -160,6 +193,10 @@ test("getProductPriceInfo", async () => {
     expect(store.getProductPriceInfo(product5).pricelist_price).toBe(222);
     product5.list_price = savedList;
     variant5.lst_price = savedLst;
+
+    const product19 = models["product.template"].get(19);
+    product19.product_variant_ids[0].lst_price = 12;
+    expect(store.getProductPriceInfo(product19).pricelist_price).toBe(10);
 
     expect(store.getProductPriceInfo(product5).pricelist_price).toBe(100);
 
@@ -297,6 +334,18 @@ test("sendDraftOrderToServer", async () => {
     expect(store.models["pos.order"].length).toBe(1);
 });
 
+test("isValidSelection accepts an expired slot once the order is sent", async () => {
+    const store = await setupSelfPosEnv();
+    const order = await getFilledSelfOrder(store);
+    order.preset_id = store.models["pos.preset"].get(2);
+    const expiredSlot = luxon.DateTime.now().minus({ minutes: 1 }).toSQL();
+    const partner = { id: 1 };
+
+    expect(store.isValidSelection(expiredSlot, partner)).toBe(false);
+    await store.sendDraftOrderToServer();
+    expect(store.isValidSelection(expiredSlot, partner)).toBe(true);
+});
+
 test("sendDraftOrderToServer updateLastOrderChange", async () => {
     const store = await setupSelfPosEnv();
     const order = await getFilledSelfOrder(store);
@@ -414,6 +463,7 @@ test("resetCategorySelection", async () => {
 });
 
 describe("getKioskPrintingCategoriesChanges", () => {
+    let ctx;
     beforeEach(async () => {
         const store = await setupSelfPosEnv();
         store.config.self_ordering_mode = "kiosk";
@@ -465,54 +515,57 @@ describe("getKioskPrintingCategoriesChanges", () => {
         expect(orderLines[4].product_id.pos_categ_ids[0]).toBe(cat2);
         expect(orderLines[4].product_id.pos_categ_ids[1]).toBe(cat3);
 
-        this.store = store;
-        this.cat1 = cat1;
-        this.cat2 = cat2;
-        this.comboTemplateCat = cat3;
-
-        this.comboTemplate = comboTemplate;
-        this.comboProduct1 = comboItem1.product_id;
-        this.comboProduct2 = comboItem2.product_id;
-
-        this.testProduct1 = testProduct1;
-        this.testProduct2 = testProduct2;
+        ctx = {
+            store,
+            cat1,
+            cat2,
+            comboTemplateCat: cat3,
+            comboTemplate,
+            comboProduct1: comboItem1.product_id,
+            comboProduct2: comboItem2.product_id,
+            testProduct1,
+            testProduct2,
+        };
+    });
+    afterEach(() => {
+        ctx = null;
     });
 
     test("all matching lines", async () => {
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat1,
-            this.cat2,
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat1,
+            ctx.cat2,
         ]);
         expect(orderLines.length).toBe(5);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct2.id);
-        expect(orderLines[2].product_id.id).toBe(this.comboProduct1.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct2.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.comboProduct1.id);
 
-        expect(orderLines[3].product_id.id).toBe(this.testProduct1.id);
-        expect(orderLines[4].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[3].product_id.id).toBe(ctx.testProduct1.id);
+        expect(orderLines[4].product_id.id).toBe(ctx.testProduct2.id);
     });
 
     test("combo lines and other lines are filtered", async () => {
-        let orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat1,
+        let orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat1,
         ]);
 
         expect(orderLines.length).toBe(3);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct1.id);
-        expect(orderLines[2].product_id.id).toBe(this.testProduct1.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct1.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.testProduct1.id);
 
-        orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat2,
+        orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat2,
         ]);
         expect(orderLines.length).toBe(3);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct2.id);
-        expect(orderLines[2].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct2.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.testProduct2.id);
     });
 
     test("no category matches", async () => {
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
             { id: 999 },
         ]);
 
@@ -521,11 +574,11 @@ describe("getKioskPrintingCategoriesChanges", () => {
 
     test("ignores combo root category", async () => {
         // The combo root category is not taken into account for printing, only the categories of the combo items are.
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.comboTemplateCat,
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.comboTemplateCat,
         ]);
         expect(orderLines.length).toBe(1);
-        expect(orderLines[0].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.testProduct2.id);
     });
 });
 
@@ -564,4 +617,30 @@ test("product with single 'multi' display_type attr with single choice is config
     // Mobile mode
     store.self_ordering_mode = "mobile";
     expect(!!store.isProductConfigurable(product)).toBe(true);
+});
+
+test("payment status notification keeps the partner of the order", async () => {
+    const store = await setupSelfPosEnv();
+    const { uuid } = await getFilledSelfOrder(store);
+    await store.sendDraftOrderToServer();
+    const order = store.models["pos.order"].getBy("uuid", uuid);
+    const signedPartnerId = "7-0123456789abcdef";
+    const connectedData = store.models.connectNewData({
+        "res.partner": [{ id: signedPartnerId, name: "Demo User" }],
+    });
+    order.partner_id = connectedData["res.partner"][0];
+
+    const { method: onPaymentStatus } = store.data.channels.find(
+        ({ channel }) => channel === "PAYMENT_STATUS"
+    );
+    onPaymentStatus({
+        payment_result: "Success",
+        data: {
+            "pos.order": [{ id: order.id, uuid, access_token: order.access_token, state: "paid" }],
+        },
+    });
+
+    expect(order.state).toBe("paid");
+    expect(order.partner_id?.id).toBe(signedPartnerId);
+    expect(order.partner_id?.name).toBe("Demo User");
 });
